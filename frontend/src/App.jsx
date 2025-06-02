@@ -13,7 +13,7 @@ function App() {
 Alice -> Bob: Hello World!
 Bob -> Alice: Hi there!
 @enduml`);
-  const [diagramData, setDiagramData] = useState(null);
+  // const [diagramData, setDiagramData] = useState(null);
   const [isOnline, setIsOnline] = useState(navigator.onLine);
   const [theme, setTheme] = useState('light');
 
@@ -84,7 +84,6 @@ Bob -> Alice: Hi there!
           <Panel defaultSize={30} minSize={20}>
             <DiagramViewer
               plantUMLCode={plantUMLCode}
-              diagramData={diagramData}
               theme={theme}
             />
           </Panel>

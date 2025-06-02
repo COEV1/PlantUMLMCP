@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import Editor from '@monaco-editor/react';
 
 const CodeEditor = ({ code, onChange, theme, currentFile }) => {
@@ -18,7 +18,7 @@ const CodeEditor = ({ code, onChange, theme, currentFile }) => {
           [/->|-->|<-|<--|>>|<</, 'operator'],
           [/class|interface|abstract|enum/, 'keyword'],
           [/note|title|header|footer/, 'comment'],
-          [/\+|\-|\#|\~/, 'modifier'],
+          [/[+\-#~]/, 'modifier'],
           [/".*?"/, 'string'],
           [/'.*?'/, 'string'],
           [/\/\/.*$/, 'comment'],

@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { ZoomIn, ZoomOut, Download, RefreshCw } from 'lucide-react';
 import apiClient from '../services/apiClient';
 
-const DiagramViewer = ({ plantUMLCode, theme }) => {
+const DiagramViewer = ({ plantUMLCode }) => {
   const [diagramSvg, setDiagramSvg] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -13,9 +13,9 @@ const DiagramViewer = ({ plantUMLCode, theme }) => {
     if (plantUMLCode.trim()) {
       renderDiagram();
     }
-  }, [plantUMLCode]);
+  }, [plantUMLCode, renderDiagram]);
 
-  const renderDiagram = async () => {
+  const renderDiagram = useCallback(async () => {
     setLoading(true);
     setError(null);
     
@@ -34,7 +34,7 @@ const DiagramViewer = ({ plantUMLCode, theme }) => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [plantUMLCode]);
 
   const handleZoomIn = () => {
     setZoom(prev => Math.min(prev + 25, 500));
