@@ -441,3 +441,172 @@ body {
 .status-item.connection.offline {
   color: var(--error-color);
 }
+/* API 테스트 오버레이 스타일 */
+.api-test-overlay {
+  position: fixed;
+  top: 60px;
+  right: 20px;
+  z-index: 1000;
+  max-width: 400px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  overflow: hidden;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Header API 테스트 버튼 스타일 */
+.api-test-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: rgba(59, 130, 246, 0.1);
+  color: rgb(59, 130, 246);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-right: 8px;
+}
+
+.api-test-button:hover {
+  background: rgba(59, 130, 246, 0.2);
+  transform: translateY(-1px);
+}
+
+.api-test-button:active {
+  transform: translateY(0);
+}
+
+/* 다크 테마 API 테스트 버튼 */
+[data-theme="dark"] .api-test-button {
+  background: rgba(96, 165, 250, 0.15);
+  color: rgb(96, 165, 250);
+}
+
+[data-theme="dark"] .api-test-button:hover {
+  background: rgba(96, 165, 250, 0.25);
+}
+
+/* Header 버튼 그룹 정렬 */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* API 연결 상태 표시 개선 */
+.connection-status .status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.connection-status .status.online {
+  background: rgba(34, 197, 94, 0.1);
+  color: rgb(34, 197, 94);
+}
+
+.connection-status .status.offline {
+  background: rgba(239, 68, 68, 0.1);
+  color: rgb(239, 68, 68);
+}
+
+[data-theme="dark"] .connection-status .status.online {
+  background: rgba(74, 222, 128, 0.15);
+  color: rgb(74, 222, 128);
+}
+
+[data-theme="dark"] .connection-status .status.offline {
+  background: rgba(248, 113, 113, 0.15);
+  color: rgb(248, 113, 113);
+}
+
+/* API 테스트 오버레이 스타일 */
+.api-test-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.api-test-overlay > div {
+  max-width: 600px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+/* 다크 테마 오버레이 */
+[data-theme="dark"] .api-test-overlay {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+/* API 테스트 컴포넌트 스타일 개선 */
+.api-test-overlay .p-6 {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.api-test-overlay button {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.api-test-overlay button:hover {
+  background: var(--accent-hover);
+}
+
+.api-test-overlay button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 테스트 결과 스타일 */
+.api-test-overlay .border {
+  border-color: var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.api-test-overlay .text-sm {
+  color: var(--text-secondary);
+}
+
+/* 클릭으로 닫기 */
+.api-test-overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+}

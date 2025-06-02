@@ -1,5 +1,5 @@
 import React from 'react';
-import { Monitor, Sun, Moon, Wifi, WifiOff, AlertTriangle, CheckCircle, Save } from 'lucide-react';
+import { Monitor, Sun, Moon, Wifi, WifiOff, AlertTriangle, CheckCircle, Activity } from 'lucide-react';
 
 const Header = ({ 
   theme, 
@@ -7,7 +7,8 @@ const Header = ({
   isOnline, 
   currentFile, 
   isDirty, 
-  validationErrors = [] 
+  validationErrors = [],
+  onToggleAPITest 
 }) => {
   const errorCount = validationErrors.filter(e => e.severity === 'error').length;
   const warningCount = validationErrors.filter(e => e.severity === 'warning').length;
@@ -66,6 +67,15 @@ const Header = ({
       </div>
       
       <div className="header-right">
+        <button 
+          className="api-test-button"
+          onClick={onToggleAPITest}
+          aria-label="API 연동 테스트"
+          title="API 연동 상태 확인"
+        >
+          <Activity size={20} />
+        </button>
+        
         <button 
           className="theme-toggle"
           onClick={onThemeToggle}

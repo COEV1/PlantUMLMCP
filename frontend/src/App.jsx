@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Layout from './components/Layout';
 import FileExplorer from './components/FileExplorer';
 import CodeEditor from './components/CodeEditor';
 import DiagramViewer from './components/DiagramViewer';
 import Header from './components/Header';
 import StatusBar from './components/StatusBar';
+import APIConnectionTest from './components/APIConnectionTest';
 import './App.css';
 
 function App() {
@@ -13,9 +14,12 @@ function App() {
 Alice -> Bob: Hello World!
 Bob -> Alice: Hi there!
 @enduml`);
-  // const [diagramData, setDiagramData] = useState(null);
   const [isOnline, setIsOnline] = useState(navigator.onLine);
   const [theme, setTheme] = useState('light');
+  const [isDirty, setIsDirty] = useState(false);
+  const [lastSaved, setLastSaved] = useState(null);
+  const [validationErrors, setValidationErrors] = useState([]);
+  const [showAPITest, setShowAPITest] = useState(false);
 
   // 온라인/오프라인 상태 감지
   useEffect(() => {
@@ -67,19 +71,14 @@ Bob -> Alice: Hi there!
       setPlantUMLCode(file.content);
       setIsDirty(false);
     }
-  }, []);
-
-  // 파일 저장 핸들러
+  }, []);  // 파일 저장 핸들러
   const handleFileSave = useCallback(async (code) => {
     try {
       if (currentFile) {
-        // 기존 파일 업데이트
-        // TODO: API 호출로 파일 저장
         console.log('파일 저장:', currentFile.name, code);
         setIsDirty(false);
         setLastSaved(new Date());
       } else {
-        // 새 파일로 저장
         const fileName = prompt('파일 이름을 입력하세요:', 'new-diagram.puml');
         if (fileName) {
           const newFile = {
@@ -128,50 +127,6 @@ title New Diagram
     }
   }, [currentFile]);
 
-  // 키보드 단축키 처리
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      // Ctrl+S: 저장
-      if (e.ctrlKey && e.key === 's') {
-        e.preventDefault();
-        handleFileSave(plantUMLCode);
-      }
-      
-      // Ctrl+N: 새 파일
-      if (e.ctrlKey && e.key === 'n') {
-        e.preventDefault();
-        const newFile = {
-          id: `new-${Date.now()}`,
-          name: 'Untitled.puml',
-          type: 'file',
-          content: '@startuml\n\n@enduml'
-        };
-        handleFileCreate(newFile);
-      }
-      
-      // F11: 전체화면 (브라우저에서 처리)
-      if (e.key === 'F11') {
-        // 브라우저의 기본 전체화면 동작 허용
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [plantUMLCode, handleFileSave, handleFileCreate]);
-
-  // 페이지 나가기 전 확인
-  useEffect(() => {
-    const handleBeforeUnload = (e) => {
-      if (isDirty) {
-        e.preventDefault();
-        e.returnValue = '저장하지 않은 변경사항이 있습니다. 정말 나가시겠습니까?';
-      }
-    };
-
-    window.addEventListener('beforeunload', handleBeforeUnload);
-    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
-  }, [isDirty]);
-
   return (
     <div className={`app ${theme}`}>
       <Header 
@@ -181,7 +136,14 @@ title New Diagram
         currentFile={currentFile}
         isDirty={isDirty}
         validationErrors={validationErrors}
+        onToggleAPITest={() => setShowAPITest(!showAPITest)}
       />
+      
+      {showAPITest && (
+        <div className="api-test-overlay">
+          <APIConnectionTest />
+        </div>
+      )}
       
       <div className="app-content">
         <Layout

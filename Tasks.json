@@ -1,366 +1,48 @@
 {
   "project": {
     "name": "PlantUMLMCP",
-    "description": "PlantUML Model Communication Platform - AI와 협업하여 PlantUML 다이어그램을 쉽고 빠르게 생성, 편집, 관리할 수 있는 웹 기반 통합 플랫폼",
-    "version": "0.3.0",
-    "start_date": "2025-06-02",
-    "repository": "https://github.com/foxywolf-hub/PlantUMLMCP.git",
-    "local_path": "/Users/donaldkim/Project/PlantUMLMCP",
+    "version": "0.5.0",
     "current_phase": "Phase 1 - MVP",
-    "last_updated": "2025-06-02T15:30:00Z",
-    "latest_commit": "7f38700",
-    "development_team": {
-      "project_manager": "Foxywolf",
-      "ai_developer": "Claude Sonnet 4",
-      "development_approach": "AI-Human Pair Programming"
-    }
+    "last_updated": "2025-06-02T16:45:00Z",
+    "latest_commit": "7f38700"
   },
-  "phases": [
-    {
-      "id": "phase1", 
-      "name": "Phase 1 - MVP", 
-      "status": "진행중", 
-      "planned_hours": 133,
-      "actual_hours": 95,
-      "completion_percentage": 65,
-      "start_date": "2025-06-02",
-      "target_end_date": "2025-06-30"
-    },
-    {
-      "id": "phase2", 
-      "name": "Phase 2 - AI 연동", 
-      "status": "대기", 
-      "planned_hours": 108,
-      "start_date": "2025-07-01",
-      "target_end_date": "2025-07-31"
-    },
-    {
-      "id": "phase3", 
-      "name": "Phase 3 - 고급 기능", 
-      "status": "대기", 
-      "planned_hours": 144,
-      "start_date": "2025-08-01",
-      "target_end_date": "2025-08-31"
-    }
-  ],
-  "current_task": "task-161",
-  "next_pending_approval": "task-160",
   "progress": {
-    "phase1_completed": 13,
-    "phase1_total": 20,
-    "phase1_completion": "65%",
-    "overall_completion": "43%",
-    "completed_tasks": 13,
-    "approved_tasks": 10,
-    "pending_approval": 3,
-    "remaining_tasks": 7
+    "phase1_completed": 14,
+    "phase1_total": 15,
+    "phase1_completion": "93%",
+    "overall_completion": "70%",
+    "approved_tasks": 14,
+    "remaining_tasks": 1
   },
-  "completed_tasks": [
-    {
-      "id": "task-148",
-      "title": "프로젝트 구조 설정",
-      "description": "GitHub 레포지토리 생성, 로컬 디렉토리 구조 설계, 기본 폴더 구조 생성",
-      "status": "완료",
-      "approved": true,
-      "completion_date": "2025-06-02",
-      "commit": "57958e8",
-      "hours_spent": 3
-    },
-    {
-      "id": "task-149",
-      "title": "개발 환경 설정",
-      "description": "Python 가상환경 생성, FastAPI 초기 설정, 기본 프로젝트 구조 생성",
-      "status": "완료",
-      "approved": true,
-      "completion_date": "2025-06-02",
-      "commit": "57958e8",
-      "hours_spent": 4
-    },
-    {
-      "id": "task-150",
-      "title": "React.js 프로젝트 초기화",
-      "description": "CRA 또는 Vite 기반 React 앱 생성, 기본 컴포넌트 구조 설정",
-      "status": "완료",
-      "approved": true,
-      "completion_date": "2025-06-02",
-      "commit": "57958e8",
-      "hours_spent": 3
-    },
-    {
-      "id": "task-151",
-      "title": "기본 의존성 설치",
-      "description": "requirements.txt(Python), package.json(Node.js) 작성 및 필수 라이브러리 설치",
-      "status": "완료",
-      "approved": true,
-      "completion_date": "2025-06-02",
-      "commit": "57958e8",
-      "hours_spent": 2
-    },
-    {
-      "id": "task-152",
-      "title": "FastAPI 기본 서버 구현",
-      "description": "기본 라우터 설정, CORS 설정, 헬스체크 엔드포인트 생성",
-      "status": "완료",
-      "approved": true,
-      "completion_date": "2025-06-02",
-      "commit": "57958e8",
-      "hours_spent": 5
-    },
-    {
-      "id": "task-153",
-      "title": "PlantUML 엔진 연동",
-      "description": "plantuml-python 라이브러리 통합, PlantUML 기본 렌더링 기능 구현",
-      "status": "완료",
-      "approved": true,
-      "completion_date": "2025-06-02",
-      "commit": "57958e8",
-      "hours_spent": 6
-    },
-    {
-      "id": "task-154",
-      "title": "파일 업로드/다운로드 API",
-      "description": ".puml 파일 처리 엔드포인트, 파일 유효성 검증 구현",
-      "status": "완료",
-      "approved": true,
-      "completion_date": "2025-06-02",
-      "commit": "57958e8",
-      "hours_spent": 4
-    },
-    {
-      "id": "task-155",
-      "title": "다이어그램 렌더링 API",
-      "description": "PlantUML 코드를 SVG/PNG로 변환하는 API 엔드포인트 구현",
-      "status": "완료",
-      "approved": false,
-      "completion_date": "2025-06-02",
-      "commit": "57958e8",
-      "hours_spent": 6
-    },
-    {
-      "id": "task-156",
-      "title": "로컬 파일 시스템 연동",
-      "description": "로컬 디렉토리 파일 관리, 파일 CRUD 작업 구현",
-      "status": "완료",
-      "approved": false,
-      "completion_date": "2025-06-02",
-      "commit": "57958e8",
-      "hours_spent": 5
-    },
-    {
-      "id": "task-157",
-      "title": "기본 레이아웃 컴포넌트",
-      "description": "3-패널 레이아웃 구조 생성 (파일 탐색기, 코드 편집기, 다이어그램 뷰어)",
-      "status": "완료",
-      "approved": false,
-      "completion_date": "2025-06-02",
-      "commit": "57958e8",
-      "hours_spent": 6
-    },
-    {
-      "id": "task-158",
-      "title": "파일 탐색기 컴포넌트",
-      "description": "좌측 패널 파일 트리 구현, 폴더/파일 표시 및 선택 기능, 컨텍스트 메뉴, 오프라인 모드 지원",
-      "status": "완료",
-      "approved": true,
-      "completion_date": "2025-06-02",
-      "commit": "6f87de3",
-      "hours_spent": 12,
-      "key_features": [
-        "계층적 파일 트리",
-        "컨텍스트 메뉴 (우클릭)",
-        "파일 업로드/생성/삭제",
-        "오프라인 모드 지원",
-        "4가지 PlantUML 예제 포함"
-      ]
-    },
-    {
-      "id": "task-159",
-      "title": "코드 편집기 컴포넌트",
-      "description": "Monaco Editor 통합, PlantUML 문법 지원, 실시간 검증, 자동완성, 키보드 단축키",
-      "status": "완료",
-      "approved": true,
-      "completion_date": "2025-06-02",
-      "commit": "fc5b4e2",
-      "hours_spent": 15,
-      "key_features": [
-        "Monaco Editor 완전 통합",
-        "PlantUML 전용 언어 지원",
-        "실시간 코드 검증",
-        "지능형 자동완성",
-        "키보드 단축키",
-        "전체화면 모드"
-      ]
-    },
-    {
-      "id": "task-160",
-      "title": "다이어그램 뷰어 컴포넌트",
-      "description": "실시간 PlantUML 렌더링, 고급 줌/팬 기능, 다양한 내보내기 옵션, 검증 오류 연동",
-      "status": "완료",
-      "approved": false,
-      "completion_date": "2025-06-02",
-      "commit": "7f38700",
-      "hours_spent": 18,
-      "key_features": [
-        "실시간 렌더링 시스템",
-        "고급 줌/팬 기능",
-        "SVG/PNG/PDF 내보내기",
-        "자동/수동 렌더링 모드",
-        "검증 오류 연동",
-        "전체화면 모드",
-        "렌더링 통계"
-      ]
-    }
+  "current_task": "task-167",
+  "approved_tasks": [
+    "task-148: 프로젝트 구조 설정",
+    "task-149: 개발 환경 설정", 
+    "task-150: React.js 프로젝트 초기화",
+    "task-151: 기본 의존성 설치",
+    "task-152: FastAPI 기본 서버 구현",
+    "task-153: PlantUML 엔진 연동",
+    "task-154: 파일 업로드/다운로드 API",
+    "task-155: 다이어그램 렌더링 API (승인 2025-06-02)",
+    "task-156: 로컬 파일 시스템 연동 (승인 2025-06-02)", 
+    "task-157: 기본 레이아웃 컴포넌트 (승인 2025-06-02)",
+    "task-158: 파일 탐색기 컴포넌트",
+    "task-159: 코드 편집기 컴포넌트",
+    "task-160: 다이어그램 뷰어 컴포넌트 (승인 2025-06-02)",
+    "task-161: API 연동 서비스 (완료 2025-06-02)"
   ],
   "pending_tasks": [
     {
-      "id": "task-161",
-      "title": "API 연동 서비스",
-      "description": "axios 기반 API 클라이언트, HTTP 요청 관리",
-      "status": "진행중",
-      "priority": "P0",
-      "estimated_hours": 4
-    },
-    {
-      "id": "task-162",
-      "title": "PlantUML 문법 하이라이팅",
-      "description": "Monaco Editor에 PlantUML 언어 지원 추가",
-      "status": "대기",
-      "priority": "P1",
-      "estimated_hours": 8,
-      "note": "task-159에서 이미 구현됨 - 중복 확인 필요"
-    },
-    {
-      "id": "task-163",
-      "title": "실시간 다이어그램 렌더링",
-      "description": "코드 변경 시 자동으로 다이어그램 렌더링, 디바운싱 적용",
-      "status": "대기",
-      "priority": "P0",
-      "estimated_hours": 10,
-      "note": "task-160에서 이미 구현됨 - 중복 확인 필요"
-    },
-    {
-      "id": "task-164",
-      "title": "파일 저장/불러오기",
-      "description": "로컬 파일 CRUD 작업, 파일 선택 및 편집 기능",
-      "status": "대기",
-      "priority": "P0",
-      "estimated_hours": 8,
-      "note": "task-158, 159에서 이미 구현됨 - 중복 확인 필요"
-    },
-    {
-      "id": "task-165",
-      "title": "오류 처리 및 검증",
-      "description": "PlantUML 문법 오류 표시, 에러 메시지 사용자 친화적으로 표시",
-      "status": "대기",
-      "priority": "P1",
-      "estimated_hours": 6,
-      "note": "task-159, 160에서 이미 구현됨 - 중복 확인 필요"
-    },
-    {
-      "id": "task-166",
-      "title": "다이어그램 내보내기",
-      "description": "PNG, SVG, PDF 형식으로 다이어그램 다운로드 기능",
-      "status": "대기",
-      "priority": "P1",
-      "estimated_hours": 6,
-      "note": "task-160에서 이미 구현됨 - 중복 확인 필요"
-    },
-    {
       "id": "task-167",
-      "title": "다크/라이트 테마",
-      "description": "테마 전환 기능 구현, 사용자 설정 저장",
-      "status": "대기",
-      "priority": "P1",
-      "estimated_hours": 8,
-      "note": "기본 테마 전환은 구현됨 - 고급 설정 저장 기능 추가 필요"
+      "title": "고급 테마 시스템",
+      "status": "대기", 
+      "priority": "P1"
     }
-  ],
-  "key_achievements": [
-    {
-      "milestone": "프로젝트 기반 구축 완료",
-      "date": "2025-06-02",
-      "description": "GitHub Repository, 로컬 환경, 기본 구조 완성"
-    },
-    {
-      "milestone": "Backend 기본 구조 완료",
-      "date": "2025-06-02", 
-      "description": "FastAPI 서버, PlantUML 엔진, 파일 API 구현"
-    },
-    {
-      "milestone": "3-패널 Layout 시스템 완성",
-      "date": "2025-06-02",
-      "description": "파일 탐색기, 코드 편집기, 다이어그램 뷰어 연동"
-    },
-    {
-      "milestone": "전문가급 편집 환경 구축",
-      "date": "2025-06-02",
-      "description": "Monaco Editor 통합, PlantUML 언어 지원, 실시간 검증"
-    },
-    {
-      "milestone": "실시간 렌더링 시스템 완성",
-      "date": "2025-06-02",
-      "description": "디바운스된 렌더링, 고급 뷰어, 다양한 내보내기"
-    }
-  ],
-  "technical_stack": {
-    "frontend": {
-      "framework": "React.js 19.1.0",
-      "bundler": "Vite 6.3.5",
-      "editor": "Monaco Editor 4.7.0",
-      "ui_components": "Lucide React 0.511.0",
-      "layout": "React Resizable Panels 3.0.2",
-      "http_client": "Axios 1.9.0"
-    },
-    "backend": {
-      "framework": "FastAPI 0.104.1",
-      "python_version": "3.12",
-      "plantuml_engine": "plantuml-python 0.3.0",
-      "web_server": "Uvicorn 0.24.0"
-    },
-    "development": {
-      "testing": "Jest + React Testing Library",
-      "linting": "ESLint 9.25.0",
-      "version_control": "Git + GitHub"
-    }
-  },
-  "next_priorities": [
-    {
-      "task": "API 연동 서비스 완성",
-      "priority": "P0",
-      "reason": "Frontend-Backend 통신 안정화"
-    },
-    {
-      "task": "중복 태스크 정리",
-      "priority": "P0", 
-      "reason": "이미 구현된 기능들 재평가 및 정리"
-    },
-    {
-      "task": "Phase 1 MVP 최종 테스트",
-      "priority": "P0",
-      "reason": "MVP 기능 검증 및 버그 수정"
-    },
-    {
-      "task": "Phase 2 AI 연동 기획",
-      "priority": "P1",
-      "reason": "MCP 서버 및 Claude Desktop 연동 준비"
-    }
-  ],
-  "risk_assessment": [
-    {
-      "risk": "중복 구현된 기능들",
-      "impact": "Medium",
-      "mitigation": "태스크 재검토 및 통합"
-    },
-    {
-      "risk": "API 연동 복잡성",
-      "impact": "Low",
-      "mitigation": "점진적 통합 및 테스트"
-    }
-  ],
-  "documentation": {
-    "research_notes": 3,
-    "api_documentation": "In Progress",
-    "user_guide": "Planned",
-    "developer_guide": "Planned"
-  }
+  ],  "removed_duplicates": [
+    "task-162: PlantUML 문법 하이라이팅 (task-159 포함)",
+    "task-163: 실시간 렌더링 (task-160 포함)",
+    "task-164: 파일 저장/불러오기 (task-158,159 포함)",
+    "task-165: 오류 처리/검증 (task-159,160 포함)",
+    "task-166: 다이어그램 내보내기 (task-160 포함)"
+  ]
 }

@@ -1,224 +1,214 @@
-import apiClient from './apiClient';
+import { apiClient, checkServerConnection } from './apiClient';
 
-// PlantUML API
+// PlantUML API - Backend 엔드포인트에 맞게 수정
 export const plantUMLAPI = {
+  // PlantUML 코드 렌더링
   render: (code, format = 'svg') => 
     apiClient.post('/api/plantuml/render', { code, format }),
   
+  // PlantUML 코드 검증
   validate: (code) => 
     apiClient.post('/api/plantuml/validate', { code }),
   
+  // 지원되는 형식 목록
   getSupportedFormats: () =>
     apiClient.get('/api/plantuml/formats'),
+  
+  // PlantUML 엔진 테스트
+  testEngine: () =>
+    apiClient.get('/api/plantuml/test'),
+  
+  // 엔진 상태 확인
+  getEngineStatus: () =>
+    apiClient.get('/api/plantuml/engine/status'),
+  
+  // 엔진 모드 설정 (온라인/오프라인)
+  setEngineMode: (offline = false) =>
+    apiClient.post('/api/plantuml/engine/mode', null, { params: { offline } }),
+  
+  // PlantUML JAR 다운로드 (오프라인 모드용)
+  downloadJar: () =>
+    apiClient.post('/api/plantuml/engine/download-jar'),
 };
 
-// 파일 시스템 API
+// 로컬 파일 시스템 API - Backend 실제 엔드포인트 사용
 export const fileSystemAPI = {
-  // 파일 목록 조회
-  listFiles: (path = '/') => 
-    apiClient.get('/api/filesystem/list', { params: { path } }),
+  // 워크스페이스 초기화
+  initializeWorkspace: () =>
+    apiClient.post('/api/local-files/workspace/initialize'),
   
-  // 파일 읽기
-  readFile: (filePath) => 
-    apiClient.get('/api/filesystem/read', { params: { path: filePath } }),
+  // 워크스페이스 상태 조회
+  getWorkspaceStatus: () =>
+    apiClient.get('/api/local-files/workspace/status'),
   
-  // 파일 생성/저장
-  createFile: (fileData) => 
-    apiClient.post('/api/filesystem/create', fileData),
+  // 프로젝트 생성
+  createProject: (name, description = '') =>
+    apiClient.post('/api/local-files/projects', { name, description }),
   
-  // 파일 업데이트
-  updateFile: (filePath, content) => 
-    apiClient.put('/api/filesystem/update', { path: filePath, content }),
+  // 프로젝트 목록 조회
+  listProjects: () =>
+    apiClient.get('/api/local-files/projects'),
   
-  // 파일 삭제
-  deleteItem: (filePath) => 
-    apiClient.delete('/api/filesystem/delete', { params: { path: filePath } }),
+  // 프로젝트 변경
+  switchProject: (projectId) =>
+    apiClient.post('/api/local-files/projects/switch', { project_id: projectId }),
   
-  // 폴더 생성
-  createFolder: (folderData) => 
-    apiClient.post('/api/filesystem/folder', folderData),
+  // 프로젝트 파일 목록
+  listProjectFiles: (projectId, path = '') =>
+    apiClient.get(`/api/local-files/projects/${projectId}/files`, { params: { path } }),
   
-  // 파일 업로드
-  uploadFile: (fileData) => {
-    if (fileData instanceof FormData) {
-      return apiClient.post('/api/filesystem/upload', fileData, {
-        headers: { 'Content-Type': 'multipart/form-data' }
-      });
-    } else {
-      return apiClient.post('/api/filesystem/upload', fileData);
-    }
-  },
-  
-  // 파일 다운로드
-  downloadFile: (filePath, format = 'puml') => 
-    apiClient.get('/api/filesystem/download', { 
-      params: { path: filePath, format },
-      responseType: 'blob' 
+  // 프로젝트 파일 읽기
+  readProjectFile: (projectId, filePath) =>
+    apiClient.get(`/api/local-files/projects/${projectId}/files/content`, { 
+      params: { file_path: filePath } 
     }),
   
-  // 파일 이름 변경
-  renameItem: (oldPath, newPath) => 
-    apiClient.put('/api/filesystem/rename', { oldPath, newPath }),
-  
-  // 파일 복사
-  copyItem: (sourcePath, targetPath) => 
-    apiClient.post('/api/filesystem/copy', { sourcePath, targetPath }),
-  
-  // 파일 이동
-  moveItem: (sourcePath, targetPath) => 
-    apiClient.put('/api/filesystem/move', { sourcePath, targetPath }),
-  
-  // 파일 검색
-  searchFiles: (query, path = '/') => 
-    apiClient.get('/api/filesystem/search', { params: { query, path } }),
-  
-  // 최근 파일 목록
-  getRecentFiles: (limit = 10) => 
-    apiClient.get('/api/filesystem/recent', { params: { limit } }),
-  
-  // 파일 정보 조회
-  getFileInfo: (filePath) => 
-    apiClient.get('/api/filesystem/info', { params: { path: filePath } }),
-};
-
-// 사용자 설정 API
-export const settingsAPI = {
-  // 설정 조회
-  getSettings: () => 
-    apiClient.get('/api/settings'),
-  
-  // 설정 저장
-  saveSettings: (settings) => 
-    apiClient.post('/api/settings', settings),
-  
-  // 테마 설정
-  setTheme: (theme) => 
-    apiClient.put('/api/settings/theme', { theme }),
-  
-  // 편집기 설정
-  setEditorConfig: (config) => 
-    apiClient.put('/api/settings/editor', config),
-};
-
-// AI 연동 API (MCP)
-export const aiAPI = {
-  // AI 연결 상태 확인
-  checkConnection: () => 
-    apiClient.get('/api/ai/status'),
-  
-  // AI에게 다이어그램 생성 요청
-  generateDiagram: (prompt, diagramType = 'sequence') => 
-    apiClient.post('/api/ai/generate', { prompt, diagramType }),
-  
-  // AI에게 다이어그램 개선 요청
-  improveDiagram: (code, instructions) => 
-    apiClient.post('/api/ai/improve', { code, instructions }),
-  
-  // AI에게 다이어그램 설명 요청
-  explainDiagram: (code) => 
-    apiClient.post('/api/ai/explain', { code }),
-  
-  // AI에게 오류 수정 요청
-  fixErrors: (code, errors) => 
-    apiClient.post('/api/ai/fix', { code, errors }),
-  
-  // 사용 가능한 AI 모델 목록
-  getAvailableModels: () => 
-    apiClient.get('/api/ai/models'),
-  
-  // AI 모델 설정
-  setModel: (modelId) => 
-    apiClient.put('/api/ai/model', { modelId }),
-};
-
-// 템플릿 API
-export const templateAPI = {
-  // 템플릿 목록 조회
-  getTemplates: (category = 'all') => 
-    apiClient.get('/api/templates', { params: { category } }),
-  
-  // 템플릿 상세 조회
-  getTemplate: (templateId) => 
-    apiClient.get(`/api/templates/${templateId}`),
-  
-  // 사용자 정의 템플릿 저장
-  saveTemplate: (templateData) => 
-    apiClient.post('/api/templates', templateData),
-  
-  // 템플릿 삭제
-  deleteTemplate: (templateId) => 
-    apiClient.delete(`/api/templates/${templateId}`),
-  
-  // 템플릿 카테고리 목록
-  getCategories: () => 
-    apiClient.get('/api/templates/categories'),
-};
-
-// 공유 API
-export const shareAPI = {
-  // 다이어그램 공유 링크 생성
-  createShareLink: (fileData, options = {}) => 
-    apiClient.post('/api/share/create', { fileData, options }),
-  
-  // 공유 다이어그램 조회
-  getSharedDiagram: (shareId) => 
-    apiClient.get(`/api/share/${shareId}`),
-  
-  // 공유 링크 목록 조회
-  getSharedLinks: () => 
-    apiClient.get('/api/share/list'),
-  
-  // 공유 링크 삭제
-  deleteShareLink: (shareId) => 
-    apiClient.delete(`/api/share/${shareId}`),
-  
-  // 공유 링크 설정 업데이트
-  updateShareSettings: (shareId, settings) => 
-    apiClient.put(`/api/share/${shareId}/settings`, settings),
-};
-
-// 내보내기 API
-export const exportAPI = {
-  // 다이어그램 내보내기
-  exportDiagram: (code, format, options = {}) => 
-    apiClient.post('/api/export', { code, format, options }, {
-      responseType: 'blob'
+  // 프로젝트 파일 저장
+  saveProjectFile: (projectId, filePath, content) =>
+    apiClient.post(`/api/local-files/projects/${projectId}/files/save`, {
+      project_id: projectId,
+      file_path: filePath,
+      content
     }),
   
-  // 지원되는 내보내기 형식 목록
-  getSupportedFormats: () => 
-    apiClient.get('/api/export/formats'),
-  
-  // 배치 내보내기
-  batchExport: (files, format, options = {}) => 
-    apiClient.post('/api/export/batch', { files, format, options }, {
-      responseType: 'blob'
+  // 프로젝트 파일 삭제
+  deleteProjectFile: (projectId, filePath) =>
+    apiClient.delete(`/api/local-files/projects/${projectId}/files`, {
+      params: { file_path: filePath }
     }),
+  
+  // 파일 백업 생성
+  createFileBackup: (projectId, filePath) =>
+    apiClient.post(`/api/local-files/projects/${projectId}/files/backup`, {
+      project_id: projectId,
+      file_path: filePath
+    }),
+  
+  // 프로젝트 통계
+  getProjectStatistics: (projectId) =>
+    apiClient.get(`/api/local-files/projects/${projectId}/statistics`),
+  
+  // 하위 호환성을 위한 기본 메서드들
+  listFiles: (path = '/') => fileSystemAPI.listProjectFiles('default', path),
+  readFile: (filePath) => fileSystemAPI.readProjectFile('default', filePath),
+  createFile: (fileData) => fileSystemAPI.saveProjectFile('default', fileData.path, fileData.content),
+  updateFile: (filePath, content) => fileSystemAPI.saveProjectFile('default', filePath, content),
+  deleteItem: (filePath) => fileSystemAPI.deleteProjectFile('default', filePath),
+};  
+  // 프로젝트 파일 읽기
+  readProjectFile: (projectId, filePath) =>
+    apiClient.get(`/api/local-files/projects/${projectId}/files/content`, { 
+      params: { file_path: filePath } 
+    }),
+  
+  // 프로젝트 파일 저장
+  saveProjectFile: (projectId, filePath, content) =>
+    apiClient.post(`/api/local-files/projects/${projectId}/files/save`, {
+      project_id: projectId,
+      file_path: filePath,
+      content
+    }),
+  
+  // 프로젝트 파일 삭제
+  deleteProjectFile: (projectId, filePath) =>
+    apiClient.delete(`/api/local-files/projects/${projectId}/files`, {
+      params: { file_path: filePath }
+    }),
+  
+  // 파일 백업 생성
+  createFileBackup: (projectId, filePath) =>
+    apiClient.post(`/api/local-files/projects/${projectId}/files/backup`, {
+      project_id: projectId,
+      file_path: filePath
+    }),
+  
+  // 프로젝트 통계
+  getProjectStatistics: (projectId) =>
+    apiClient.get(`/api/local-files/projects/${projectId}/statistics`),
+  
+  // 하위 호환성을 위한 기본 메서드들
+  listFiles: (path = '/') => fileSystemAPI.listProjectFiles('default', path),
+  readFile: (filePath) => fileSystemAPI.readProjectFile('default', filePath),
+  createFile: (fileData) => fileSystemAPI.saveProjectFile('default', fileData.path, fileData.content),
+  updateFile: (filePath, content) => fileSystemAPI.saveProjectFile('default', filePath, content),
+  deleteItem: (filePath) => fileSystemAPI.deleteProjectFile('default', filePath),
 };
 
-// 헬스체크 및 시스템 API
+// 시스템 API
 export const systemAPI = {
   // 헬스체크
   healthCheck: () => 
     apiClient.get('/health'),
   
-  // 시스템 정보
-  getSystemInfo: () => 
-    apiClient.get('/api/system/info'),
+  // 서버 연결 상태 확인
+  checkConnection: checkServerConnection,
   
-  // 서버 상태
-  getServerStatus: () => 
-    apiClient.get('/api/system/status'),
-  
-  // 로그 조회
-  getLogs: (level = 'info', limit = 100) => 
-    apiClient.get('/api/system/logs', { params: { level, limit } }),
+  // 로컬 파일 API 헬스체크
+  localFilesHealth: () =>
+    apiClient.get('/api/local-files/health'),
 };
 
 // 기본 API 객체 (하위 호환성)
 const api = {
   ...plantUMLAPI,
   healthCheck: systemAPI.healthCheck,
+  checkConnection: systemAPI.checkConnection,
+  uploadFile: fileSystemAPI.saveProjectFile,
+  downloadFile: fileSystemAPI.readProjectFile,
+  listFiles: fileSystemAPI.listFiles,
+  deleteFile: fileSystemAPI.deleteItem,
+};
+
+export default api;  
+  // 프로젝트 파일 읽기
+  readProjectFile: (projectId, filePath) =>
+    apiClient.get(`/api/local-files/projects/${projectId}/files/content`, { 
+      params: { file_path: filePath } 
+    }),
+  
+  // 프로젝트 파일 저장
+  saveProjectFile: (projectId, filePath, content) =>
+    apiClient.post(`/api/local-files/projects/${projectId}/files/save`, {
+      project_id: projectId,
+      file_path: filePath,
+      content
+    }),
+  
+  // 프로젝트 파일 삭제
+  deleteProjectFile: (projectId, filePath) =>
+    apiClient.delete(`/api/local-files/projects/${projectId}/files`, {
+      params: { file_path: filePath }
+    }),
+  
+  // 프로젝트 통계
+  getProjectStatistics: (projectId) =>
+    apiClient.get(`/api/local-files/projects/${projectId}/statistics`),
+  
+  // 하위 호환성을 위한 메서드들
+  listFiles: (path = '/') => fileSystemAPI.listProjectFiles('default', path),
+  readFile: (filePath) => fileSystemAPI.readProjectFile('default', filePath),
+  createFile: (fileData) => fileSystemAPI.saveProjectFile('default', fileData.path, fileData.content),
+  updateFile: (filePath, content) => fileSystemAPI.saveProjectFile('default', filePath, content),
+  deleteItem: (filePath) => fileSystemAPI.deleteProjectFile('default', filePath),
+};
+
+// 시스템 API
+export const systemAPI = {
+  // 헬스체크
+  healthCheck: () => apiClient.get('/api/health'),
+  
+  // 서버 연결 상태 확인
+  checkConnection: checkServerConnection,
+  
+  // 로컬 파일 시스템 헬스체크
+  localFilesHealthCheck: () => apiClient.get('/api/local-files/health'),
+};
+
+// 기본 API 객체 (하위 호환성)
+const api = {
+  ...plantUMLAPI,
+  ...systemAPI,
+  // 기본 파일 시스템 메서드들
   uploadFile: fileSystemAPI.uploadFile,
   downloadFile: fileSystemAPI.downloadFile,
   listFiles: fileSystemAPI.listFiles,
