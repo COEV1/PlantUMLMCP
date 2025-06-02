@@ -22,7 +22,7 @@ const DiagramViewer = ({ plantUMLCode, theme }) => {
     try {
       // 백엔드 API로 렌더링 요청
       const response = await apiClient.renderPlantUML(plantUMLCode);
-      setDiagramSvg(response.data.svg);
+      setDiagramSvg(response.data.data);
     } catch (err) {
       console.error('다이어그램 렌더링 실패:', err);
       setError('다이어그램을 렌더링할 수 없습니다.');

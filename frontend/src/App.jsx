@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from 'react-resizable-panels';
+import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels';
 import FileExplorer from './components/FileExplorer';
 import CodeEditor from './components/CodeEditor';
 import DiagramViewer from './components/DiagramViewer';
@@ -57,38 +57,38 @@ Bob -> Alice: Hi there!
       />
       
       <div className="app-content">
-        <ResizablePanelGroup direction="horizontal">
+        <PanelGroup direction="horizontal">
           {/* 파일 탐색기 패널 */}
-          <ResizablePanel defaultSize={20} minSize={15} maxSize={30}>
+          <Panel defaultSize={20} minSize={15} maxSize={30}>
             <FileExplorer 
               onFileSelect={handleFileSelect}
               currentFile={currentFile}
             />
-          </ResizablePanel>
+          </Panel>
           
-          <ResizableHandle />
+          <PanelResizeHandle />
           
           {/* 코드 편집기 패널 */}
-          <ResizablePanel defaultSize={50} minSize={30}>
+          <Panel defaultSize={50} minSize={30}>
             <CodeEditor
               code={plantUMLCode}
               onChange={handleCodeChange}
               theme={theme}
               currentFile={currentFile}
             />
-          </ResizablePanel>
+          </Panel>
           
-          <ResizableHandle />
+          <PanelResizeHandle />
           
           {/* 다이어그램 뷰어 패널 */}
-          <ResizablePanel defaultSize={30} minSize={20}>
+          <Panel defaultSize={30} minSize={20}>
             <DiagramViewer
               plantUMLCode={plantUMLCode}
               diagramData={diagramData}
               theme={theme}
             />
-          </ResizablePanel>
-        </ResizablePanelGroup>
+          </Panel>
+        </PanelGroup>
       </div>
       
       <StatusBar 
