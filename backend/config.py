@@ -3,7 +3,7 @@ FastAPI 서버 설정 파일
 """
 
 import os
-from pydantic import BaseSettings
+from pydantic_settings import BaseSettings
 from typing import List
 
 
@@ -22,7 +22,9 @@ class Settings(BaseSettings):
     # CORS 설정
     ALLOWED_ORIGINS: List[str] = [
         "http://localhost:3000",
-        "http://127.0.0.1:3000"
+        "http://127.0.0.1:3000",
+        "http://localhost:5173",  # Vite 기본 포트
+        "http://127.0.0.1:5173"
     ]
     
     # 파일 업로드 설정
