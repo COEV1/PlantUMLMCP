@@ -15,7 +15,10 @@ class PlantUMLService:
     """PlantUML 다이어그램 생성 및 처리 서비스"""
     
     def __init__(self):
-        self.plantuml_server = plantuml.PlantUML(url='http://www.plantuml.com/plantuml/img/')
+        # SVG 형식으로 지정
+        self.plantuml_server = plantuml.PlantUML(url='http://www.plantuml.com/plantuml/svg/')
+        self.plantuml_png_server = plantuml.PlantUML(url='http://www.plantuml.com/plantuml/img/')
+        self.plantuml_txt_server = plantuml.PlantUML(url='http://www.plantuml.com/plantuml/txt/')
         
     async def test_engine(self) -> bool:
         """PlantUML 엔진 테스트"""
@@ -61,18 +64,28 @@ class PlantUMLService:
     def _render_svg(self, code: str) -> str:
         """SVG 형식으로 렌더링"""
         # PlantUML 라이브러리를 사용한 SVG 생성
-        return self.plantuml_server.processes(code)
+        result = self.plantuml_server.processes(code)
+        # bytes를 string으로 변환
+        if isinstance(result, bytes):
+            return result.decode('utf-8')
+        return result
     
     def _render_png(self, code: str) -> str:
         """PNG 형식으로 렌더링 (Base64 인코딩)"""
         import base64
-        png_data = self.plantuml_server.processes(code)
+        png_data = self.plantuml_png_server.processes(code)
         return base64.b64encode(png_data).decode('utf-8') if png_data else ""
     
     def _render_txt(self, code: str) -> str:
         """텍스트 형식으로 렌더링"""
-        # 간단한 텍스트 변환 (실제로는 PlantUML의 ASCII 출력 사용)
-        return f"PlantUML Code:\n{code}\n\n[ASCII diagram would be generated here]"
+        # PlantUML의 텍스트 출력 사용
+        try:
+            result = self.plantuml_txt_server.processes(code)
+            if isinstance(result, bytes):
+                return result.decode('utf-8')
+            return result
+        except Exception:
+            return f"PlantUML Code:\n{code}\n\n[ASCII diagram generation failed]"
     
     async def validate(self, code: str) -> Tuple[bool, Optional[str]]:
         """PlantUML 코드 문법 검증"""
