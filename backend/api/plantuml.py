@@ -103,3 +103,107 @@ async def get_supported_formats():
             {"name": "txt", "description": "ASCII Art", "mime_type": "text/plain"}
         ]
     }
+
+
+@router.get("/engine/status")
+async def get_engine_status():
+    """PlantUML 엔진 상태 정보"""
+    try:
+        service = PlantUMLService()
+        status = service.get_engine_status()
+        
+        return {
+            "status": "success",
+            "engine_info": status,
+            "test_result": await service.test_engine()
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"엔진 상태 확인 실패: {str(e)}")
+
+
+@router.post("/engine/mode")
+async def set_engine_mode(offline: bool = False):
+    """PlantUML 엔진 모드 설정 (온라인/오프라인)"""
+    try:
+        service = PlantUMLService()
+        
+        if offline and not service.is_offline_capable():
+            return {
+                "success": False,
+                "message": "오프라인 모드를 사용할 수 없습니다. Java와 PlantUML JAR이 필요합니다.",
+                "recommendations": {
+                    "install_java": "Java 설치: brew install openjdk",
+                    "download_jar": "POST /api/plantuml/engine/download-jar 엔드포인트 사용"
+                }
+            }
+        
+        await service.set_offline_mode(offline)
+        
+        return {
+            "success": True,
+            "mode": "offline" if offline else "online",
+            "message": f"엔진 모드가 {'오프라인' if offline else '온라인'}으로 설정되었습니다."
+        }
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"모드 설정 실패: {str(e)}")
+
+
+@router.post("/engine/download-jar")
+async def download_plantuml_jar():
+    """PlantUML JAR 파일 다운로드 (오프라인 모드 준비)"""
+    try:
+        service = PlantUMLService()
+        success = await service.download_plantuml_jar()
+        
+        if success:
+            return {
+                "success": True,
+                "message": "PlantUML JAR 파일이 성공적으로 다운로드되었습니다.",
+                "jar_path": str(service.plantuml_jar_path),
+                "offline_capable": service.is_offline_capable()
+            }
+        else:
+            return {
+                "success": False,
+                "message": "PlantUML JAR 다운로드에 실패했습니다.",
+                "error": "네트워크 연결을 확인하고 다시 시도해주세요."
+            }
+            
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"JAR 다운로드 실패: {str(e)}")
+
+
+@router.get("/engine/formats")
+async def get_supported_formats():
+    """지원하는 출력 형식 목록 (개선된 버전)"""
+    service = PlantUMLService()
+    formats = service.get_supported_formats()
+    
+    return {
+        "formats": [
+            {
+                "name": "svg", 
+                "description": "Scalable Vector Graphics", 
+                "mime_type": "image/svg+xml",
+                "offline_support": True,
+                "recommended": True
+            },
+            {
+                "name": "png", 
+                "description": "Portable Network Graphics", 
+                "mime_type": "image/png",
+                "offline_support": True,
+                "recommended": False
+            },
+            {
+                "name": "txt", 
+                "description": "ASCII Art", 
+                "mime_type": "text/plain",
+                "offline_support": True,
+                "recommended": False
+            }
+        ],
+        "default_format": "svg",
+        "engine_status": service.get_engine_status()
+    }
