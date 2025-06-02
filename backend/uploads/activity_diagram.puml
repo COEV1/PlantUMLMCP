@@ -1,0 +1,22 @@
+@startuml
+title Simple Activity Diagram
+
+start
+:Initialize System;
+if (User Authenticated?) then (yes)
+  :Load User Profile;
+  :Display Dashboard;
+else (no)
+  :Show Login Page;
+  :User Login;
+  if (Credentials Valid?) then (yes)
+    :Load User Profile;
+    :Display Dashboard;
+  else (no)
+    :Show Error Message;
+    stop
+  endif
+endif
+:User Interaction;
+stop
+@enduml

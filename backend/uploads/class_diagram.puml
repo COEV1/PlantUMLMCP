@@ -1,0 +1,23 @@
+@startuml
+title Simple Class Diagram
+
+class User {
+  -String name
+  -String email
+  +getName()
+  +setName()
+  +getEmail()
+  +setEmail()
+}
+
+class Order {
+  -int id
+  -Date orderDate
+  -List<Item> items
+  +addItem()
+  +removeItem()
+  +getTotal()
+}
+
+User ||--o{ Order : places
+@enduml

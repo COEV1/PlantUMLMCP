@@ -1,0 +1,25 @@
+@startuml
+title PlantUMLMCP Use Case Diagram
+
+left to right direction
+skinparam packageStyle rectangle
+
+actor User
+actor Admin
+
+rectangle PlantUMLMCP {
+  User --> (Create Diagram)
+  User --> (Edit Diagram) 
+  User --> (Save Diagram)
+  User --> (Export Diagram)
+  User --> (View Diagram)
+  
+  Admin --> (Manage Files)
+  Admin --> (Configure System)
+  Admin --> (Monitor Usage)
+  
+  (Create Diagram) .> (Validate Syntax) : include
+  (Edit Diagram) .> (Validate Syntax) : include
+  (Export Diagram) .> (Render Diagram) : include
+}
+@enduml

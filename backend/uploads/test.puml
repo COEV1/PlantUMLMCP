@@ -1,0 +1,5 @@
+@startuml
+title Test Diagram
+A -> B: Hello
+B -> A: Hi
+@enduml

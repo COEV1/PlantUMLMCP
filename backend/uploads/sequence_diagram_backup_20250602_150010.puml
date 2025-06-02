@@ -1,0 +1,8 @@
+@startuml
+title Simple Sequence Diagram
+
+Alice -> Bob: Hello Bob, how are you?
+Bob --> Alice: I am good thanks!
+Alice -> Bob: What are you doing?
+Bob --> Alice: I am working on PlantUML
+@enduml
