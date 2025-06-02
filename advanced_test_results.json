@@ -1,0 +1,34 @@
+{
+  "class_svg": {
+    "success": true,
+    "size": 6409
+  },
+  "activity_svg": {
+    "success": true,
+    "size": 5091
+  },
+  "usecase_svg": {
+    "success": true,
+    "size": 3880
+  },
+  "png_test": {
+    "success": true,
+    "size": 11902
+  },
+  "validation_valid": {
+    "success": true,
+    "valid": true
+  },
+  "validation_missing start": {
+    "success": true,
+    "valid": false
+  },
+  "validation_missing end": {
+    "success": true,
+    "valid": false
+  },
+  "validation_empty": {
+    "success": true,
+    "valid": false
+  }
+}
