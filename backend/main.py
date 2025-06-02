@@ -13,6 +13,7 @@ from config import settings
 from api.health import router as health_router
 from api.plantuml import router as plantuml_router
 from api.files import router as files_router
+from api.local_file_api import router as local_files_router
 
 # FastAPI 앱 초기화
 app = FastAPI(
@@ -35,6 +36,7 @@ app.add_middleware(
 app.include_router(health_router)
 app.include_router(plantuml_router)
 app.include_router(files_router)
+app.include_router(local_files_router)
 
 # 정적 파일 서빙 (업로드된 파일들)
 BASE_DIR = Path(__file__).parent
