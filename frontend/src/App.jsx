@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels';
+import Layout from './components/Layout';
 import FileExplorer from './components/FileExplorer';
 import CodeEditor from './components/CodeEditor';
 import DiagramViewer from './components/DiagramViewer';
@@ -57,37 +57,31 @@ Bob -> Alice: Hi there!
       />
       
       <div className="app-content">
-        <PanelGroup direction="horizontal">
-          {/* 파일 탐색기 패널 */}
-          <Panel defaultSize={20} minSize={15} maxSize={30}>
+        <Layout
+          leftPanel={
             <FileExplorer 
               onFileSelect={handleFileSelect}
               currentFile={currentFile}
             />
-          </Panel>
-          
-          <PanelResizeHandle />
-          
-          {/* 코드 편집기 패널 */}
-          <Panel defaultSize={50} minSize={30}>
+          }
+          centerPanel={
             <CodeEditor
               code={plantUMLCode}
               onChange={handleCodeChange}
               theme={theme}
               currentFile={currentFile}
             />
-          </Panel>
-          
-          <PanelResizeHandle />
-          
-          {/* 다이어그램 뷰어 패널 */}
-          <Panel defaultSize={30} minSize={20}>
+          }
+          rightPanel={
             <DiagramViewer
               plantUMLCode={plantUMLCode}
               theme={theme}
             />
-          </Panel>
-        </PanelGroup>
+          }
+          defaultSizes={{ left: 22, center: 48, right: 30 }}
+          minSizes={{ left: 15, center: 35, right: 20 }}
+          maxSizes={{ left: 35, center: 65, right: 50 }}
+        />
       </div>
       
       <StatusBar 

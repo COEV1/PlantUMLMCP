@@ -9,6 +9,13 @@ from fastapi.staticfiles import StaticFiles
 import uvicorn
 from pathlib import Path
 
+import sys
+from pathlib import Path
+
+# 백엔드 디렉토리를 Python 경로에 추가
+backend_dir = Path(__file__).parent
+sys.path.insert(0, str(backend_dir))
+
 from config import settings
 from api.health import router as health_router
 from api.plantuml import router as plantuml_router
