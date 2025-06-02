@@ -1,0 +1,39 @@
+{
+  "name": "plantumlmcp",
+  "version": "1.0.0",
+  "description": "PlantUML Model Communication Platform - AI와 협업하여 PlantUML 다이어그램을 생성하는 웹 플랫폼",
+  "main": "backend/main.py",
+  "scripts": {
+    "install-all": "pip install -r requirements.txt && cd frontend && npm install",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && python main.py",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "test": "cd backend && python -m pytest",
+    "lint": "cd frontend && npm run lint",
+    "start": "npm run dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/foxywolf-hub/PlantUMLMCP.git"
+  },
+  "keywords": [
+    "plantuml",
+    "diagram",
+    "ai",
+    "claude",
+    "mcp",
+    "web-app",
+    "react",
+    "fastapi"
+  ],
+  "author": "Foxywolf & Claude Sonnet 4",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "python": ">=3.8.0"
+  }
+}
