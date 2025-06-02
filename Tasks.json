@@ -1,0 +1,32 @@
+{
+  "project": {
+    "name": "PlantUMLMCP",
+    "description": "PlantUML Model Communication Platform",
+    "version": "0.1.0",
+    "start_date": "2025-06-02",
+    "repository": "foxywolf-hub/PlantUMLMCP.git",
+    "local_path": "~/Project/PlantUMLMCP"
+  },
+  "phases": [
+    {
+      "name": "Phase 1 - MVP",
+      "description": "오프라인 기본 기능 구현",
+      "duration": "4주",
+      "status": "진행중"
+    },
+    {
+      "name": "Phase 2 - AI 연동", 
+      "description": "FastMCP를 통한 AI 기능 추가",
+      "duration": "6주",
+      "status": "대기"
+    },
+    {
+      "name": "Phase 3 - 고급 기능",
+      "description": "템플릿, 협업, 최적화",
+      "duration": "8주", 
+      "status": "대기"
+    }
+  ],
+  "current_task": "T001",
+  "last_updated": "2025-06-02"
+}
