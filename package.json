@@ -3,15 +3,23 @@
   "version": "1.0.0",
   "description": "PlantUML Model Communication Platform - AI와 협업하여 PlantUML 다이어그램을 생성하는 웹 플랫폼",
   "main": "backend/main.py",
+  "homepage": "https://github.com/foxywolf-hub/PlantUMLMCP",
   "scripts": {
-    "install-all": "pip install -r requirements.txt && cd frontend && npm install",
-    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
-    "dev:backend": "cd backend && python main.py",
-    "dev:frontend": "cd frontend && npm run dev",
+    "install-all": "python scripts/install.py",
+    "start": "python scripts/start.py",
+    "dev": "python scripts/start.py dev",
+    "prod": "python scripts/start.py prod",
     "build": "cd frontend && npm run build",
-    "test": "cd backend && python -m pytest",
+    "test": "cd backend && python -m pytest && cd ../frontend && npm test",
+    "test:backend": "cd backend && python -m pytest",
+    "test:frontend": "cd frontend && npm test",
     "lint": "cd frontend && npm run lint",
-    "start": "npm run dev"
+    "lint:fix": "cd frontend && npm run lint:fix",
+    "clean": "rm -rf frontend/dist frontend/node_modules venv __pycache__ .pytest_cache",
+    "docker:build": "docker build -t plantumlmcp .",
+    "docker:dev": "docker-compose --profile dev up",
+    "docker:prod": "docker-compose --profile production up -d",
+    "docker:down": "docker-compose down"
   },
   "repository": {
     "type": "git",
@@ -25,15 +33,56 @@
     "mcp",
     "web-app",
     "react",
-    "fastapi"
+    "fastapi",
+    "offline",
+    "modeling",
+    "uml",
+    "sequence-diagram",
+    "class-diagram",
+    "usecase-diagram"
   ],
-  "author": "Foxywolf & Claude Sonnet 4",
+  "author": {
+    "name": "Foxywolf & Claude Sonnet 4",
+    "email": "foxywolf.hub@gmail.com",
+    "url": "https://github.com/foxywolf-hub"
+  },
   "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/foxywolf-hub/PlantUMLMCP/issues"
+  },
   "devDependencies": {
     "concurrently": "^8.2.2"
   },
   "engines": {
     "node": ">=16.0.0",
+    "npm": ">=8.0.0",
     "python": ">=3.8.0"
-  }
+  },
+  "os": [
+    "win32",
+    "darwin", 
+    "linux"
+  ],
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/foxywolf-hub"
+  },
+  "config": {
+    "unsafe-perm": true
+  },
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "files": [
+    "backend/",
+    "frontend/src/",
+    "frontend/public/",
+    "frontend/package.json",
+    "frontend/vite.config.js",
+    "scripts/",
+    "requirements.txt",
+    "README.md",
+    "LICENSE"
+  ]
 }

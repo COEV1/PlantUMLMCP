@@ -1,0 +1,59 @@
+# PlantUMLMCP 개발용 Docker 설정
+# 핫 리로드와 개발 도구를 포함한 개발 환경
+
+FROM node:18-alpine AS base
+
+# Java 및 개발 도구 설치
+RUN apk add --no-cache \
+    python3 \
+    py3-pip \
+    openjdk11-jre \
+    graphviz \
+    curl \
+    git
+
+WORKDIR /app
+
+# Python 가상환경 설정
+RUN python3 -m venv venv
+ENV PATH="/app/venv/bin:$PATH"
+
+# 개발 스테이지
+FROM base AS development
+
+# Python 개발 의존성 설치
+COPY requirements-dev.txt .
+RUN pip install -r requirements-dev.txt
+
+# Node.js 의존성 설치
+COPY frontend/package*.json ./frontend/
+RUN cd frontend && npm install
+
+# 소스 코드 복사
+COPY . .
+
+# 개발 서버 포트 노출
+EXPOSE 8000 5173
+
+# 개발 서버 시작 스크립트
+CMD ["sh", "-c", "cd frontend && npm run dev & cd backend && python main.py --reload"]
+
+# 프로덕션 스테이지
+FROM base AS production
+
+# 프로덕션 의존성만 설치
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+# Frontend 빌드
+COPY frontend/ ./frontend/
+RUN cd frontend && npm ci --only=production && npm run build
+
+# Backend 복사
+COPY backend/ ./backend/
+
+# 포트 노출
+EXPOSE 8000
+
+# 프로덕션 서버 시작
+CMD ["python", "backend/main.py"]
