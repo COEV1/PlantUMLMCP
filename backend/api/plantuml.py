@@ -207,3 +207,51 @@ async def get_supported_formats():
         "default_format": "svg",
         "engine_status": service.get_engine_status()
     }
+
+
+
+@router.post("/export")
+async def export_diagram(request: PlantUMLRequest):
+    """다이어그램 내보내기 - 파일 다운로드 준비"""
+    try:
+        service = PlantUMLService()
+        
+        # 지원하는 형식 확인
+        supported_formats = ["svg", "png", "txt"]
+        if request.format not in supported_formats:
+            raise HTTPException(
+                status_code=400, 
+                detail=f"Unsupported export format: {request.format}. Supported: {supported_formats}"
+            )
+        
+        # 렌더링 실행
+        result = await service.render(request.code, request.format)
+        
+        from datetime import datetime
+        
+        return {
+            "success": True,
+            "data": result,
+            "format": request.format,
+            "size": len(result) if result else 0,
+            "timestamp": datetime.now().isoformat(),
+            "mime_type": _get_mime_type(request.format)
+        }
+        
+    except Exception as e:
+        return {
+            "success": False,
+            "error": str(e),
+            "format": request.format
+        }
+
+
+def _get_mime_type(format: str) -> str:
+    """형식에 따른 MIME 타입 반환"""
+    mime_types = {
+        "svg": "image/svg+xml",
+        "png": "image/png",
+        "txt": "text/plain",
+        "pdf": "application/pdf"
+    }
+    return mime_types.get(format, "application/octet-stream")
