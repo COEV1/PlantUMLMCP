@@ -8,6 +8,7 @@ from typing import Dict, Any, List, Optional
 import logging
 from .nlp_processor import NLPPlantUMLConverter
 from .plantuml_analyzer import PlantUMLAnalyzer
+from .ai_request_manager import get_ai_request_manager, RequestPriority
 
 logger = logging.getLogger(__name__)
 
@@ -57,7 +58,7 @@ def register_plantuml_tools(mcp_server):
                     "success": True,
                     "diagram_type": result["diagram_type"],
                     "explanation": result["explanation"],
-                    "quality_score": result["quality"]["score"],
+                    "quality_score": result["quality_score"],
                     "suggestions": result["quality"]["suggestions"]
                 }
             else:
@@ -73,6 +74,87 @@ def register_plantuml_tools(mcp_server):
                 "explanation": "시스템 오류가 발생했습니다."
             }
     
+    # AI 요청 관리 도구들
+    @mcp_server.tool("submit_ai_request")
+    async def submit_ai_request(tool_name: str, parameters: dict, priority: str = "normal") -> Dict[str, Any]:
+        """AI 요청을 비동기 큐에 제출합니다."""
+        try:
+            manager = await get_ai_request_manager()
+            
+            # 우선순위 변환
+            priority_map = {
+                "low": RequestPriority.LOW,
+                "normal": RequestPriority.NORMAL,
+                "high": RequestPriority.HIGH,
+                "urgent": RequestPriority.URGENT
+            }
+            req_priority = priority_map.get(priority.lower(), RequestPriority.NORMAL)
+            
+            # 요청 제출
+            request_id = await manager.submit_request(
+                tool_name=tool_name,
+                parameters=parameters,
+                priority=req_priority
+            )
+            
+            return {
+                "success": True,
+                "request_id": request_id,
+                "status": "submitted",
+                "priority": priority
+            }
+            
+        except Exception as e:
+            return {
+                "success": False,
+                "error": f"요청 제출 실패: {str(e)}"
+            }
+    
+    @mcp_server.tool("get_request_status")
+    async def get_request_status(request_id: str) -> Dict[str, Any]:
+        """AI 요청 상태를 조회합니다."""
+        try:
+            manager = await get_ai_request_manager()
+            request = await manager.get_request_result(request_id)
+            
+            if not request:
+                return {
+                    "success": False,
+                    "error": "요청을 찾을 수 없습니다"
+                }
+            
+            return {
+                "success": True,
+                "request": request.to_dict()
+            }
+            
+        except Exception as e:
+            return {
+                "success": False,
+                "error": f"상태 조회 실패: {str(e)}"
+            }
+    
+    @mcp_server.tool("get_ai_manager_stats")
+    async def get_ai_manager_stats() -> Dict[str, Any]:
+        """AI 요청 관리자 통계를 조회합니다."""
+        try:
+            manager = await get_ai_request_manager()
+            stats = await manager.get_statistics()
+            health = await manager.health_check()
+            
+            return {
+                "success": True,
+                "statistics": stats,
+                "health": health
+            }
+            
+        except Exception as e:
+            return {
+                "success": False,
+                "error": f"통계 조회 실패: {str(e)}"
+            }
+    
+    logger.info("✅ AI 요청 관리 도구 등록 완료")
     logger.info("✅ PlantUML MCP 도구 등록 완료")
 
 
