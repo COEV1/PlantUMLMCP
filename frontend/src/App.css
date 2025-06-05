@@ -610,3 +610,103 @@ body {
   bottom: 0;
   z-index: -1;
 }
+
+/* 테마 전환 애니메이션 */
+.theme-transitioning,
+.theme-transitioning * {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease !important;
+}
+
+/* 테마 전환 중 비활성화할 스타일들 */
+.theme-transitioning .spinning {
+  animation-play-state: paused;
+}
+
+/* 개선된 다크 테마 변수 */
+[data-theme="dark"] {
+  /* 다크 테마 */
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2d2d30;
+  --bg-tertiary: #3e3e42;
+  --bg-hover: #404040;
+  --text-primary: #e1e1e1;
+  --text-secondary: #a1a1a1;
+  --border-color: #454545;
+  --accent-color: #569cd6;
+  --accent-hover: #4a8bc2;
+  --accent-color-dark: #357abd;
+  --success-color: #4caf50;
+  --error-color: #f44336;
+  --warning-color: #ff9800;
+  --success-bg: rgba(76, 175, 80, 0.1);
+  --warning-bg: rgba(255, 152, 0, 0.1);
+  --danger-bg: rgba(244, 67, 54, 0.1);
+  --danger-color: #f44336;
+}
+
+/* 라이트 테마 개선 */
+[data-theme="light"] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-tertiary: #e9ecef;
+  --bg-hover: #f0f0f0;
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  --border-color: #dee2e6;
+  --accent-color: #007bff;
+  --accent-hover: #0056b3;
+  --accent-color-dark: #004085;
+  --success-color: #28a745;
+  --error-color: #dc3545;
+  --warning-color: #ffc107;
+  --success-bg: rgba(40, 167, 69, 0.1);
+  --warning-bg: rgba(255, 193, 7, 0.1);
+  --danger-bg: rgba(220, 53, 69, 0.1);
+  --danger-color: #dc3545;
+}
+
+/* 개선된 테마 토글 버튼 */
+.theme-toggle {
+  position: relative;
+  background: none;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  overflow: hidden;
+}
+
+.theme-toggle:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--accent-color);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.theme-toggle:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* 다크 테마 버튼 스타일 */
+[data-theme="dark"] .theme-toggle:hover {
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .theme-toggle:active {
+  box-shadow: 0 1px 4px rgba(255, 255, 255, 0.1);
+}
+
+/* 테마 아이콘 애니메이션 */
+.theme-toggle svg {
+  transition: transform 0.2s ease;
+}
+
+.theme-toggle:hover svg {
+  transform: rotate(10deg);
+}

@@ -6,6 +6,7 @@ import DiagramViewer from './components/DiagramViewer';
 import Header from './components/Header';
 import StatusBar from './components/StatusBar';
 import { useFileManager, useFileDownload } from './hooks/useFileManager';
+import { useTheme } from './hooks/useTheme';
 import './App.css';
 
 function App() {
@@ -14,20 +15,14 @@ Alice -> Bob: Hello World!
 Bob -> Alice: Hi there!
 @enduml`);
   const [isOnline, setIsOnline] = useState(navigator.onLine);
-  const [theme, setTheme] = useState('light');
   const [validationErrors, setValidationErrors] = useState([]);
   const [showAPITest, setShowAPITest] = useState(false);
 
-  // 파일 관리 훅 사용
+  const { appliedTheme, toggleLightDark, isTransitioning } = useTheme();
+
   const {
-    currentFile,
-    files,
-    isDirty,
-    loading: fileLoading,
-    error: fileError,
-    loadFile,
-    saveFile,
-    updateContent
+    currentFile, files, isDirty, loading: fileLoading, error: fileError,
+    loadFile, saveFile, updateContent
   } = useFileManager({
     onFileChange: (file) => {
       if (file && file.content) {
@@ -41,33 +36,16 @@ Bob -> Alice: Hi there!
 
   const { downloadFile } = useFileDownload();
 
-  // 온라인/오프라인 상태 감지
   useEffect(() => {
     const handleOnline = () => setIsOnline(true);
     const handleOffline = () => setIsOnline(false);
-
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
-
     return () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
     };
   }, []);
-
-  // 테마 초기화
-  useEffect(() => {
-    const savedTheme = localStorage.getItem('plantumlmcp-theme') || 'light';
-    setTheme(savedTheme);
-    document.documentElement.setAttribute('data-theme', savedTheme);
-  }, []);
-  // 테마 변경 핸들러
-  const toggleTheme = useCallback(() => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
-    document.documentElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('plantumlmcp-theme', newTheme);
-  }, [theme]);
 
   // 코드 변경 핸들러
   const handleCodeChange = useCallback((newCode) => {
@@ -83,7 +61,6 @@ Bob -> Alice: Hi there!
         console.log('파일 저장 완료');
       }
     } else if (!currentFile) {
-      // 새 파일 저장
       const fileName = `untitled_${Date.now()}.puml`;
       const success = await saveFile(fileName, plantUMLCode);
       if (success) {
@@ -106,16 +83,15 @@ Bob -> Alice: Hi there!
         handleSave();
       }
     };
-
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [handleSave]);
 
   return (
-    <div className="app">
+    <div className={`app ${isTransitioning ? 'theme-transitioning' : ''}`}>
       <Header 
-        theme={theme}
-        onThemeToggle={toggleTheme}
+        theme={appliedTheme}
+        onThemeToggle={toggleLightDark}
         isOnline={isOnline}
         currentFile={currentFile}
         isDirty={isDirty}
@@ -140,7 +116,7 @@ Bob -> Alice: Hi there!
           <CodeEditor 
             code={plantUMLCode}
             onChange={handleCodeChange}
-            theme={theme}
+            theme={appliedTheme}
             currentFile={currentFile}
             onSave={handleSave}
             onValidationChange={setValidationErrors}
@@ -150,7 +126,7 @@ Bob -> Alice: Hi there!
         <Layout.Sidebar>
           <DiagramViewer 
             plantUMLCode={plantUMLCode}
-            theme={theme}
+            theme={appliedTheme}
             validationErrors={validationErrors}
             isOnline={isOnline}
             currentFile={currentFile}
@@ -159,7 +135,7 @@ Bob -> Alice: Hi there!
       </Layout>
       
       <StatusBar 
-        theme={theme}
+        theme={appliedTheme}
         isOnline={isOnline}
         currentFile={currentFile}
         isDirty={isDirty}
