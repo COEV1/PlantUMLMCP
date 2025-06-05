@@ -503,3 +503,153 @@
 .monaco-editor.vs-dark .operator.arrow.plantuml { color: #ff6b9d; }
 .monaco-editor.vs-dark .string.plantuml { color: #ce9178; }
 .monaco-editor.vs-dark .comment.line.plantuml { color: #6a9955; }
+/* 실시간 AI 협업 관련 스타일 추가 */
+
+/* 협업 토글 버튼 */
+.collaboration-btn {
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.collaboration-btn.active {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  color: white;
+}
+
+.collaboration-btn.active:hover {
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+}
+
+/* 분석 중 점멸 표시 */
+.analyzing-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  background: #10b981;
+  border-radius: 50%;
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(1.2);
+  }
+}
+
+/* 실시간 협업 섹션 */
+.realtime-collaboration-section {
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+  max-height: 300px;
+  overflow-y: auto;
+  transition: all 0.3s ease;
+}
+
+.code-editor.dark .realtime-collaboration-section {
+  border-top-color: #334155;
+  background: #0f172a;
+}
+
+.editor-collaboration-panel {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.editor-collaboration-panel .collaboration-header {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+}
+
+/* 풀스크린 모드에서 협업 패널 조정 */
+.code-editor.fullscreen .realtime-collaboration-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  max-height: 200px;
+  border-top: 2px solid #8b5cf6;
+  background: rgba(248, 250, 252, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+.code-editor.fullscreen.dark .realtime-collaboration-section {
+  background: rgba(15, 23, 42, 0.95);
+}
+
+/* 협업 활성화 시 에디터 높이 조정 */
+.code-editor:has(.realtime-collaboration-section) .editor-container {
+  height: calc(100% - 300px);
+}
+
+.code-editor.fullscreen:has(.realtime-collaboration-section) .editor-container {
+  height: calc(100vh - 200px);
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .realtime-collaboration-section {
+    max-height: 250px;
+  }
+  
+  .code-editor:has(.realtime-collaboration-section) .editor-container {
+    height: calc(100% - 250px);
+  }
+  
+  .collaboration-btn {
+    padding: 6px;
+  }
+  
+  .analyzing-dot {
+    width: 5px;
+    height: 5px;
+    top: 3px;
+    right: 3px;
+  }
+}
+
+/* 접근성 개선 */
+@media (prefers-reduced-motion: reduce) {
+  .analyzing-dot {
+    animation: none;
+  }
+  
+  .realtime-collaboration-section {
+    transition: none;
+  }
+}
+
+/* 협업 토글 버튼 포커스 스타일 */
+.collaboration-btn:focus {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 2px;
+}
+
+.collaboration-btn.active:focus {
+  outline-color: #a855f7;
+}
+
+/* 협업 패널 슬라이드 애니메이션 */
+.realtime-collaboration-section {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 300px;
+  }
+}

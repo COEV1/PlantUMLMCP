@@ -2,15 +2,19 @@ import React, { useRef, useEffect, useState, useCallback } from 'react';
 import Editor from '@monaco-editor/react';
 import { 
   Save, FileText, Settings, Search, RotateCcw,
-  Maximize2, Minimize2, AlertCircle, CheckCircle, Zap
+  Maximize2, Minimize2, AlertCircle, CheckCircle, Zap, Users
 } from 'lucide-react';
 import { registerPlantUMLLanguage, createCompletionItems } from '../utils/plantUMLLanguage';
 import { usePlantUMLValidator } from '../hooks/usePlantUMLValidator';
+import useRealTimeAICollaboration from '../hooks/useRealTimeAICollaboration';
 import ErrorPanel from './ErrorPanel';
+import RealTimeCollaborationPanel from './ai/RealTimeCollaborationPanel';
 import './CodeEditor.css';
+import './ai/RealTimeCollaborationPanel.css';
 
 const CodeEditor = ({ 
-  code, onChange, theme, currentFile, onSave, onValidationChange, isReadOnly = false 
+  code, onChange, theme, currentFile, onSave, onValidationChange, 
+  isReadOnly = false, isAIAvailable = false 
 }) => {
   const editorRef = useRef(null);
   const monacoRef = useRef(null);
@@ -31,6 +35,25 @@ const CodeEditor = ({
     hasErrors,
     canAutoFix
   } = usePlantUMLValidator();
+
+  // 실시간 AI 협업 시스템
+  const {
+    isCollaborating,
+    isAnalyzing,
+    suggestions,
+    feedback,
+    completions,
+    toggleCollaboration,
+    applySuggestion,
+    updateCursor,
+    hasActiveSuggestions
+  } = useRealTimeAICollaboration({
+    currentCode: code,
+    onCodeUpdate: onChange,
+    isAIAvailable,
+    debounceMs: 1500,
+    maxSuggestions: 3
+  });
 
   const handleEditorDidMount = useCallback((editor, monaco) => {
     editorRef.current = editor;
@@ -66,11 +89,16 @@ const CodeEditor = ({
       }, 300);
     });
 
+    // 커서 위치 추적 (실시간 협업용)
+    editor.onDidChangeCursorPosition((e) => {
+      updateCursor(e.position.lineNumber - 1, e.position.column - 1);
+    });
+
     // 키보드 단축키
     editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS, () => {
       handleSave();
     });
-  }, [onChange, validateCode]);
+  }, [onChange, validateCode, updateCursor]);
   // 검증 결과 변경 시 부모 컴포넌트에 알림
   useEffect(() => {
     onValidationChange?.(validationResults);
@@ -147,6 +175,18 @@ const CodeEditor = ({
         </div>
         
         <div className="editor-actions">
+          {/* 실시간 AI 협업 토글 */}
+          {isAIAvailable && (
+            <button 
+              onClick={toggleCollaboration}
+              title={isCollaborating ? "실시간 협업 끄기" : "실시간 협업 켜기"}
+              className={`action-btn collaboration-btn ${isCollaborating ? 'active' : ''}`}
+            >
+              <Users size={16} />
+              {isAnalyzing && <div className="analyzing-dot" />}
+            </button>
+          )}
+          
           {canAutoFix && (
             <button 
               onClick={() => {
@@ -198,6 +238,23 @@ const CodeEditor = ({
           }}
         />
       </div>
+
+      {/* 실시간 AI 협업 패널 */}
+      {isCollaborating && isAIAvailable && (
+        <div className="realtime-collaboration-section">
+          <RealTimeCollaborationPanel
+            isCollaborating={isCollaborating}
+            isAnalyzing={isAnalyzing}
+            suggestions={suggestions}
+            feedback={feedback}
+            completions={completions}
+            onToggleCollaboration={toggleCollaboration}
+            onApplySuggestion={applySuggestion}
+            theme={theme}
+            className="editor-collaboration-panel"
+          />
+        </div>
+      )}
     </div>
   );
 };
