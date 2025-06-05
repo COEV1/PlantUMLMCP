@@ -107,6 +107,10 @@ class PlantUMLMCPServer:
         """기본 MCP 도구 등록"""
         logger.info("🛠️ 기본 MCP 도구 등록 시작...")
         
+        # Phase 2: PlantUML AI 연동 도구 등록
+        from .tools import register_plantuml_tools
+        register_plantuml_tools(self.mcp)
+        
         @self.mcp.tool()
         async def get_server_info() -> Dict[str, Any]:
             """
