@@ -7,6 +7,7 @@ Claude Desktop 등의 AI Host에게 노출되는 MCP 도구들을 정의합니�
 from typing import Dict, Any, List, Optional
 import logging
 from .nlp_processor import NLPPlantUMLConverter
+from .plantuml_analyzer import PlantUMLAnalyzer
 
 logger = logging.getLogger(__name__)
 
@@ -42,6 +43,34 @@ def register_plantuml_tools(mcp_server):
                 "success": False,
                 "error": f"Internal error: {str(e)}",
                 "plantuml_code": ""
+            }
+    
+    @mcp_server.tool("analyze_plantuml_code")
+    async def analyze_plantuml_code(plantuml_code: str) -> Dict[str, Any]:
+        """PlantUML 코드를 분석하여 자연어 설명과 개선 제안을 생성합니다."""
+        try:
+            analyzer = PlantUMLAnalyzer()
+            result = analyzer.analyze(plantuml_code)
+            
+            if result["success"]:
+                return {
+                    "success": True,
+                    "diagram_type": result["diagram_type"],
+                    "explanation": result["explanation"],
+                    "quality_score": result["quality"]["score"],
+                    "suggestions": result["quality"]["suggestions"]
+                }
+            else:
+                return {
+                    "success": False,
+                    "error": result.get("error", "Unknown error"),
+                    "explanation": "분석할 수 없습니다."
+                }
+        except Exception as e:
+            return {
+                "success": False,
+                "error": f"Internal error: {str(e)}",
+                "explanation": "시스템 오류가 발생했습니다."
             }
     
     logger.info("✅ PlantUML MCP 도구 등록 완료")
