@@ -1,5 +1,5 @@
 import React from 'react';
-import { Monitor, Sun, Moon, Wifi, WifiOff, AlertTriangle, CheckCircle, Activity } from 'lucide-react';
+import { Monitor, Sun, Moon, Wifi, WifiOff, AlertTriangle, CheckCircle, Activity, Target } from 'lucide-react';
 
 const Header = ({ 
   theme, 
@@ -8,7 +8,11 @@ const Header = ({
   currentFile, 
   isDirty, 
   validationErrors = [],
-  onToggleAPITest 
+  onToggleAPITest,
+  showAISuggestions = true,
+  onToggleAISuggestions,
+  onSave,
+  onDownload
 }) => {
   const errorCount = validationErrors.filter(e => e.severity === 'error').length;
   const warningCount = validationErrors.filter(e => e.severity === 'warning').length;
@@ -28,25 +32,27 @@ const Header = ({
               {isDirty && <span className="dirty-indicator">•</span>}
             </span>
           )}
-        </div>
-        
-        <div className="validation-summary">
-          {errorCount > 0 && (
-            <div className="validation-count error">
-              <AlertTriangle size={16} />
-              <span>{errorCount}</span>
-            </div>
-          )}
-          {warningCount > 0 && (
-            <div className="validation-count warning">
-              <AlertTriangle size={16} />
-              <span>{warningCount}</span>
-            </div>
-          )}
-          {validationErrors.length === 0 && (
-            <div className="validation-count success">
-              <CheckCircle size={16} />
-              <span>정상</span>
+          
+          {validationErrors.length > 0 && (
+            <div className="validation-status">
+              {errorCount > 0 && (
+                <span className="error-count">
+                  <AlertTriangle size={14} />
+                  {errorCount}
+                </span>
+              )}
+              {warningCount > 0 && (
+                <span className="warning-count">
+                  <AlertTriangle size={14} />
+                  {warningCount}
+                </span>
+              )}
+              {errorCount === 0 && warningCount === 0 && (
+                <span className="success-indicator">
+                  <CheckCircle size={14} />
+                  OK
+                </span>
+              )}
             </div>
           )}
         </div>
@@ -67,6 +73,35 @@ const Header = ({
       </div>
       
       <div className="header-right">
+        {/* 파일 액션 */}
+        <div className="file-actions">
+          <button 
+            className="save-button"
+            onClick={onSave}
+            disabled={!isDirty}
+            title="파일 저장 (Ctrl+S)"
+          >
+            💾
+          </button>
+          <button 
+            className="download-button"
+            onClick={onDownload}
+            title="파일 다운로드"
+          >
+            📥
+          </button>
+        </div>
+
+        {/* AI 제안 패널 토글 */}
+        <button 
+          className={`ai-suggestions-toggle ${showAISuggestions ? 'active' : ''}`}
+          onClick={onToggleAISuggestions}
+          aria-label="AI 제안 패널 토글"
+          title={`AI 제안 패널 ${showAISuggestions ? '숨기기' : '보이기'}`}
+        >
+          <Target size={20} />
+        </button>
+        
         <button 
           className="api-test-button"
           onClick={onToggleAPITest}

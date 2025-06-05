@@ -4,6 +4,7 @@ import FileExplorer from './components/FileExplorer';
 import CodeEditor from './components/CodeEditor';
 import DiagramViewer from './components/DiagramViewer';
 import AIChat from './components/ai/AIChat';
+import AISuggestionPanel from './components/ai/AISuggestionPanel';  // AI 제안 패널 추가
 import Header from './components/Header';
 import StatusBar from './components/StatusBar';
 import { useFileManager, useFileDownload } from './hooks/useFileManager';
@@ -17,6 +18,7 @@ Bob -> Alice: Hi there!
 @enduml`);
   const [isOnline, setIsOnline] = useState(navigator.onLine);
   const [validationErrors, setValidationErrors] = useState([]);
+  const [showAISuggestions, setShowAISuggestions] = useState(true);  // AI 제안 패널 표시 여부
 
   const { appliedTheme, toggleLightDark, isTransitioning } = useTheme();
   const {
@@ -51,7 +53,6 @@ Bob -> Alice: Hi there!
     updateContent(newCode);
   }, [updateContent]);
 
-  // 파일 저장 핸들러
   const handleSave = useCallback(async () => {
     if (currentFile && isDirty) {
       const success = await saveFile(currentFile.path, plantUMLCode);
@@ -78,12 +79,14 @@ Bob -> Alice: Hi there!
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [handleSave]);
-
   return (
     <div className={`app ${isTransitioning ? 'theme-transitioning' : ''}`}>
       <Header 
         theme={appliedTheme} onThemeToggle={toggleLightDark} isOnline={isOnline}
-        currentFile={currentFile} isDirty={isDirty} onSave={handleSave} onDownload={handleDownload}
+        currentFile={currentFile} isDirty={isDirty} onSave={handleSave} 
+        onDownload={handleDownload}
+        showAISuggestions={showAISuggestions}
+        onToggleAISuggestions={() => setShowAISuggestions(!showAISuggestions)}
       />
       
       <Layout>
@@ -104,17 +107,31 @@ Bob -> Alice: Hi there!
         </Layout.Main>
         
         <Layout.Sidebar>
-          <DiagramViewer 
-            plantUMLCode={plantUMLCode} theme={appliedTheme} validationErrors={validationErrors}
-            isOnline={isOnline} currentFile={currentFile}
-          />
-          <AIChat 
-            currentPlantUMLCode={plantUMLCode}
-            onPlantUMLUpdate={handleAIPlantUMLUpdate}
-            theme={appliedTheme}
-            isOnline={isOnline}
-            className="ai-chat-panel"
-          />
+          <div className="right-sidebar-content">
+            <DiagramViewer 
+              plantUMLCode={plantUMLCode} theme={appliedTheme} validationErrors={validationErrors}
+              isOnline={isOnline} currentFile={currentFile}
+            />
+            
+            {/* AI 제안 패널 */}
+            {showAISuggestions && (
+              <AISuggestionPanel
+                currentCode={plantUMLCode}
+                onCodeUpdate={handleAIPlantUMLUpdate}
+                theme={appliedTheme}
+                isVisible={showAISuggestions}
+                className="ai-suggestions-panel"
+              />
+            )}
+            
+            <AIChat 
+              currentPlantUMLCode={plantUMLCode}
+              onPlantUMLUpdate={handleAIPlantUMLUpdate}
+              theme={appliedTheme}
+              isOnline={isOnline}
+              className="ai-chat-panel"
+            />
+          </div>
         </Layout.Sidebar>
       </Layout>
       

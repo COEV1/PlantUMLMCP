@@ -1,0 +1,135 @@
+/* 제안 카드 스타일 */
+
+.suggestion-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  overflow: hidden;
+}
+
+.suggestion-card:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.suggestion-card.selected {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.suggestion-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.suggestion-icon {
+  font-size: 16px;
+}
+
+.suggestion-number {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.priority-badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.apply-btn {
+  border: none;
+  background: #10b981;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.apply-btn:hover {
+  background: #059669;
+  transform: scale(1.05);
+}
+
+.card-content {
+  padding: 16px;
+}
+
+.suggestion-title {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.suggestion-description {
+  margin: 0 0 12px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.suggestion-metrics {
+  display: flex;
+  gap: 16px;
+}
+
+.metric-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.metric-label {
+  color: #64748b;
+}
+
+.metric-value {
+  font-weight: 500;
+}
+
+.metric-value.impact-high { color: #dc2626; }
+.metric-value.impact-medium { color: #ea580c; }
+.metric-value.impact-low { color: #16a34a; }
+
+.metric-value.effort-high { color: #dc2626; }
+.metric-value.effort-medium { color: #ea580c; }
+.metric-value.effort-low { color: #16a34a; }
+
+/* 다크 테마 */
+.suggestion-card.dark {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.suggestion-card.dark .card-header {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+.suggestion-card.dark .suggestion-title {
+  color: #e2e8f0;
+}
+
+.suggestion-card.dark .suggestion-description {
+  color: #cbd5e1;
+}

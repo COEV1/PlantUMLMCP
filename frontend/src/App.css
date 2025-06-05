@@ -800,3 +800,67 @@ body {
 .app.dark .retry-connection-btn:hover {
   background: #ef4444;
 }
+/* 우측 사이드바 레이아웃 */
+.right-sidebar-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 16px;
+}
+
+.diagram-viewer {
+  flex: 1;
+  min-height: 40%;
+}
+
+.ai-suggestions-panel {
+  flex: 0 0 300px;
+  min-height: 250px;
+  max-height: 400px;
+}
+
+.ai-chat-panel {
+  flex: 0 0 auto;
+  max-height: 300px;
+}
+
+.ai-chat-panel.expanded {
+  flex: 0 0 400px;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 1200px) {
+  .ai-suggestions-panel {
+    flex: 0 0 250px;
+    min-height: 200px;
+  }
+  
+  .ai-chat-panel.expanded {
+    flex: 0 0 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .right-sidebar-content {
+    gap: 12px;
+  }
+  
+  .ai-suggestions-panel {
+    flex: 0 0 200px;
+    min-height: 180px;
+  }
+  
+  .ai-chat-panel.expanded {
+    flex: 0 0 250px;
+  }
+}
+
+/* AI 제안 패널이 숨겨진 경우 */
+.right-sidebar-content:not(:has(.ai-suggestions-panel)) .diagram-viewer {
+  flex: 1;
+  min-height: 50%;
+}
+
+.right-sidebar-content:not(:has(.ai-suggestions-panel)) .ai-chat-panel {
+  max-height: 50%;
+}
