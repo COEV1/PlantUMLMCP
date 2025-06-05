@@ -25,6 +25,7 @@ except ImportError as e:
 from .config import MCPConfig
 from .utils import setup_logging
 from .exceptions import PlantUMLMCPError
+from .protocol import MCPProtocolHandler
 
 # 로거 설정
 logger = logging.getLogger(__name__)
@@ -52,6 +53,12 @@ class PlantUMLMCPServer:
         self.mcp = FastMCP(
             name=self.config.server_name,
             version=self.config.server_version
+        )
+        
+        # MCP 프로토콜 핸들러 생성 (Task-200에서 추가)
+        self.protocol_handler = MCPProtocolHandler(
+            server_name=self.config.server_name,
+            server_version=self.config.server_version
         )
         
         # 서버 상태 관리
