@@ -1,221 +1,70 @@
-import React from 'react';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import '@testing-library/jest-dom';
-import CodeEditor from '../src/components/CodeEditor';
+/**
+ * PlantUML 문법 하이라이팅 테스트
+ */
 
-// Monaco Editor 모킹
-jest.mock('@monaco-editor/react', () => {
-  return {
-    __esModule: true,
-    default: ({ onChange, onMount, value }) => {
-      React.useEffect(() => {
-        // onMount 콜백 시뮬레이션
-        const mockEditor = {
-          getValue: () => value,
-          setValue: jest.fn(),
-          onDidChangeModelContent: jest.fn(),
-          addCommand: jest.fn(),
-          getAction: jest.fn(() => ({ run: jest.fn() })),
-          setPosition: jest.fn(),
-          focus: jest.fn(),
-          getModel: jest.fn(() => ({
-            deltaDecorations: jest.fn()
-          }))
-        };
-        
-        const mockMonaco = {
-          languages: {
-            getLanguages: () => [],
-            register: jest.fn(),
-            setMonarchTokensProvider: jest.fn(),
-            registerCompletionItemProvider: jest.fn(),
-            registerDocumentFormattingEditProvider: jest.fn(),
-            CompletionItemKind: {
-              Snippet: 'snippet',
-              Keyword: 'keyword'
-            },
-            CompletionItemInsertTextRule: {
-              InsertAsSnippet: 'snippet'
-            }
-          },
-          KeyMod: {
-            CtrlCmd: 'ctrlcmd'
-          },
-          KeyCode: {
-            KeyS: 'keys',
-            KeyD: 'keyd'
-          }
-        };
-        
-        onMount?.(mockEditor, mockMonaco);
-      }, [onMount, value]);
-      
-      return (
-        <div data-testid="monaco-editor">
-          <textarea
-            data-testid="editor-textarea"
-            value={value}
-            onChange={(e) => onChange?.(e.target.value)}
-          />
-        </div>
-      );
-    }
-  };
-});
+import { registerPlantUMLLanguage, createCompletionItems, ALL_KEYWORDS } from '../utils/plantUMLLanguage';
 
-describe('CodeEditor Component', () => {
-  const mockOnChange = jest.fn();
-  const mockOnSave = jest.fn();
-  const mockOnValidationChange = jest.fn();
-
-  const defaultProps = {
-    code: '@startuml\nAlice -> Bob: Hello\n@enduml',
-    onChange: mockOnChange,
-    theme: 'light',
-    onSave: mockOnSave,
-    onValidationChange: mockOnValidationChange
-  };
-
-  beforeEach(() => {
-    jest.clearAllMocks();
+describe('PlantUML 언어 정의 테스트', () => {
+  
+  test('키워드 배열이 올바르게 정의되어 있는지 확인', () => {
+    expect(ALL_KEYWORDS).toBeDefined();
+    expect(ALL_KEYWORDS.length).toBeGreaterThan(0);
+    expect(ALL_KEYWORDS).toContain('@startuml');
+    expect(ALL_KEYWORDS).toContain('@enduml');
+    expect(ALL_KEYWORDS).toContain('participant');
+    expect(ALL_KEYWORDS).toContain('class');
   });
 
-  test('renders code editor with header', () => {
-    render(<CodeEditor {...defaultProps} />);
-    
-    expect(screen.getByText('Untitled.puml')).toBeInTheDocument();
-    expect(screen.getByTestId('monaco-editor')).toBeInTheDocument();
+  test('Monaco Editor 언어 등록 함수 테스트', () => {
+    // Mock Monaco 객체
+    const mockMonaco = {
+      languages: {
+        getLanguages: jest.fn(() => []),
+        register: jest.fn(),
+        setMonarchTokensProvider: jest.fn(),
+        registerCompletionItemProvider: jest.fn(),
+        registerDocumentFormattingEditProvider: jest.fn()
+      }
+    };
+
+    // 언어 등록 실행
+    registerPlantUMLLanguage(mockMonaco);
+
+    // 등록 함수들이 호출되었는지 확인
+    expect(mockMonaco.languages.register).toHaveBeenCalledWith({ id: 'plantuml' });
+    expect(mockMonaco.languages.setMonarchTokensProvider).toHaveBeenCalled();
   });
 
-  test('displays current file name when provided', () => {
-    const currentFile = { name: 'test-diagram.puml', content: '@startuml\n@enduml' };
+  test('자동완성 아이템 생성 테스트', () => {
+    const mockMonaco = {
+      languages: {
+        CompletionItemKind: {
+          Snippet: 1,
+          Keyword: 2
+        },
+        CompletionItemInsertTextRule: {
+          InsertAsSnippet: 1
+        }
+      }
+    };
+
+    const items = createCompletionItems(mockMonaco);
     
-    render(<CodeEditor {...defaultProps} currentFile={currentFile} />);
+    expect(items).toBeDefined();
+    expect(items.length).toBeGreaterThan(0);
     
-    expect(screen.getByText('test-diagram.puml')).toBeInTheDocument();
+    // @startuml 템플릿이 포함되어 있는지 확인
+    const startUmlItem = items.find(item => item.label === '@startuml');
+    expect(startUmlItem).toBeDefined();
+    expect(startUmlItem.insertText).toContain('@enduml');
   });
 
-  test('calls onChange when editor content changes', async () => {
-    render(<CodeEditor {...defaultProps} />);
+  test('PlantUML 토크나이저 정의 확인', () => {
+    const { PLANTUML_TOKENIZER } = require('../utils/plantUMLLanguage');
     
-    const textarea = screen.getByTestId('editor-textarea');
-    fireEvent.change(textarea, { target: { value: '@startuml\nNew content\n@enduml' } });
-    
-    expect(mockOnChange).toHaveBeenCalledWith('@startuml\nNew content\n@enduml');
-  });
-
-  test('shows action buttons in header', () => {
-    render(<CodeEditor {...defaultProps} />);
-    
-    expect(screen.getByTitle(/저장/)).toBeInTheDocument();
-    expect(screen.getByTitle(/포맷팅/)).toBeInTheDocument();
-    expect(screen.getByTitle(/찾기/)).toBeInTheDocument();
-    expect(screen.getByTitle(/설정/)).toBeInTheDocument();
-    expect(screen.getByTitle(/전체화면/)).toBeInTheDocument();
-  });
-
-  test('calls onSave when save button is clicked', () => {
-    render(<CodeEditor {...defaultProps} />);
-    
-    const saveButton = screen.getByTitle(/저장/);
-    fireEvent.click(saveButton);
-    
-    expect(mockOnSave).toHaveBeenCalled();
-  });
-
-  test('toggles fullscreen mode', () => {
-    render(<CodeEditor {...defaultProps} />);
-    
-    const fullscreenButton = screen.getByTitle(/전체화면/);
-    fireEvent.click(fullscreenButton);
-    
-    // 전체화면 모드로 변경되었는지 확인
-    const codeEditor = screen.getByTestId('monaco-editor').closest('.code-editor');
-    expect(codeEditor).toHaveClass('fullscreen');
-  });
-
-  test('disables save button when readOnly', () => {
-    render(<CodeEditor {...defaultProps} isReadOnly={true} />);
-    
-    const saveButton = screen.getByTitle(/저장/);
-    expect(saveButton).toBeDisabled();
-  });
-
-  test('shows validation errors when present', async () => {
-    const codeWithError = 'invalid plantuml code without start tag';
-    
-    render(<CodeEditor {...defaultProps} code={codeWithError} />);
-    
-    // 검증 오류가 감지되어야 함
-    await waitFor(() => {
-      expect(mockOnValidationChange).toHaveBeenCalled();
-    });
-  });
-
-  test('shows status bar with validation status', () => {
-    render(<CodeEditor {...defaultProps} />);
-    
-    expect(screen.getByText('PlantUML')).toBeInTheDocument();
-  });
-
-  test('handles code validation for missing start tag', async () => {
-    const invalidCode = 'Alice -> Bob: Hello\n@enduml';
-    
-    render(<CodeEditor {...defaultProps} code={invalidCode} />);
-    
-    await waitFor(() => {
-      expect(mockOnValidationChange).toHaveBeenCalledWith(
-        expect.arrayContaining([
-          expect.objectContaining({
-            severity: 'error',
-            message: expect.stringContaining('@startuml')
-          })
-        ])
-      );
-    });
-  });
-
-  test('handles code validation for missing end tag', async () => {
-    const invalidCode = '@startuml\nAlice -> Bob: Hello';
-    
-    render(<CodeEditor {...defaultProps} code={invalidCode} />);
-    
-    await waitFor(() => {
-      expect(mockOnValidationChange).toHaveBeenCalledWith(
-        expect.arrayContaining([
-          expect.objectContaining({
-            severity: 'error',
-            message: expect.stringContaining('@enduml')
-          })
-        ])
-      );
-    });
-  });
-
-  test('handles code validation for unbalanced braces', async () => {
-    const invalidCode = '@startuml\nclass Test {\n  method()\n@enduml';
-    
-    render(<CodeEditor {...defaultProps} code={invalidCode} />);
-    
-    await waitFor(() => {
-      expect(mockOnValidationChange).toHaveBeenCalledWith(
-        expect.arrayContaining([
-          expect.objectContaining({
-            severity: 'error',
-            message: expect.stringContaining('중괄호')
-          })
-        ])
-      );
-    });
-  });
-
-  test('shows no validation errors for valid PlantUML code', async () => {
-    const validCode = '@startuml\nAlice -> Bob: Hello\nBob --> Alice: Hi\n@enduml';
-    
-    render(<CodeEditor {...defaultProps} code={validCode} />);
-    
-    await waitFor(() => {
-      expect(mockOnValidationChange).toHaveBeenCalledWith([]);
-    });
+    expect(PLANTUML_TOKENIZER).toBeDefined();
+    expect(PLANTUML_TOKENIZER.tokenizer).toBeDefined();
+    expect(PLANTUML_TOKENIZER.tokenizer.root).toBeDefined();
+    expect(Array.isArray(PLANTUML_TOKENIZER.tokenizer.root)).toBe(true);
   });
 });

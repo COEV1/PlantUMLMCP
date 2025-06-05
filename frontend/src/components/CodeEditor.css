@@ -439,3 +439,67 @@
     transition: none;
   }
 }
+/* PlantUML 문법 하이라이팅 스타일 */
+
+/* 키워드 색상 */
+.monaco-editor .keyword.control.plantuml { color: #569cd6; font-weight: bold; }
+.monaco-editor .keyword.directive.plantuml { color: #c586c0; font-weight: bold; }
+.monaco-editor .keyword.declaration.plantuml { color: #4ec9b0; font-weight: bold; }
+.monaco-editor .keyword.action.plantuml { color: #dcdcaa; }
+.monaco-editor .keyword.direction.plantuml { color: #9cdcfe; }
+.monaco-editor .keyword.style.plantuml { color: #ce9178; }
+
+/* 연산자 색상 */
+.monaco-editor .operator.arrow.plantuml { color: #ff6b6b; font-weight: bold; }
+.monaco-editor .operator.relationship.plantuml { color: #ff8cc8; }
+.monaco-editor .operator.logical.plantuml { color: #ffa500; }
+
+/* 문자열 및 상수 */
+.monaco-editor .string.plantuml { color: #ce9178; }
+.monaco-editor .string.escape.plantuml { color: #d7ba7d; }
+.monaco-editor .constant.numeric.plantuml { color: #b5cea8; }
+.monaco-editor .constant.other.color.plantuml { color: #ff69b4; font-weight: bold; }
+.monaco-editor .constant.other.stereotype.plantuml { color: #ffd700; }
+
+/* 주석 */
+.monaco-editor .comment.line.plantuml { color: #6a9955; font-style: italic; }
+.monaco-editor .comment.block.plantuml { color: #6a9955; font-style: italic; }
+
+/* 타입 및 식별자 */
+.monaco-editor .type.identifier.plantuml { color: #4ec9b0; }
+.monaco-editor .identifier.plantuml { color: #d4d4d4; }
+
+/* 구분자 */
+.monaco-editor .delimiter.bracket.plantuml { color: #ffd700; }
+.monaco-editor .delimiter.plantuml { color: #d4d4d4; }
+
+/* 오류 및 경고 마커 */
+.monaco-editor .editor-error-line {
+  background-color: rgba(255, 0, 0, 0.1);
+  border-left: 3px solid #ff0000;
+}
+
+.monaco-editor .editor-warning-line {
+  background-color: rgba(255, 165, 0, 0.1);
+  border-left: 3px solid #ffa500;
+}
+
+.monaco-editor .editor-error-glyph::before {
+  content: "●";
+  color: #ff0000;
+  font-weight: bold;
+}
+
+.monaco-editor .editor-warning-glyph::before {
+  content: "▲";
+  color: #ffa500;
+  font-weight: bold;
+}
+
+/* 다크 테마용 색상 오버라이드 */
+.monaco-editor.vs-dark .keyword.control.plantuml { color: #569cd6; }
+.monaco-editor.vs-dark .keyword.directive.plantuml { color: #c586c0; }
+.monaco-editor.vs-dark .keyword.declaration.plantuml { color: #4ec9b0; }
+.monaco-editor.vs-dark .operator.arrow.plantuml { color: #ff6b9d; }
+.monaco-editor.vs-dark .string.plantuml { color: #ce9178; }
+.monaco-editor.vs-dark .comment.line.plantuml { color: #6a9955; }

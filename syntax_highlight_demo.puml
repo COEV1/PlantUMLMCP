@@ -1,0 +1,55 @@
+@startuml
+!theme cerulean
+
+title "PlantUML 문법 하이라이팅 데모"
+
+' 시퀀스 다이어그램 예제
+participant "사용자" as User
+participant "시스템" as System
+database "데이터베이스" as DB
+
+User -> System: 로그인 요청
+activate System
+
+System -> DB: 사용자 인증
+activate DB
+DB --> System: 인증 결과
+deactivate DB
+
+alt 인증 성공
+    System --> User: 로그인 성공
+else 인증 실패
+    System --> User: 로그인 실패
+end
+
+deactivate System
+
+' 클래스 다이어그램 예제
+class User {
+    +String name
+    +String email
+    +boolean isActive
+    --
+    +login(): boolean
+    +logout(): void
+    +updateProfile(): void
+}
+
+class UserManager {
+    -List<User> users
+    --
+    +createUser(User): boolean
+    +deleteUser(String): boolean
+    +findUser(String): User
+}
+
+User }|--|| UserManager : manages
+
+' 노트 추가
+note right of User
+  사용자 클래스는
+  인증과 프로필 관리를
+  담당합니다.
+end note
+
+@enduml
