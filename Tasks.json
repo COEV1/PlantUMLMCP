@@ -3,18 +3,18 @@
     "name": "PlantUMLMCP",
     "version": "0.5.0",
     "current_phase": "Phase 1 - MVP",
-    "last_updated": "2025-06-02T16:45:00Z",
-    "latest_commit": "7f38700"
+    "last_updated": "2025-06-05T10:30:00Z",
+    "latest_commit": "d2661e6"
   },
   "progress": {
-    "phase1_completed": 14,
-    "phase1_total": 15,
-    "phase1_completion": "93%",
-    "overall_completion": "70%",
-    "approved_tasks": 14,
+    "phase1_completed": 15,
+    "phase1_total": 16,
+    "phase1_completion": "94%",
+    "overall_completion": "75%",
+    "approved_tasks": 15,
     "remaining_tasks": 1
   },
-  "current_task": "task-167",
+  "current_task": "task-163",
   "approved_tasks": [
     "task-148: 프로젝트 구조 설정",
     "task-149: 개발 환경 설정", 
@@ -29,20 +29,33 @@
     "task-158: 파일 탐색기 컴포넌트",
     "task-159: 코드 편집기 컴포넌트",
     "task-160: 다이어그램 뷰어 컴포넌트 (승인 2025-06-02)",
-    "task-161: API 연동 서비스 (완료 2025-06-02)"
+    "task-161: API 연동 서비스 (승인 2025-06-05)",
+    "task-162: PlantUML 문법 하이라이팅 (완료 2025-06-05, 승인 대기)"
   ],
   "pending_tasks": [
     {
-      "id": "task-167",
-      "title": "고급 테마 시스템",
-      "status": "대기", 
-      "priority": "P1"
+      "id": "task-163",
+      "title": "실시간 다이어그램 렌더링",
+      "description": "코드 변경 시 자동으로 다이어그램 렌더링, 디바운싱 적용",
+      "status": "다음", 
+      "priority": "P0"
+    },
+    {
+      "id": "task-164",
+      "title": "파일 저장/불러오기",
+      "description": "로컬 파일 CRUD 작업, 파일 선택 및 편집 기능",
+      "status": "대기",
+      "priority": "P0"
+    },
+    {
+      "id": "task-165",
+      "title": "오류 처리 및 검증",
+      "description": "PlantUML 문법 오류 표시, 에러 메시지 사용자 친화적으로 표시",
+      "status": "대기",
+      "priority": "P0"
     }
-  ],  "removed_duplicates": [
-    "task-162: PlantUML 문법 하이라이팅 (task-159 포함)",
-    "task-163: 실시간 렌더링 (task-160 포함)",
-    "task-164: 파일 저장/불러오기 (task-158,159 포함)",
-    "task-165: 오류 처리/검증 (task-159,160 포함)",
-    "task-166: 다이어그램 내보내기 (task-160 포함)"
+  ],
+  "completed_notes": [
+    "task-162: 고급 PlantUML 문법 하이라이팅 완료 - Monaco Editor 전용 언어 정의, 자동완성, 문서 포맷팅 구현"
   ]
 }

@@ -608,3 +608,187 @@
     transition: none;
   }
 }
+/* 실시간 렌더링 관련 스타일 추가 */
+
+/* 로딩 스피너 애니메이션 */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+/* 상태 표시기 */
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 12px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background-color: var(--bg-tertiary);
+  font-size: 12px;
+}
+
+.status-indicator .loading-icon {
+  color: #ffa500;
+}
+
+.status-indicator .error-icon {
+  color: #ff4444;
+}
+
+.status-indicator .success-icon {
+  color: #00aa00;
+}
+
+.status-text {
+  font-weight: 500;
+}
+
+/* 자동 렌더링 버튼 활성 상태 */
+.action-btn.active {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+/* 로딩 오버레이 */
+.loading-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  background-color: var(--bg-primary);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+/* 오류 오버레이 */
+.error-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  background-color: var(--bg-primary);
+  border: 2px solid #ff4444;
+  border-radius: 8px;
+  color: #ff4444;
+  text-align: center;
+  z-index: 10;
+}
+
+.retry-btn {
+  padding: 6px 12px;
+  background-color: #ff4444;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.retry-btn:hover {
+  background-color: #cc3333;
+}
+
+/* 빈 상태 */
+.empty-state {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: var(--text-secondary);
+  text-align: center;
+  font-size: 14px;
+}
+
+/* 줌 레벨 표시 */
+.zoom-level {
+  min-width: 40px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* 그리드 배경 */
+.grid-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(rgba(128, 128, 128, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(128, 128, 128, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+/* 상태바 개선 */
+.viewer-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 16px;
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  font-size: 11px;
+  color: var(--text-secondary);
+  min-height: 32px;
+}
+
+.status-left, .status-right {
+  display: flex;
+  gap: 12px;
+}
+
+/* 다이어그램 콘텐츠 스타일 */
+.diagram-content {
+  max-width: none;
+  max-height: none;
+  user-select: none;
+}
+
+.diagram-content svg {
+  display: block;
+  margin: auto;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .viewer-actions {
+    gap: 4px;
+  }
+  
+  .action-btn {
+    padding: 6px;
+  }
+  
+  .zoom-level {
+    font-size: 10px;
+    min-width: 35px;
+  }
+  
+  .status-left, .status-right {
+    gap: 8px;
+    font-size: 10px;
+  }
+}
