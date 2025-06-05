@@ -1,0 +1,99 @@
+{
+  "functional_tests": {
+    "passed": 15,
+    "failed": 0,
+    "details": [
+      "✅ Sequence 다이어그램 지원",
+      "✅ Class 다이어그램 지원",
+      "✅ Usecase 다이어그램 지원",
+      "✅ Activity 다이어그램 지원",
+      "✅ Component 다이어그램 지원",
+      "✅ State 다이어그램 지원",
+      "✅ Object 다이어그램 지원",
+      "✅ Deployment 다이어그램 지원",
+      "✅ SVG 내보내기",
+      "✅ PNG 내보내기",
+      "✅ TXT 내보내기",
+      "✅ PDF 내보내기",
+      "✅ 기본 검증",
+      "✅ 강화된 검증",
+      "✅ 오류 패턴"
+    ]
+  },
+  "reliability_tests": {
+    "passed": 6,
+    "failed": 1,
+    "details": [
+      "✅ 오류 처리: 빈 요청",
+      "✅ 오류 처리: 잘못된 문법",
+      "✅ 오류 처리: 너무 긴 코드",
+      "✅ 오류 처리: 특수 문자",
+      "✅ 오류 처리: NULL 바이트",
+      "✅ 메모리 누수 없음",
+      "❌ 장시간 실행 불안정"
+    ]
+  },
+  "performance_tests": {
+    "passed": 4,
+    "failed": 0,
+    "details": [
+      "✅ 평균 응답시간: 0.370s",
+      "✅ 최대 응답시간: 0.402s",
+      "✅ 대용량 다이어그램 처리",
+      "✅ 동시 처리 성능"
+    ]
+  },
+  "security_tests": {
+    "passed": 6,
+    "failed": 1,
+    "details": [
+      "✅ 입력 검증: SQL Injection",
+      "✅ 입력 검증: XSS",
+      "✅ 입력 검증: Path Traversal",
+      "✅ 입력 검증: Command Injection",
+      "✅ 입력 검증: XML Entity",
+      "✅ 파일 접근 제한",
+      "❌ CORS 설정 문제"
+    ]
+  },
+  "usability_tests": {
+    "passed": 3,
+    "failed": 0,
+    "details": [
+      "✅ API 문서 접근 가능",
+      "✅ 명확한 오류 메시지",
+      "✅ 일관된 응답 구조"
+    ]
+  },
+  "compatibility_tests": {
+    "passed": 8,
+    "failed": 0,
+    "details": [
+      "✅ PlantUML 호환성",
+      "✅ .puml 형식 지원",
+      "✅ .plantuml 형식 지원",
+      "✅ .pu 형식 지원",
+      "✅ .txt 형식 지원",
+      "✅ utf-8 인코딩 지원",
+      "✅ utf-16 인코딩 지원",
+      "✅ latin1 인코딩 지원"
+    ]
+  },
+  "offline_completeness": {
+    "passed": 3,
+    "failed": 0,
+    "details": [
+      "✅ 오프라인 렌더링",
+      "✅ 오프라인 검증",
+      "✅ 로컬 파일 관리"
+    ]
+  },
+  "start_time": "2025-06-05 13:35:27.728995",
+  "end_time": "2025-06-05 13:36:14.840094",
+  "system_info": {
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "python_version": "3.12.0",
+    "cpu_count": 8,
+    "memory_total": 8
+  }
+}
