@@ -3,22 +3,22 @@
     "name": "PlantUMLMCP",
     "version": "2.0.0", 
     "current_phase": "Phase 2: AI 연동 기능 구현 진행중",
-    "last_updated": "2025-06-05T19:30:00Z",
-    "latest_commit": "task-206-ai-suggestions-complete"
+    "last_updated": "2025-06-05T21:15:00Z",
+    "latest_commit": "task-207-mode-switching-complete"
   },
   "progress": {
     "phase1_completed": 18,
     "phase1_total": 18,
     "phase1_completion": "100%",
-    "phase2_completed": 8,
+    "phase2_completed": 9,
     "phase2_total": 13,
-    "phase2_completion": "61.5%",
-    "overall_completion": "Phase 2 진행중 (8/13)",
+    "phase2_completion": "69.2%",
+    "overall_completion": "Phase 2 진행중 (9/13)",
     "approved_tasks": 25,
-    "completed_tasks": 35,
-    "remaining_tasks": 5
+    "completed_tasks": 36,
+    "remaining_tasks": 4
   },
-  "current_task": "Task-207: 오프라인/온라인 모드 전환 (Phase 2 다음 단계)",
+  "current_task": "Task-208: 실시간 AI 협업 (Phase 2 다음 단계)",
   "approved_tasks": [
     "task-148: 프로젝트 구조 설정 (승인 2025-06-05)",
     "task-149: 개발 환경 설정 (승인 2025-06-05)", 
@@ -55,7 +55,8 @@
     "task-203: 비동기 AI 요청 관리 시스템 구현 (완료 2025-06-05)",
     "task-204: AI 채팅 인터페이스 구현 (완료 2025-06-05)",
     "task-205: 자연어 입력 컴포넌트 구현 (완료 2025-06-05)",
-    "task-206: AI 제안 표시 구현 (완료 2025-06-05)"
+    "task-206: AI 제안 표시 구현 (완료 2025-06-05)",
+    "task-207: 오프라인/온라인 모드 전환 구현 (완료 2025-06-05)"
   ],
   "phase2_tasks": {
     "task-199": {
@@ -174,10 +175,29 @@
         "완벽한 다크/라이트 테마 지원 + 반응형 디자인",
         "AI API 연동 및 오프라인 모드 지원"
       ]
+    },
+    "task-207": {
+      "title": "오프라인/온라인 모드 전환 구현",
+      "status": "completed",
+      "completion_date": "2025-06-05",
+      "test_results": "11/11 Perfect Score (100% 모든 테스트 통과)",
+      "key_deliverables": [
+        "useConnectionStatus Hook (네트워크+AI서버 상태 감지)",
+        "ConnectionModeIndicator 컴포넌트 (실시간 상태 표시 + 모드 전환)",
+        "AIFeatureWrapper 4종 래퍼 (동적 AI 기능 활성화/비활성화)",
+        "오프라인 분석 시스템 (performOfflineAnalysis 함수)",
+        "AISuggestionPanel 오프라인 지원 (기본 제안 생성)",
+        "AIChat 오프라인 모드 (오프라인 배너 + 입력 비활성화)",
+        "StatusBar 강화 (연결 상태 상세 정보 표시)",
+        "App.jsx 완전 통합 (모든 컴포넌트 연결 상태 연동)",
+        "우아한 성능 저하 (Graceful Degradation) 구현",
+        "완전한 CSS 스타일링 (ConnectionModeIndicator.css, AIFeatureWrapper.css)",
+        "Header.jsx ConnectionModeIndicator 통합",
+        "다중 모드 지원 (auto/online/offline)"
+      ]
     }
   },
   "next_tasks": [
-    "task-207: 오프라인/온라인 모드 전환",
     "task-208: 실시간 AI 협업", 
     "task-209: AI 설정 관리",
     "task-210: AI 오류 처리 강화",

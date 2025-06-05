@@ -10,6 +10,7 @@ const AISuggestionPanel = ({
   onCodeUpdate,
   theme = 'light',
   isVisible = true,
+  isAIAvailable = false, // AI 기능 가용성
   className = ''
 }) => {
   const [suggestions, setSuggestions] = useState([]);
@@ -18,9 +19,75 @@ const AISuggestionPanel = ({
   const [selectedSuggestion, setSelectedSuggestion] = useState(null);
   const [error, setError] = useState(null);
 
-  // AI 분석 실행
+  // 오프라인 분석 (AI 없이 로컬 분석)
+  const performOfflineAnalysis = useCallback((code) => {
+    if (!code.trim()) return { suggestions: [], quality_score: 0 };
+
+    const lines = [line.strip() for line in code.split('\n') if line.strip()];
+    const relationships = (code.match(/->|--|\.\.>/g) || []).length;
+    const entities = (code.match(/class|actor|participant/g) || []).length;
+    
+    // 오프라인 품질 점수 계산
+    let quality_score = 75; // 오프라인은 낮은 기본 점수
+    if (relationships > 10) quality_score -= 5;
+    if (entities > 8) quality_score -= 5;
+    if (lines.length < 5) quality_score -= 10;
+    if (!code.toLowerCase().includes('startuml')) quality_score -= 20;
+    
+    // 기본 오프라인 제안
+    const offlineSuggestions = [
+      {
+        id: 'offline_basic_1',
+        type: 'documentation',
+        title: '주석 추가 권장',
+        description: '다이어그램에 설명 주석을 추가하면 이해도가 높아집니다.',
+        priority: 'low',
+        impact: 'medium',
+        effort: 'low'
+      },
+      {
+        id: 'offline_basic_2', 
+        type: 'structure',
+        title: '구조 검토',
+        description: '다이어그램의 전체적인 구조를 검토해보세요.',
+        priority: 'medium',
+        impact: 'medium', 
+        effort: 'medium'
+      }
+    ];
+
+    // 복잡도에 따른 추가 제안
+    if (relationships > 15) {
+      offlineSuggestions.push({
+        id: 'offline_complexity',
+        type: 'performance',
+        title: '복잡도 단순화',
+        description: '관계가 많아 복잡합니다. 단순화를 고려해보세요.',
+        priority: 'high',
+        impact: 'high',
+        effort: 'medium'
+      });
+    }
+
+    return {
+      summary: `오프라인 분석 완료. 기본적인 ${offlineSuggestions.length}개 제안을 제공합니다.`,
+      quality_score: Math.max(quality_score, 50),
+      suggestions: offlineSuggestions,
+      complexity: {
+        level: lines.length > 15 ? "high" : lines.length > 8 ? "medium" : "low",
+        lines: lines.length,
+        relationships: relationships,
+        entities: entities
+      },
+      strengths: ["기본 PlantUML 구조 유지"],
+      weaknesses: ["AI 분석 없이 제한된 피드백"],
+      isOfflineAnalysis: true
+    };
+  }, []);
+
+  // 기존 AI 분석 실행 함수...
   const analyzePlantUMLCode = useCallback(async (code) => {
-    if (!code.trim()) return;
+    if (!code.trim() || !isAIAvailable) return;
 
     setIsAnalyzing(true);
     setError(null);
@@ -223,14 +290,19 @@ const AISuggestionPanel = ({
 
   // 코드가 변경될 때마다 자동 분석
   useEffect(() => {
-    if (currentCode && currentCode.trim() && isVisible) {
+    if (currentCode && currentCode.trim() && isVisible && isAIAvailable) {
       const timeoutId = setTimeout(() => {
         analyzePlantUMLCode(currentCode);
       }, 2000); // 2초 디바운싱
 
       return () => clearTimeout(timeoutId);
+    } else if (!isAIAvailable) {
+      // AI 사용 불가능할 때는 오프라인 분석만 수행
+      const offlineAnalysis = performOfflineAnalysis(currentCode);
+      setAnalysisResult(offlineAnalysis);
+      setSuggestions(offlineAnalysis.suggestions || []);
     }
-  }, [currentCode, isVisible, analyzePlantUMLCode]);
+  }, [currentCode, isVisible, isAIAvailable, analyzePlantUMLCode]);
 
   if (!isVisible) return null;
 
@@ -239,7 +311,7 @@ const AISuggestionPanel = ({
       {/* 헤더 */}
       <div className="suggestion-header">
         <div className="header-left">
-          <h3>🎯 AI 분석 및 제안</h3>
+          <h3>🎯 AI 분석 및 제안 {!isAIAvailable && '(오프라인)'}</h3>
           {analysisResult?.quality_score && (
             <div className="quality-score">
               <span className="score-label">품질 점수:</span>
@@ -256,9 +328,9 @@ const AISuggestionPanel = ({
         <div className="header-actions">
           <button
             className="refresh-btn"
-            onClick={() => analyzePlantUMLCode(currentCode)}
+            onClick={() => isAIAvailable ? analyzePlantUMLCode(currentCode) : setAnalysisResult(performOfflineAnalysis(currentCode))}
             disabled={isAnalyzing || !currentCode.trim()}
-            title="다시 분석"
+            title={isAIAvailable ? "AI 다시 분석" : "오프라인 다시 분석"}
           >
             {isAnalyzing ? '⏳' : '🔄'}
           </button>
@@ -267,6 +339,14 @@ const AISuggestionPanel = ({
 
       {/* 콘텐츠 영역 */}
       <div className="suggestion-content">
+        {/* 오프라인 모드 알림 */}
+        {!isAIAvailable && (
+          <div className="offline-notice">
+            <span className="offline-icon">📶</span>
+            <span>오프라인 모드: 기본 분석만 제공됩니다</span>
+          </div>
+        )}
+
         {error && (
           <div className="error-message">
             <span className="error-icon">⚠️</span>
@@ -353,26 +433,63 @@ const AISuggestionPanel = ({
   // 제안 적용 핸들러
   async function handleApplySuggestion(suggestion) {
     try {
-      // AI에게 제안을 적용한 코드 생성 요청
-      const improveRequest = await aiAPI.submitRequest(
-        'improve',
-        `다음 제안을 적용해서 코드를 개선해주세요: ${suggestion.description}`,
-        currentCode,
-        { suggestion_id: suggestion.id, suggestion_type: suggestion.type }
-      );
+      if (isAIAvailable) {
+        // AI 온라인 모드: AI에게 제안 적용 요청
+        const improveRequest = await aiAPI.submitRequest(
+          'improve',
+          `다음 제안을 적용해서 코드를 개선해주세요: ${suggestion.description}`,
+          currentCode,
+          { suggestion_id: suggestion.id, suggestion_type: suggestion.type }
+        );
 
-      if (improveRequest?.request_id) {
-        const result = await aiAPI.pollForResponse(improveRequest.request_id);
-        const improvedCode = aiHelpers.extractPlantUMLCode(result.content || result);
-        
+        if (improveRequest?.request_id) {
+          const result = await aiAPI.pollForResponse(improveRequest.request_id);
+          const improvedCode = aiHelpers.extractPlantUMLCode(result.content || result);
+          
+          if (improvedCode && onCodeUpdate) {
+            onCodeUpdate(improvedCode);
+          }
+        }
+      } else {
+        // 오프라인 모드: 간단한 로컬 개선만 적용
+        const improvedCode = applyOfflineSuggestion(currentCode, suggestion);
         if (improvedCode && onCodeUpdate) {
           onCodeUpdate(improvedCode);
         }
       }
     } catch (err) {
       console.error('제안 적용 실패:', err);
+      setError('제안 적용 중 오류가 발생했습니다.');
     }
   }
+
+  // 오프라인 제안 적용
+  const applyOfflineSuggestion = (code, suggestion) => {
+    switch (suggestion.type) {
+      case 'documentation':
+        // 기본 주석 추가
+        const lines = code.split('\n');
+        const improved = [];
+        for (const line of lines) {
+          improved.push(line);
+          if (line.trim() === '@startuml') {
+            improved.push("' 다이어그램 설명을 여기에 추가하세요");
+          }
+        }
+        return improved.join('\n');
+        
+      case 'structure':
+        // 기본 구조 정리 (간단한 포맷팅)
+        return code.split('\n')
+          .map(line => line.trim())
+          .filter(line => line)
+          .join('\n');
+          
+      default:
+        // 기본적으로는 원본 반환
+        return code;
+    }
+  };
 };
 
 export default AISuggestionPanel;

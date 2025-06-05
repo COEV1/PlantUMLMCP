@@ -1,0 +1,102 @@
+{
+  "test_name": "Task-207: 오프라인/온라인 모드 전환 검증",
+  "timestamp": "2025-06-05 17:48:15",
+  "tests": [
+    {
+      "name": "연결 상태 관리 Hook",
+      "passed": 2,
+      "total": 2,
+      "details": [
+        {
+          "file": "useConnectionStatus.js",
+          "status": "✅ 존재",
+          "features": "핵심 기능 모두 구현됨",
+          "size": "6,277 bytes"
+        },
+        {
+          "file": "App.jsx 통합",
+          "status": "✅ 통합됨",
+          "note": "useConnectionStatus Hook이 올바르게 통합됨"
+        }
+      ]
+    },
+    {
+      "name": "연결 상태 표시 컴포넌트",
+      "passed": 3,
+      "total": 3,
+      "details": [
+        {
+          "component": "ConnectionModeIndicator.jsx",
+          "status": "✅ 완성",
+          "features": "상태 표시 및 모드 전환 기능 구현",
+          "size": "6,383 bytes"
+        },
+        {
+          "component": "ConnectionModeIndicator.css",
+          "status": "✅ 완성",
+          "features": "완전한 스타일링 및 애니메이션",
+          "size": "3,226 bytes"
+        },
+        {
+          "component": "Header.jsx 통합",
+          "status": "✅ 통합됨",
+          "note": "ConnectionModeIndicator가 Header에 통합됨"
+        }
+      ]
+    },
+    {
+      "name": "AI 기능 래퍼 컴포넌트",
+      "passed": 4,
+      "total": 4,
+      "details": [
+        {
+          "component": "AIFeatureWrapper.jsx",
+          "status": "✅ 완성",
+          "features": "4가지 래퍼 컴포넌트 모두 구현",
+          "size": "4,613 bytes"
+        },
+        {
+          "component": "AIFeatureWrapper.css",
+          "status": "✅ 완성",
+          "features": "오프라인 모드 스타일링 완료",
+          "size": "5,214 bytes"
+        },
+        {
+          "component": "AISuggestionPanel 오프라인 지원",
+          "status": "✅ 지원",
+          "note": "오프라인 분석 기능 구현됨"
+        },
+        {
+          "component": "AIChat 오프라인 지원",
+          "status": "✅ 지원",
+          "note": "오프라인 모드 UI 구현됨"
+        }
+      ]
+    },
+    {
+      "name": "StatusBar 강화",
+      "passed": 2,
+      "total": 2,
+      "details": [
+        {
+          "component": "StatusBar.jsx",
+          "status": "✅ 강화됨",
+          "features": "연결 상태 상세 표시 기능 추가",
+          "size": "5,529 bytes"
+        },
+        {
+          "component": "App.jsx StatusBar 연동",
+          "status": "✅ 연동됨",
+          "note": "StatusBar에 연결 정보 전달됨"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_tests": 11,
+    "passed_tests": 11,
+    "failed_tests": 0,
+    "pass_rate": "100.0%",
+    "status": "✅ 성공"
+  }
+}

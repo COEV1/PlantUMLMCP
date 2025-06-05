@@ -4,23 +4,44 @@ import FileExplorer from './components/FileExplorer';
 import CodeEditor from './components/CodeEditor';
 import DiagramViewer from './components/DiagramViewer';
 import AIChat from './components/ai/AIChat';
-import AISuggestionPanel from './components/ai/AISuggestionPanel';  // AI 제안 패널 추가
+import AISuggestionPanel from './components/ai/AISuggestionPanel';
 import Header from './components/Header';
 import StatusBar from './components/StatusBar';
+import ConnectionModeIndicator from './components/ConnectionModeIndicator';
+import { AIPanelWrapper } from './components/AIFeatureWrapper';
 import { useFileManager, useFileDownload } from './hooks/useFileManager';
 import { useTheme } from './hooks/useTheme';
+import useConnectionStatus from './hooks/useConnectionStatus';
 import './App.css';
+import './components/ConnectionModeIndicator.css';
+import './components/AIFeatureWrapper.css';
 
 function App() {
   const [plantUMLCode, setPlantUMLCode] = useState(`@startuml
 Alice -> Bob: Hello World!
 Bob -> Alice: Hi there!
 @enduml`);
-  const [isOnline, setIsOnline] = useState(navigator.onLine);
   const [validationErrors, setValidationErrors] = useState([]);
-  const [showAISuggestions, setShowAISuggestions] = useState(true);  // AI 제안 패널 표시 여부
+  const [showAISuggestions, setShowAISuggestions] = useState(true);
 
   const { appliedTheme, toggleLightDark, isTransitioning } = useTheme();
+  
+  // 강화된 연결 상태 관리
+  const {
+    isOnline,
+    aiServerStatus,
+    connectionMode,
+    effectiveMode,
+    isAIAvailable,
+    lastConnectedTime,
+    reconnectAttempts,
+    isCheckingConnection,
+    checkAIServerStatus,
+    setManualMode,
+    forceReconnect,
+    getConnectionSummary
+  } = useConnectionStatus();
+
   const {
     currentFile, isDirty, loading: fileLoading, error: fileError,
     saveFile, updateContent
@@ -31,17 +52,6 @@ Bob -> Alice: Hi there!
     onError: (error) => console.error('파일 관리 오류:', error)
   });
   const { downloadFile } = useFileDownload();
-
-  useEffect(() => {
-    const handleOnline = () => setIsOnline(true);
-    const handleOffline = () => setIsOnline(false);
-    window.addEventListener('online', handleOnline);
-    window.addEventListener('offline', handleOffline);
-    return () => {
-      window.removeEventListener('online', handleOnline);
-      window.removeEventListener('offline', handleOffline);
-    };
-  }, []);
 
   const handleCodeChange = useCallback((newCode) => {
     setPlantUMLCode(newCode);
@@ -69,6 +79,21 @@ Bob -> Alice: Hi there!
     downloadFile(plantUMLCode, fileName, 'text/plain');
   }, [currentFile, plantUMLCode, downloadFile]);
 
+  // 연결 모드 변경 핸들러
+  const handleModeChange = useCallback((mode) => {
+    setManualMode(mode);
+  }, [setManualMode]);
+
+  // 강제 재연결 핸들러
+  const handleForceReconnect = useCallback(async () => {
+    const success = await forceReconnect();
+    if (success) {
+      console.log('AI 서버 재연결 성공');
+    } else {
+      console.warn('AI 서버 재연결 실패');
+    }
+  }, [forceReconnect]);
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key === 's') {
@@ -79,14 +104,23 @@ Bob -> Alice: Hi there!
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [handleSave]);
+
   return (
     <div className={`app ${isTransitioning ? 'theme-transitioning' : ''}`}>
       <Header 
-        theme={appliedTheme} onThemeToggle={toggleLightDark} isOnline={isOnline}
-        currentFile={currentFile} isDirty={isDirty} onSave={handleSave} 
+        theme={appliedTheme} 
+        onThemeToggle={toggleLightDark} 
+        isOnline={isOnline}
+        currentFile={currentFile} 
+        isDirty={isDirty} 
+        onSave={handleSave} 
         onDownload={handleDownload}
         showAISuggestions={showAISuggestions}
         onToggleAISuggestions={() => setShowAISuggestions(!showAISuggestions)}
+        // 연결 상태 정보 추가
+        connectionSummary={getConnectionSummary()}
+        onModeChange={handleModeChange}
+        onForceReconnect={handleForceReconnect}
       />
       
       <Layout>
@@ -101,43 +135,79 @@ Bob -> Alice: Hi there!
         
         <Layout.Main>
           <CodeEditor 
-            code={plantUMLCode} onChange={handleCodeChange} theme={appliedTheme}
-            currentFile={currentFile} onSave={handleSave} onValidationChange={setValidationErrors}
+            code={plantUMLCode} 
+            onChange={handleCodeChange} 
+            theme={appliedTheme}
+            currentFile={currentFile} 
+            onSave={handleSave} 
+            onValidationChange={setValidationErrors}
           />
         </Layout.Main>
         
         <Layout.Sidebar>
           <div className="right-sidebar-content">
             <DiagramViewer 
-              plantUMLCode={plantUMLCode} theme={appliedTheme} validationErrors={validationErrors}
-              isOnline={isOnline} currentFile={currentFile}
+              plantUMLCode={plantUMLCode} 
+              theme={appliedTheme} 
+              validationErrors={validationErrors}
+              isOnline={isOnline} 
+              currentFile={currentFile}
             />
             
-            {/* AI 제안 패널 */}
+            {/* AI 제안 패널 - 연결 상태에 따라 조정 */}
             {showAISuggestions && (
-              <AISuggestionPanel
-                currentCode={plantUMLCode}
-                onCodeUpdate={handleAIPlantUMLUpdate}
+              <AIPanelWrapper
+                isAIAvailable={isAIAvailable}
+                title="🎯 AI 분석 및 제안"
+                showWhenOffline={true}
                 theme={appliedTheme}
-                isVisible={showAISuggestions}
                 className="ai-suggestions-panel"
-              />
+              >
+                <AISuggestionPanel
+                  currentCode={plantUMLCode}
+                  onCodeUpdate={handleAIPlantUMLUpdate}
+                  theme={appliedTheme}
+                  isVisible={showAISuggestions}
+                  isAIAvailable={isAIAvailable} // AI 가용성 전달
+                  className="ai-suggestions-panel"
+                />
+              </AIPanelWrapper>
             )}
             
-            <AIChat 
-              currentPlantUMLCode={plantUMLCode}
-              onPlantUMLUpdate={handleAIPlantUMLUpdate}
+            {/* AI 채팅 패널 - 연결 상태에 따라 조정 */}
+            <AIPanelWrapper
+              isAIAvailable={isAIAvailable}
+              title="💬 AI 채팅"
+              showWhenOffline={true}
               theme={appliedTheme}
-              isOnline={isOnline}
               className="ai-chat-panel"
-            />
+            >
+              <AIChat 
+                currentPlantUMLCode={plantUMLCode}
+                onPlantUMLUpdate={handleAIPlantUMLUpdate}
+                theme={appliedTheme}
+                isOnline={isOnline}
+                isAIAvailable={isAIAvailable} // AI 가용성 전달
+                className="ai-chat-panel"
+              />
+            </AIPanelWrapper>
           </div>
         </Layout.Sidebar>
       </Layout>
       
       <StatusBar 
-        theme={appliedTheme} isOnline={isOnline} currentFile={currentFile} isDirty={isDirty}
-        validationErrors={validationErrors} fileLoading={fileLoading} fileError={fileError}
+        theme={appliedTheme} 
+        isOnline={isOnline} 
+        currentFile={currentFile} 
+        isDirty={isDirty}
+        validationErrors={validationErrors} 
+        fileLoading={fileLoading} 
+        fileError={fileError}
+        // 연결 상태 정보 추가
+        connectionSummary={getConnectionSummary()}
+        aiServerStatus={aiServerStatus}
+        effectiveMode={effectiveMode}
+        isAIAvailable={isAIAvailable}
       />
     </div>
   );

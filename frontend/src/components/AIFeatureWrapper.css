@@ -1,0 +1,316 @@
+/* AI 기능 래퍼 컴포넌트 스타일 */
+
+/* AI 기능 래퍼 기본 스타일 */
+.ai-feature-wrapper {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.ai-feature-wrapper.active {
+  opacity: 1;
+}
+
+.ai-feature-wrapper.fallback {
+  opacity: 0.8;
+}
+
+/* 오프라인 메시지 */
+.ai-feature-wrapper.offline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  padding: 20px;
+  background: #f9fafb;
+  border: 2px dashed #d1d5db;
+  border-radius: 12px;
+}
+
+.ai-feature-wrapper.offline.dark {
+  background: #1f2937;
+  border-color: #4b5563;
+}
+
+.offline-message {
+  text-align: center;
+  max-width: 300px;
+}
+
+.offline-icon {
+  color: #9ca3af;
+  margin-bottom: 12px;
+}
+
+.ai-feature-wrapper.offline.dark .offline-icon {
+  color: #6b7280;
+}
+
+.offline-content h4 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.ai-feature-wrapper.offline.dark .offline-content h4 {
+  color: #f3f4f6;
+}
+
+.offline-content p {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+.ai-feature-wrapper.offline.dark .offline-content p {
+  color: #9ca3af;
+}
+
+.offline-features {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #10b981;
+  margin-top: 8px;
+}
+
+.ai-feature-wrapper.offline.dark .offline-features {
+  color: #34d399;
+}
+
+.feature-note {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* AI 버튼 래퍼 스타일 */
+.ai-enabled {
+  cursor: pointer;
+  opacity: 1;
+  transition: all 0.2s ease;
+}
+
+.ai-disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  filter: grayscale(50%);
+  pointer-events: none;
+}
+
+.ai-disabled:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* AI 입력 필드 래퍼 스타일 */
+input.ai-disabled,
+textarea.ai-disabled {
+  background-color: #f3f4f6;
+  cursor: not-allowed;
+  color: #9ca3af;
+}
+
+.dark input.ai-disabled,
+.dark textarea.ai-disabled {
+  background-color: #374151;
+  color: #6b7280;
+}
+
+/* AI 패널 래퍼 스타일 */
+.ai-panel-wrapper {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.ai-panel-wrapper.online {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.ai-panel-wrapper.offline {
+  border: 1px solid #fbbf24;
+  background: #fffbeb;
+}
+
+.ai-panel-wrapper.online.dark {
+  border-color: #374151;
+  background: #1f2937;
+}
+
+.ai-panel-wrapper.offline.dark {
+  border-color: #d97706;
+  background: #451a03;
+}
+
+/* 패널 헤더 */
+.ai-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.ai-panel-wrapper.offline .ai-panel-header {
+  background: #fef3c7;
+  border-bottom-color: #fbbf24;
+}
+
+.ai-panel-wrapper.dark .ai-panel-header {
+  background: #0f172a;
+  border-bottom-color: #334155;
+}
+
+.ai-panel-wrapper.offline.dark .ai-panel-header {
+  background: #78350f;
+  border-bottom-color: #d97706;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.ai-panel-wrapper.dark .panel-title {
+  color: #f1f5f9;
+}
+
+.panel-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-online {
+  color: #10b981;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.status-offline {
+  color: #f59e0b;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* 패널 콘텐츠 */
+.ai-panel-content {
+  position: relative;
+  padding: 16px;
+  transition: all 0.3s ease;
+}
+
+.ai-panel-content.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+  filter: grayscale(30%);
+}
+
+/* 오프라인 오버레이 */
+.offline-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  border-radius: inherit;
+}
+
+.ai-panel-wrapper.dark .offline-overlay {
+  background: rgba(31, 41, 55, 0.9);
+}
+
+.overlay-content {
+  text-align: center;
+  color: #6b7280;
+}
+
+.ai-panel-wrapper.dark .overlay-content {
+  color: #9ca3af;
+}
+
+.overlay-content p {
+  margin: 8px 0 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* 애니메이션 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ai-feature-wrapper.offline .offline-message {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.offline-overlay {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .ai-feature-wrapper.offline {
+    min-height: 100px;
+    padding: 16px;
+  }
+  
+  .offline-content h4 {
+    font-size: 14px;
+  }
+  
+  .offline-content p {
+    font-size: 13px;
+  }
+  
+  .ai-panel-header {
+    padding: 10px 12px;
+  }
+  
+  .ai-panel-content {
+    padding: 12px;
+  }
+}
+
+/* 접근성 개선 */
+@media (prefers-reduced-motion: reduce) {
+  .ai-feature-wrapper,
+  .ai-panel-wrapper,
+  .ai-panel-content {
+    transition: none;
+  }
+  
+  .offline-message,
+  .offline-overlay {
+    animation: none;
+  }
+}
+
+/* 포커스 관리 */
+.ai-disabled:focus {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+.dark .ai-disabled:focus {
+  outline-color: #d97706;
+}

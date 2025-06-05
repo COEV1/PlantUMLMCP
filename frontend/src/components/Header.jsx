@@ -1,5 +1,6 @@
 import React from 'react';
 import { Monitor, Sun, Moon, Wifi, WifiOff, AlertTriangle, CheckCircle, Activity, Target } from 'lucide-react';
+import ConnectionModeIndicator from './ConnectionModeIndicator';
 
 const Header = ({ 
   theme, 
@@ -12,7 +13,11 @@ const Header = ({
   showAISuggestions = true,
   onToggleAISuggestions,
   onSave,
-  onDownload
+  onDownload,
+  // 새로 추가된 연결 상태 관련 props
+  connectionSummary = {},
+  onModeChange,
+  onForceReconnect
 }) => {
   const errorCount = validationErrors.filter(e => e.severity === 'error').length;
   const warningCount = validationErrors.filter(e => e.severity === 'warning').length;
@@ -57,19 +62,14 @@ const Header = ({
           )}
         </div>
         
-        <div className="connection-status">
-          {isOnline ? (
-            <div className="status online">
-              <Wifi size={16} />
-              <span>Online</span>
-            </div>
-          ) : (
-            <div className="status offline">
-              <WifiOff size={16} />
-              <span>Offline</span>
-            </div>
-          )}
-        </div>
+        {/* 강화된 연결 상태 표시 */}
+        <ConnectionModeIndicator
+          connectionSummary={connectionSummary}
+          onModeChange={onModeChange}
+          onForceReconnect={onForceReconnect}
+          theme={theme}
+          className="header-connection-status"
+        />
       </div>
       
       <div className="header-right">

@@ -9,7 +9,7 @@ import './NaturalLanguageInput.css';  // 새로운 스타일 추가
 
 const AIChat = ({ 
   currentPlantUMLCode = '', onPlantUMLUpdate, theme = 'light', 
-  isOnline = true, className = ''
+  isOnline = true, isAIAvailable = false, className = ''
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [selectedRequestType, setSelectedRequestType] = useState(AI_REQUEST_TYPES.GENERATE);
@@ -28,7 +28,7 @@ const AIChat = ({
   });
 
   const handleSendMessage = useCallback(async (content) => {
-    if (!content.trim()) return;
+    if (!content.trim() || !isAIAvailable) return;
     
     const context = selectedRequestType === AI_REQUEST_TYPES.IMPROVE ||
                    selectedRequestType === AI_REQUEST_TYPES.FIX ||
@@ -37,7 +37,7 @@ const AIChat = ({
     
     const success = await sendMessage(content, selectedRequestType, context);
     if (!success) console.error('메시지 전송 실패');
-  }, [sendMessage, selectedRequestType, currentPlantUMLCode]);
+  }, [sendMessage, selectedRequestType, currentPlantUMLCode, isAIAvailable]);
 
   const handleClearChat = useCallback(() => {
     if (window.confirm('채팅 기록을 모두 삭제하시겠습니까?')) {
@@ -62,7 +62,14 @@ const AIChat = ({
       
       {isExpanded && (
         <div className="ai-chat-content">
-          {connectionStatus === CONNECTION_STATUS.ERROR && (
+          {/* 오프라인 상태 배너 */}
+          {!isAIAvailable && (
+            <div className="offline-banner">
+              <span>🔌 AI 기능을 사용할 수 없습니다. 온라인 연결을 확인해주세요.</span>
+            </div>
+          )}
+          
+          {connectionStatus === CONNECTION_STATUS.ERROR && isAIAvailable && (
             <div className="connection-error-banner">
               <span>AI 서비스에 연결할 수 없습니다.</span>
               <button className="retry-connection-btn" onClick={handleRetryConnection}>
@@ -77,7 +84,7 @@ const AIChat = ({
             onSendMessage={handleSendMessage}
             requestType={selectedRequestType}
             onRequestTypeChange={setSelectedRequestType}
-            disabled={connectionStatus !== CONNECTION_STATUS.CONNECTED}
+            disabled={!isAIAvailable || connectionStatus !== CONNECTION_STATUS.CONNECTED}
             isTyping={isTyping}
             theme={theme}
             currentCode={currentPlantUMLCode}

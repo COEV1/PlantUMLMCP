@@ -1,0 +1,193 @@
+/* 연결 상태 표시 컴포넌트 스타일 */
+
+.connection-mode-indicator {
+  position: relative;
+  display: inline-block;
+}
+
+.status-badge {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.status-badge:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.status-details {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 8px;
+  padding: 12px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 200px;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s ease;
+}
+
+.connection-mode-indicator:hover .status-details {
+  opacity: 1;
+  visibility: visible;
+}
+
+.status-text {
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 8px;
+}
+
+.network-status,
+.ai-status {
+  margin: 4px 0;
+  color: #6b7280;
+}
+
+.reconnect-info {
+  margin: 4px 0;
+  font-weight: 500;
+}
+
+.last-connected {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.action-buttons {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.reconnect-btn {
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.reconnect-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.mode-buttons {
+  display: flex;
+  background: #f8fafc;
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.mode-btn {
+  transition: all 0.2s ease;
+  font-weight: 500;
+  border: none;
+  outline: none;
+}
+
+.mode-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.mode-btn:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* 다크 테마 */
+.connection-mode-indicator.dark .status-details {
+  background: #1f2937;
+  border-color: #374151;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.connection-mode-indicator.dark .status-text {
+  color: #f3f4f6;
+}
+
+.connection-mode-indicator.dark .network-status,
+.connection-mode-indicator.dark .ai-status {
+  color: #9ca3af;
+}
+
+.connection-mode-indicator.dark .last-connected {
+  border-top-color: #374151;
+}
+
+.connection-mode-indicator.dark .action-buttons {
+  border-top-color: #374151;
+}
+
+.connection-mode-indicator.dark .mode-buttons {
+  background: #374151;
+}
+
+.connection-mode-indicator.dark .mode-btn {
+  color: #d1d5db;
+}
+
+.connection-mode-indicator.dark .mode-btn:hover:not(:disabled) {
+  background: #4b5563;
+}
+
+/* 애니메이션 */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .status-details {
+    left: auto;
+    right: 0;
+    transform: none;
+    min-width: 180px;
+  }
+  
+  .mode-buttons {
+    flex-direction: column;
+    gap: 2px;
+  }
+  
+  .mode-btn {
+    padding: 4px 8px;
+  }
+}
+
+/* 접근성 개선 */
+@media (prefers-reduced-motion: reduce) {
+  .status-badge,
+  .reconnect-btn,
+  .mode-btn {
+    transition: none;
+  }
+  
+  .animate-spin {
+    animation: none;
+  }
+  
+  .animate-pulse {
+    animation: none;
+  }
+}

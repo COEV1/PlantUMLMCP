@@ -6,16 +6,27 @@ import {
   Clock, 
   AlertTriangle, 
   CheckCircle,
-  Save
+  Save,
+  Zap,
+  ZapOff,
+  RotateCcw
 } from 'lucide-react';
 
 const StatusBar = ({ 
+  theme = 'light',
   currentFile, 
   isOnline, 
   codeLength, 
   validationErrors = [], 
   isDirty, 
-  lastSaved 
+  lastSaved,
+  fileLoading,
+  fileError,
+  // 새로 추가된 연결 상태 관련 props
+  connectionSummary = {},
+  aiServerStatus = 'unknown',
+  effectiveMode = 'offline',
+  isAIAvailable = false
 }) => {
   const formatFileSize = (length) => {
     if (length < 1024) return `${length} bytes`;
@@ -35,62 +46,142 @@ const StatusBar = ({
   const errorCount = validationErrors.filter(e => e.severity === 'error').length;
   const warningCount = validationErrors.filter(e => e.severity === 'warning').length;
 
+  // 연결 상태 아이콘
+  const getConnectionIcon = () => {
+    if (connectionSummary.isChecking) {
+      return <RotateCcw size={14} className="animate-spin" />;
+    }
+    if (!isOnline) {
+      return <WifiOff size={14} />;
+    }
+    if (isAIAvailable) {
+      return <Zap size={14} className="text-green-500" />;
+    }
+    return <ZapOff size={14} className="text-orange-500" />;
+  };
+
+  // 연결 상태 텍스트
+  const getConnectionText = () => {
+    if (connectionSummary.isChecking) {
+      return '연결 확인 중...';
+    }
+    if (!isOnline) {
+      return '오프라인';
+    }
+    if (isAIAvailable) {
+      return 'AI 사용 가능';
+    }
+    if (aiServerStatus === 'disconnected') {
+      return 'AI 서버 연결 안됨';
+    }
+    return '제한된 기능';
+  };
+
+  // 연결 상태 색상
+  const getConnectionColor = () => {
+    if (connectionSummary.isChecking) return 'text-yellow-500';
+    if (!isOnline) return 'text-gray-500';
+    if (isAIAvailable) return 'text-green-500';
+    return 'text-orange-500';
+  };
+
   return (
-    <div className="status-bar">
+    <div className={`status-bar ${theme}`}>
       <div className="status-left">
-        <div className="status-item file-info">
+        {/* 파일 정보 */}
+        <div className="file-status">
           <FileText size={14} />
-          <span>{currentFile ? currentFile.name : 'No file selected'}</span>
-          {isDirty && <span className="dirty-indicator" title="저장되지 않은 변경사항">•</span>}
-        </div>
-        
-        <div className="status-item">
-          <span>{formatFileSize(codeLength)}</span>
+          <span>{currentFile?.name || '새 파일'}</span>
+          {isDirty && (
+            <span className="dirty-indicator" title="저장되지 않은 변경사항">
+              •
+            </span>
+          )}
+          {codeLength && (
+            <span className="file-size">
+              ({formatFileSize(codeLength)})
+            </span>
+          )}
         </div>
 
-        <div className="status-item validation-status">
+        {/* 로딩 상태 */}
+        {fileLoading && (
+          <div className="loading-status">
+            <RotateCcw size={14} className="animate-spin" />
+            <span>로딩 중...</span>
+          </div>
+        )}
+
+        {/* 파일 오류 */}
+        {fileError && (
+          <div className="error-status">
+            <AlertTriangle size={14} className="text-red-500" />
+            <span className="text-red-500">파일 오류</span>
+          </div>
+        )}
+
+        {/* 검증 상태 */}
+        <div className="validation-status">
           {errorCount > 0 && (
-            <span className="error-count" title={`${errorCount}개의 오류`}>
-              <AlertTriangle size={14} />
-              {errorCount}
+            <span className="error-indicator">
+              <AlertTriangle size={14} className="text-red-500" />
+              <span className="text-red-500">{errorCount} 오류</span>
             </span>
           )}
           {warningCount > 0 && (
-            <span className="warning-count" title={`${warningCount}개의 경고`}>
-              <AlertTriangle size={14} />
-              {warningCount}
+            <span className="warning-indicator">
+              <AlertTriangle size={14} className="text-orange-500" />
+              <span className="text-orange-500">{warningCount} 경고</span>
             </span>
           )}
-          {validationErrors.length === 0 && (
-            <span className="success-status" title="문법 오류 없음">
-              <CheckCircle size={14} />
-              정상
+          {errorCount === 0 && warningCount === 0 && validationErrors.length === 0 && (
+            <span className="success-indicator">
+              <CheckCircle size={14} className="text-green-500" />
+              <span className="text-green-500">문법 정상</span>
             </span>
           )}
         </div>
+      </div>
 
+      <div className="status-right">
+        {/* 마지막 저장 시간 */}
         {lastSaved && (
-          <div className="status-item last-saved">
+          <div className="save-status">
             <Save size={14} />
-            <span title={`마지막 저장: ${lastSaved.toLocaleString('ko-KR')}`}>
-              {formatTime(lastSaved)}
+            <span>저장: {formatTime(lastSaved)}</span>
+          </div>
+        )}
+
+        {/* 재연결 시도 정보 */}
+        {connectionSummary.reconnectAttempts > 0 && (
+          <div className="reconnect-status">
+            <span className="text-orange-600">
+              재연결 시도: {connectionSummary.reconnectAttempts}/5
             </span>
           </div>
         )}
-      </div>
-      
-      <div className="status-right">
-        <div className="status-item mode">
-          <span>PlantUML</span>
+
+        {/* 마지막 AI 연결 시간 */}
+        {connectionSummary.lastConnected && !isAIAvailable && (
+          <div className="last-connected">
+            <Clock size={14} />
+            <span className="text-gray-500">
+              마지막 AI 연결: {formatTime(connectionSummary.lastConnected)}
+            </span>
+          </div>
+        )}
+
+        {/* 연결 상태 */}
+        <div className={`connection-status ${getConnectionColor()}`}>
+          {getConnectionIcon()}
+          <span>{getConnectionText()}</span>
         </div>
 
-        <div className="status-item encoding">
-          <span>UTF-8</span>
-        </div>
-        
-        <div className={`status-item connection ${isOnline ? 'online' : 'offline'}`}>
-          {isOnline ? <Wifi size={14} /> : <WifiOff size={14} />}
-          <span>{isOnline ? 'Online' : 'Offline'}</span>
+        {/* 현재 모드 표시 */}
+        <div className="mode-indicator">
+          <span className={`mode-badge ${effectiveMode}`}>
+            {effectiveMode === 'online' ? '온라인' : '오프라인'}
+          </span>
         </div>
       </div>
     </div>
