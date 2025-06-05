@@ -710,3 +710,93 @@ body {
 .theme-toggle:hover svg {
   transform: rotate(10deg);
 }
+/* AI 채팅 패널을 다이어그램 뷰어와 함께 배치 */
+.layout-sidebar:last-child {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.diagram-viewer {
+  flex: 1;
+  min-height: 50%;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ai-chat-panel {
+  flex: 0 0 auto;
+  max-height: 50%;
+  border-radius: 0;
+  border: none;
+  border-top: 1px solid var(--border-color);
+}
+
+.ai-chat-panel.expanded {
+  flex: 0 0 400px;
+  min-height: 300px;
+}
+
+.ai-chat-panel.collapsed {
+  flex: 0 0 auto;
+  height: auto;
+}
+
+/* 다크 테마 지원 */
+.app.dark .ai-chat-panel {
+  border-color: var(--dark-border-color);
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .layout-sidebar:last-child {
+    flex-direction: column;
+  }
+  
+  .ai-chat-panel.expanded {
+    flex: 0 0 250px;
+    min-height: 200px;
+  }
+}
+
+/* 연결 오류 배너 스타일 */
+.connection-error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-bottom: none;
+  color: #dc2626;
+  font-size: 12px;
+}
+
+.retry-connection-btn {
+  border: none;
+  background: #dc2626;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.retry-connection-btn:hover {
+  background: #b91c1c;
+}
+
+/* 다크 테마에서 연결 오류 배너 */
+.app.dark .connection-error-banner {
+  background: #450a0a;
+  border-color: #7f1d1d;
+  color: #fca5a5;
+}
+
+.app.dark .retry-connection-btn {
+  background: #dc2626;
+}
+
+.app.dark .retry-connection-btn:hover {
+  background: #ef4444;
+}

@@ -8,9 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 import uvicorn
 from pathlib import Path
-
 import sys
-from pathlib import Path
 
 # 백엔드 디렉토리를 Python 경로에 추가
 backend_dir = Path(__file__).parent
@@ -21,6 +19,7 @@ from api.health import router as health_router
 from api.plantuml import router as plantuml_router
 from api.files import router as files_router
 from api.local_file_api import router as local_files_router
+from api.ai import router as ai_router  # AI API 라우터 추가
 
 # FastAPI 앱 초기화
 app = FastAPI(
@@ -44,6 +43,7 @@ app.include_router(health_router)
 app.include_router(plantuml_router)
 app.include_router(files_router)
 app.include_router(local_files_router)
+app.include_router(ai_router)  # AI API 라우터 등록
 
 # 정적 파일 서빙 (업로드된 파일들)
 BASE_DIR = Path(__file__).parent
@@ -52,8 +52,6 @@ UPLOAD_DIR.mkdir(exist_ok=True)
 
 app.mount("/static", StaticFiles(directory=str(UPLOAD_DIR)), name="static")
 
-
-# 루트 엔드포인트
 @app.get("/")
 async def root():
     """루트 엔드포인트 - API 정보"""
@@ -65,18 +63,11 @@ async def root():
         "redoc_url": "/redoc"
     }
 
-
 def create_app() -> FastAPI:
     """앱 팩토리 함수"""
     return app
 
-
 if __name__ == "__main__":
     # 개발 서버 실행
-    uvicorn.run(
-        "main:app",
-        host=settings.HOST,
-        port=settings.PORT,
-        reload=settings.DEBUG,
-        log_level="info"
-    )
+    uvicorn.run("main:app", host=settings.HOST, port=settings.PORT, 
+                reload=settings.DEBUG, log_level="info")

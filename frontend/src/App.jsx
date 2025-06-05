@@ -3,6 +3,7 @@ import Layout from './components/Layout';
 import FileExplorer from './components/FileExplorer';
 import CodeEditor from './components/CodeEditor';
 import DiagramViewer from './components/DiagramViewer';
+import AIChat from './components/ai/AIChat';
 import Header from './components/Header';
 import StatusBar from './components/StatusBar';
 import { useFileManager, useFileDownload } from './hooks/useFileManager';
@@ -16,24 +17,17 @@ Bob -> Alice: Hi there!
 @enduml`);
   const [isOnline, setIsOnline] = useState(navigator.onLine);
   const [validationErrors, setValidationErrors] = useState([]);
-  const [showAPITest, setShowAPITest] = useState(false);
 
   const { appliedTheme, toggleLightDark, isTransitioning } = useTheme();
-
   const {
-    currentFile, files, isDirty, loading: fileLoading, error: fileError,
-    loadFile, saveFile, updateContent
+    currentFile, isDirty, loading: fileLoading, error: fileError,
+    saveFile, updateContent
   } = useFileManager({
     onFileChange: (file) => {
-      if (file && file.content) {
-        setPlantUMLCode(file.content);
-      }
+      if (file && file.content) setPlantUMLCode(file.content);
     },
-    onError: (error) => {
-      console.error('파일 관리 오류:', error);
-    }
+    onError: (error) => console.error('파일 관리 오류:', error)
   });
-
   const { downloadFile } = useFileDownload();
 
   useEffect(() => {
@@ -47,8 +41,12 @@ Bob -> Alice: Hi there!
     };
   }, []);
 
-  // 코드 변경 핸들러
   const handleCodeChange = useCallback((newCode) => {
+    setPlantUMLCode(newCode);
+    updateContent(newCode);
+  }, [updateContent]);
+
+  const handleAIPlantUMLUpdate = useCallback((newCode) => {
     setPlantUMLCode(newCode);
     updateContent(newCode);
   }, [updateContent]);
@@ -57,25 +55,19 @@ Bob -> Alice: Hi there!
   const handleSave = useCallback(async () => {
     if (currentFile && isDirty) {
       const success = await saveFile(currentFile.path, plantUMLCode);
-      if (success) {
-        console.log('파일 저장 완료');
-      }
+      if (success) console.log('파일 저장 완료');
     } else if (!currentFile) {
       const fileName = `untitled_${Date.now()}.puml`;
       const success = await saveFile(fileName, plantUMLCode);
-      if (success) {
-        console.log('새 파일 저장 완료');
-      }
+      if (success) console.log('새 파일 저장 완료');
     }
   }, [currentFile, isDirty, plantUMLCode, saveFile]);
 
-  // 파일 다운로드 핸들러
   const handleDownload = useCallback(() => {
     const fileName = currentFile?.name || `diagram_${Date.now()}.puml`;
     downloadFile(plantUMLCode, fileName, 'text/plain');
   }, [currentFile, plantUMLCode, downloadFile]);
 
-  // 키보드 단축키
   useEffect(() => {
     const handleKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key === 's') {
@@ -90,14 +82,8 @@ Bob -> Alice: Hi there!
   return (
     <div className={`app ${isTransitioning ? 'theme-transitioning' : ''}`}>
       <Header 
-        theme={appliedTheme}
-        onThemeToggle={toggleLightDark}
-        isOnline={isOnline}
-        currentFile={currentFile}
-        isDirty={isDirty}
-        onSave={handleSave}
-        onDownload={handleDownload}
-        onAPITest={() => setShowAPITest(true)}
+        theme={appliedTheme} onThemeToggle={toggleLightDark} isOnline={isOnline}
+        currentFile={currentFile} isDirty={isDirty} onSave={handleSave} onDownload={handleDownload}
       />
       
       <Layout>
@@ -105,43 +91,36 @@ Bob -> Alice: Hi there!
           <FileExplorer 
             currentFile={currentFile}
             onFileSelect={(file) => {
-              if (file && file.content) {
-                setPlantUMLCode(file.content);
-              }
+              if (file && file.content) setPlantUMLCode(file.content);
             }}
           />
         </Layout.Sidebar>
         
         <Layout.Main>
           <CodeEditor 
-            code={plantUMLCode}
-            onChange={handleCodeChange}
-            theme={appliedTheme}
-            currentFile={currentFile}
-            onSave={handleSave}
-            onValidationChange={setValidationErrors}
+            code={plantUMLCode} onChange={handleCodeChange} theme={appliedTheme}
+            currentFile={currentFile} onSave={handleSave} onValidationChange={setValidationErrors}
           />
         </Layout.Main>
         
         <Layout.Sidebar>
           <DiagramViewer 
-            plantUMLCode={plantUMLCode}
+            plantUMLCode={plantUMLCode} theme={appliedTheme} validationErrors={validationErrors}
+            isOnline={isOnline} currentFile={currentFile}
+          />
+          <AIChat 
+            currentPlantUMLCode={plantUMLCode}
+            onPlantUMLUpdate={handleAIPlantUMLUpdate}
             theme={appliedTheme}
-            validationErrors={validationErrors}
             isOnline={isOnline}
-            currentFile={currentFile}
+            className="ai-chat-panel"
           />
         </Layout.Sidebar>
       </Layout>
       
       <StatusBar 
-        theme={appliedTheme}
-        isOnline={isOnline}
-        currentFile={currentFile}
-        isDirty={isDirty}
-        validationErrors={validationErrors}
-        fileLoading={fileLoading}
-        fileError={fileError}
+        theme={appliedTheme} isOnline={isOnline} currentFile={currentFile} isDirty={isDirty}
+        validationErrors={validationErrors} fileLoading={fileLoading} fileError={fileError}
       />
     </div>
   );
