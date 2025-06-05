@@ -255,3 +255,145 @@ def _get_mime_type(format: str) -> str:
         "pdf": "application/pdf"
     }
     return mime_types.get(format, "application/octet-stream")
+
+# 강화된 검증 API 엔드포인트 추가
+
+@router.post("/validate/enhanced")
+async def validate_plantuml_enhanced(request: PlantUMLRequest):
+    """강화된 PlantUML 코드 문법 검증"""
+    try:
+        from services.enhanced_plantuml_service import EnhancedPlantUMLService
+        service = EnhancedPlantUMLService()
+        is_valid, validation_data = await service.validate_enhanced(request.code)
+        
+        return {
+            "success": True,
+            "valid": is_valid,
+            "validation": validation_data,
+            "code": request.code,
+            "enhanced": True
+        }
+        
+    except Exception as e:
+        return {
+            "success": False,
+            "valid": False,
+            "error": str(e),
+            "validation": {
+                "valid": False,
+                "errors": [{
+                    "id": "system_error",
+                    "type": "system", 
+                    "message": f"검증 시스템 오류: {str(e)}",
+                    "severity": "error",
+                    "line": 1,
+                    "column": 1
+                }],
+                "warnings": [],
+                "suggestions": [],
+                "syntax_score": 0
+            },
+            "enhanced": True
+        }
+
+
+@router.post("/auto-fix")
+async def auto_fix_plantuml(request: PlantUMLRequest):
+    """PlantUML 코드 자동 수정"""
+    try:
+        from services.enhanced_plantuml_service import EnhancedPlantUMLService
+        service = EnhancedPlantUMLService()
+        is_valid, validation_data = await service.validate_enhanced(request.code)
+        
+        if validation_data.get("auto_fix_available", False):
+            # 자동 수정 가능한 오류들을 수정
+            fixed_code = request.code
+            
+            for error in validation_data.get("errors", []):
+                if error.get("auto_fix", {}).get("available", False):
+                    fixed_code = error["auto_fix"]["code"]
+                    break
+            
+            for warning in validation_data.get("warnings", []):
+                if warning.get("auto_fix", {}).get("available", False):
+                    fixed_code = warning["auto_fix"]["code"]
+                    break
+            
+            # 기본 태그 누락 수정
+            if not fixed_code.strip().lower().startswith('@startuml'):
+                fixed_code = f"@startuml\n{fixed_code}"
+            if not fixed_code.strip().lower().endswith('@enduml'):
+                fixed_code = f"{fixed_code}\n@enduml"
+            
+            return {
+                "success": True,
+                "fixed": True,
+                "original_code": request.code,
+                "fixed_code": fixed_code,
+                "fixes_applied": len([e for e in validation_data.get("errors", []) + validation_data.get("warnings", []) 
+                                    if e.get("auto_fix", {}).get("available", False)])
+            }
+        else:
+            return {
+                "success": True,
+                "fixed": False,
+                "message": "자동 수정할 수 있는 오류가 없습니다",
+                "original_code": request.code
+            }
+        
+    except Exception as e:
+        return {
+            "success": False,
+            "error": str(e),
+            "fixed": False
+        }
+
+
+@router.get("/error-patterns")
+async def get_error_patterns():
+    """일반적인 오류 패턴 및 해결책 목록"""
+    return {
+        "common_errors": [
+            {
+                "id": "missing_startuml",
+                "pattern": "Missing @startuml",
+                "description": "@startuml 태그가 누락됨",
+                "solution": "다이어그램 시작 부분에 @startuml 추가",
+                "auto_fixable": True
+            },
+            {
+                "id": "missing_enduml", 
+                "pattern": "Missing @enduml",
+                "description": "@enduml 태그가 누락됨",
+                "solution": "다이어그램 끝 부분에 @enduml 추가",
+                "auto_fixable": True
+            },
+            {
+                "id": "invalid_arrow",
+                "pattern": "Invalid arrow syntax",
+                "description": "잘못된 화살표 문법",
+                "solution": "->, <-, -->, <-- 등 올바른 화살표 사용",
+                "auto_fixable": True
+            },
+            {
+                "id": "brace_mismatch",
+                "pattern": "Unmatched braces",
+                "description": "중괄호 개수 불일치",
+                "solution": "열린 중괄호와 닫힌 중괄호 개수 맞추기",
+                "auto_fixable": False
+            },
+            {
+                "id": "unclosed_quote",
+                "pattern": "Unclosed string",
+                "description": "닫히지 않은 문자열",
+                "solution": "문자열을 따옴표로 닫기",
+                "auto_fixable": False
+            }
+        ],
+        "tips": [
+            "주석은 ' (작은따옴표)로 시작합니다",
+            "색상은 #RRGGBB 형식을 사용하세요",
+            "긴 다이어그램은 여러 개로 분할하는 것이 좋습니다",
+            "키워드 오타를 주의하세요 (participant, activate 등)"
+        ]
+    }

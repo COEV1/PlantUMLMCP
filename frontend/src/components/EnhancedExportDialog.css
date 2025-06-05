@@ -1,0 +1,491 @@
+/* 강화된 내보내기 다이얼로그 스타일 */
+.export-dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.export-dialog {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  max-width: 500px;
+  width: 90vw;
+  max-height: 80vh;
+  overflow: hidden;
+  animation: slideIn 0.2s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 헤더 */
+.export-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.export-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.close-btn {
+  padding: 8px;
+  background: none;
+  border: none;
+  color: #6b7280;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+/* 콘텐츠 */
+.export-content {
+  padding: 24px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.section-label {
+  display: block;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+/* 형식 선택 */
+.format-selection {
+  margin-bottom: 24px;
+}
+
+.format-options {
+  display: grid;
+  gap: 8px;
+}
+
+.format-option {
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #fafafa;
+}
+
+.format-option:hover {
+  border-color: #d1d5db;
+  background: #f3f4f6;
+}
+
+.format-option.selected {
+  border-color: #3b82f6;
+  background: #eff6ff;
+  box-shadow: 0 0 0 1px #3b82f6;
+}
+
+.format-option-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.format-icon {
+  color: #6b7280;
+  flex-shrink: 0;
+}
+
+.format-option.selected .format-icon {
+  color: #3b82f6;
+}
+
+.format-info {
+  flex: 1;
+}
+
+.format-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.format-badge {
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.format-badge.recommended {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.format-badge.new {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.format-description {
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* 파일명 설정 */
+.filename-section {
+  margin-bottom: 24px;
+}
+
+.filename-input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+  margin-bottom: 12px;
+}
+
+.filename-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 1px #3b82f6;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #374151;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  margin: 0;
+  accent-color: #3b82f6;
+}
+
+/* 고급 옵션 */
+.advanced-section {
+  margin-bottom: 24px;
+}
+
+.advanced-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  color: #374151;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.advanced-toggle:hover {
+  background: #e5e7eb;
+}
+
+.toggle-icon {
+  margin-left: auto;
+  transition: transform 0.2s ease;
+  font-size: 12px;
+}
+
+.toggle-icon.open {
+  transform: rotate(180deg);
+}
+
+.advanced-options {
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  background: #fafafa;
+}
+
+/* 품질 설정 */
+.quality-setting {
+  margin-bottom: 16px;
+}
+
+.quality-slider {
+  width: 100%;
+  margin: 8px 0;
+  accent-color: #3b82f6;
+}
+
+.quality-info {
+  display: flex;
+  justify-content: space-between;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+/* 형식별 정보 */
+.format-note {
+  margin: 0;
+  padding: 12px;
+  background: #fffbeb;
+  border: 1px solid #fbbf24;
+  border-radius: 6px;
+  color: #92400e;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.png-info .format-note {
+  background: #fef3c7;
+  border-color: #f59e0b;
+}
+
+.svg-info .format-note {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #065f46;
+}
+
+/* 진행 상황 */
+.export-progress {
+  margin-bottom: 16px;
+  padding: 16px;
+  background: #f0f9ff;
+  border-radius: 8px;
+  border: 1px solid #0ea5e9;
+}
+
+.progress-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #0369a1;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #e0f2fe;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0ea5e9, #0284c7);
+  transition: width 0.3s ease;
+  border-radius: 3px;
+}
+
+.progress-detail {
+  margin-top: 8px;
+  color: #0369a1;
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* 오류 표시 */
+.export-error {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background: #fef2f2;
+  border: 1px solid #f87171;
+  border-radius: 6px;
+  color: #dc2626;
+}
+
+.error-help {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #991b1b;
+}
+
+/* 액션 버튼 */
+.export-actions {
+  display: flex;
+  gap: 12px;
+  padding: 20px 24px;
+  border-top: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.cancel-btn, .export-btn {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cancel-btn {
+  background: white;
+  border: 1px solid #d1d5db;
+  color: #374151;
+}
+
+.cancel-btn:hover:not(:disabled) {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+.export-btn {
+  background: #3b82f6;
+  border: 1px solid #3b82f6;
+  color: white;
+}
+
+.export-btn:hover:not(:disabled) {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.export-btn:disabled,
+.cancel-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 다크 모드 */
+@media (prefers-color-scheme: dark) {
+  .export-dialog {
+    background: #1f2937;
+    color: #f9fafb;
+  }
+  
+  .export-header {
+    background: #111827;
+    border-color: #374151;
+  }
+  
+  .export-header h3 {
+    color: #f9fafb;
+  }
+  
+  .format-option {
+    background: #111827;
+    border-color: #374151;
+  }
+  
+  .format-option:hover {
+    background: #1f2937;
+    border-color: #4b5563;
+  }
+  
+  .format-option.selected {
+    background: #1e3a8a;
+    border-color: #3b82f6;
+  }
+  
+  .filename-input {
+    background: #111827;
+    border-color: #374151;
+    color: #f9fafb;
+  }
+  
+  .advanced-toggle {
+    background: #111827;
+    border-color: #374151;
+    color: #f9fafb;
+  }
+  
+  .advanced-options {
+    background: #111827;
+    border-color: #374151;
+  }
+  
+  .export-actions {
+    background: #111827;
+    border-color: #374151;
+  }
+  
+  .cancel-btn {
+    background: #374151;
+    border-color: #4b5563;
+    color: #f9fafb;
+  }
+}
+
+/* 모바일 최적화 */
+@media (max-width: 640px) {
+  .export-dialog {
+    width: 95vw;
+    margin: 10px;
+  }
+  
+  .export-header,
+  .export-content,
+  .export-actions {
+    padding: 16px;
+  }
+  
+  .format-option {
+    padding: 12px;
+  }
+  
+  .format-option-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .export-actions {
+    flex-direction: column;
+  }
+  
+  .cancel-btn,
+  .export-btn {
+    width: 100%;
+  }
+}

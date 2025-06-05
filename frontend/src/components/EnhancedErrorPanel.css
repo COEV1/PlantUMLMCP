@@ -1,0 +1,559 @@
+/* 강화된 오류 패널 스타일 */
+.enhanced-error-panel {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: white;
+  font-size: 13px;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.enhanced-error-panel.has-errors {
+  border-color: #ef4444;
+  background: #fef2f2;
+}
+
+.enhanced-error-panel.warnings-only {
+  border-color: #f59e0b;
+  background: #fffbeb;
+}
+
+.enhanced-error-panel.success {
+  border-color: #10b981;
+  background: #f0f9ff;
+}
+
+/* 헤더 */
+.error-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  gap: 8px;
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+
+.error-header:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.error-title {
+  font-weight: 600;
+  color: #374151;
+}
+
+.error-count {
+  background: #ef4444;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  margin-left: 8px;
+}
+
+.warning-count {
+  background: #f59e0b;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  margin-left: 8px;
+}
+
+.success-title {
+  color: #059669;
+  font-weight: 600;
+}
+
+/* 헤더 배지들 */
+.header-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.score-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  border: 1px solid;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.score-badge.success {
+  background: #dcfce7;
+  border-color: #22c55e;
+  color: #166534;
+}
+
+.score-badge.a {
+  background: #dcfce7;
+  border-color: #22c55e;
+  color: #166534;
+}
+
+.score-badge.b {
+  background: #dbeafe;
+  border-color: #3b82f6;
+  color: #1d4ed8;
+}
+
+.score-badge.c {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+.score-badge.d {
+  background: #fed7aa;
+  border-color: #f97316;
+  color: #9a3412;
+}
+
+.score-badge.f {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #dc2626;
+}
+
+.score-number {
+  opacity: 0.8;
+  font-size: 10px;
+}
+
+.diagram-type,
+.render-time {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: #f3f4f6;
+  border-radius: 12px;
+  color: #6b7280;
+  font-size: 11px;
+}
+
+/* 헤더 액션 */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.auto-fix-all-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.auto-fix-all-btn:hover {
+  background: #2563eb;
+}
+
+.dismiss-btn {
+  padding: 4px;
+  background: none;
+  border: none;
+  color: #6b7280;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.dismiss-btn:hover {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+/* 콘텐츠 영역 */
+.error-content {
+  border-top: 1px solid #e5e7eb;
+  background: white;
+}
+
+/* 상태 요약 */
+.status-summary {
+  padding: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.score-details {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.score-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: #f3f4f6;
+}
+
+.score-text {
+  font-weight: 700;
+  font-size: 14px;
+  color: #374151;
+}
+
+.score-info {
+  flex: 1;
+}
+
+.score-grade {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.score-message {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+/* 오류 목록 */
+.error-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.error-item-container {
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.error-item-container:last-child {
+  border-bottom: none;
+}
+
+.error-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 12px 16px;
+  gap: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.error-item:hover {
+  background: #f9fafb;
+}
+
+.error-item.selected {
+  background: #eff6ff;
+  border-left: 3px solid #3b82f6;
+}
+
+.error-item.error {
+  border-left: 3px solid #ef4444;
+}
+
+.error-item.warning {
+  border-left: 3px solid #f59e0b;
+}
+
+.error-icon-container {
+  margin-top: 2px;
+}
+
+.error-icon {
+  color: #ef4444;
+}
+
+.warning-icon {
+  color: #f59e0b;
+}
+
+.info-icon {
+  color: #3b82f6;
+}
+
+.success-icon {
+  color: #10b981;
+}
+
+.hint-icon {
+  color: #6b7280;
+}
+
+.error-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.error-message {
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.error-location {
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.error-type {
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.error-context {
+  font-family: 'Courier New', monospace;
+  background: #f3f4f6;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.error-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.auto-fix-btn {
+  padding: 6px;
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+}
+
+.auto-fix-btn:hover {
+  background: #059669;
+}
+
+/* 오류 상세 정보 */
+.error-details {
+  padding: 12px 16px 16px 44px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  font-size: 12px;
+}
+
+.error-suggestion {
+  margin-bottom: 8px;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.auto-fix-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #10b981;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.error-additional-details {
+  margin-bottom: 8px;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.error-docs {
+  margin-top: 8px;
+}
+
+.doc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #3b82f6;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.doc-link:hover {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+/* 제안사항 */
+.suggestions-section {
+  border-top: 1px solid #e5e7eb;
+  background: #fafafa;
+}
+
+.suggestions-toggle {
+  width: 100%;
+  padding: 12px 16px;
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #374151;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.suggestions-toggle:hover {
+  background: #f3f4f6;
+}
+
+.suggestions-list {
+  padding: 0 16px 12px;
+}
+
+.suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: white;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  border-left: 3px solid #e5e7eb;
+  font-size: 12px;
+}
+
+.suggestion-item:last-child {
+  margin-bottom: 0;
+}
+
+.suggestion-item.info {
+  border-left-color: #3b82f6;
+  background: #eff6ff;
+}
+
+.suggestion-item.success {
+  border-left-color: #10b981;
+  background: #ecfdf5;
+}
+
+.suggestion-item.hint {
+  border-left-color: #6b7280;
+  background: #f9fafb;
+}
+
+.suggestion-icon {
+  font-size: 14px;
+}
+
+.suggestion-message {
+  color: #374151;
+  line-height: 1.4;
+}
+
+/* 다크 모드 지원 */
+@media (prefers-color-scheme: dark) {
+  .enhanced-error-panel {
+    background: #1f2937;
+    border-color: #374151;
+    color: #f9fafb;
+  }
+  
+  .enhanced-error-panel.has-errors {
+    background: #3f1f1f;
+    border-color: #dc2626;
+  }
+  
+  .enhanced-error-panel.warnings-only {
+    background: #3f2f1f;
+    border-color: #d97706;
+  }
+  
+  .enhanced-error-panel.success {
+    background: #1f3f2f;
+    border-color: #059669;
+  }
+  
+  .error-header:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  
+  .error-content {
+    background: #1f2937;
+    border-color: #374151;
+  }
+  
+  .status-summary {
+    border-color: #374151;
+  }
+  
+  .error-item:hover {
+    background: #374151;
+  }
+  
+  .error-item.selected {
+    background: #1e3a8a;
+  }
+  
+  .error-details {
+    background: #111827;
+    border-color: #374151;
+  }
+  
+  .suggestions-section {
+    background: #111827;
+    border-color: #374151;
+  }
+  
+  .suggestion-item {
+    background: #1f2937;
+  }
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  .error-header {
+    padding: 10px 12px;
+  }
+  
+  .header-badges {
+    gap: 6px;
+  }
+  
+  .score-badge,
+  .diagram-type,
+  .render-time {
+    padding: 3px 6px;
+    font-size: 10px;
+  }
+  
+  .auto-fix-all-btn {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+  
+  .error-item {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  
+  .error-details {
+    padding: 10px 12px 12px 38px;
+  }
+}
