@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "plantumlmcp": {
+      "command": "python",
+      "args": [
+        "/Users/donaldkim/Project/PlantUMLMCP/run_mcp_server.py"
+      ],
+      "description": "PlantUML Model Communication Platform - AI 연동 다이어그램 생성 도구",
+      "env": {
+        "MCP_SERVER_NAME": "PlantUMLMCP",
+        "MCP_SERVER_VERSION": "2.0.0",
+        "MCP_LOG_LEVEL": "INFO",
+        "MCP_AI_ENABLED": "true"
+      }
+    }
+  }
+}
