@@ -2,9 +2,10 @@ import React, { useState, useCallback } from 'react';
 import { useAIChat } from '../../hooks/useAIChat';
 import { CONNECTION_STATUS, AI_REQUEST_TYPES } from './types';
 import ChatMessages from './ChatMessages';
-import ChatInput from './ChatInput';
+import NaturalLanguageInput from './NaturalLanguageInput';  // 새로운 입력 컴포넌트
 import ChatHeader from './ChatHeader';
 import './AIChat.css';
+import './NaturalLanguageInput.css';  // 새로운 스타일 추가
 
 const AIChat = ({ 
   currentPlantUMLCode = '', onPlantUMLUpdate, theme = 'light', 
@@ -72,7 +73,7 @@ const AIChat = ({
           
           <ChatMessages messages={messages} isTyping={isTyping} theme={theme} />
           
-          <ChatInput
+          <NaturalLanguageInput
             onSendMessage={handleSendMessage}
             requestType={selectedRequestType}
             onRequestTypeChange={setSelectedRequestType}
