@@ -3,22 +3,22 @@
     "name": "PlantUMLMCP",
     "version": "2.0.0", 
     "current_phase": "Phase 2: AI 연동 기능 구현 진행중",
-    "last_updated": "2025-06-05T23:45:00Z",
-    "latest_commit": "task-208-realtime-collaboration-complete"
+    "last_updated": "2025-06-06T10:30:00Z",
+    "latest_commit": "task-220-ai-settings-model-complete"
   },
   "progress": {
     "phase1_completed": 18,
     "phase1_total": 18,
     "phase1_completion": "100%",
-    "phase2_completed": 10,
+    "phase2_completed": 11,
     "phase2_total": 13,
-    "phase2_completion": "76.9%",
-    "overall_completion": "Phase 2 진행중 (10/13)",
+    "phase2_completion": "84.6%",
+    "overall_completion": "Phase 2 진행중 (11/13)",
     "approved_tasks": 25,
-    "completed_tasks": 37,
-    "remaining_tasks": 3
+    "completed_tasks": 38,
+    "remaining_tasks": 2
   },
-  "current_task": "Task-209: AI 설정 관리 (Phase 2 다음 단계)",
+  "current_task": "Task-220: AI 설정 데이터 모델 설계 (완료 대기중)",
   "approved_tasks": [
     "task-148: 프로젝트 구조 설정 (승인 2025-06-05)",
     "task-149: 개발 환경 설정 (승인 2025-06-05)", 
@@ -57,7 +57,8 @@
     "task-205: 자연어 입력 컴포넌트 구현 (완료 2025-06-05)",
     "task-206: AI 제안 표시 구현 (완료 2025-06-05)",
     "task-207: 오프라인/온라인 모드 전환 구현 (완료 2025-06-05)",
-    "task-208: 실시간 AI 협업 구현 (완료 2025-06-05)"
+    "task-208: 실시간 AI 협업 구현 (완료 2025-06-05)",
+    "task-220: AI 설정 데이터 모델 설계 (완료 2025-06-06)"
   ],
   "phase2_tasks": {
     "task-199": {
@@ -216,11 +217,31 @@
         "오프라인 실시간 분석 (기본 제안 생성)",
         "AI 컴포넌트 index.js 업데이트"
       ]
+    },
+    "task-220": {
+      "title": "AI 설정 데이터 모델 설계",
+      "status": "completed",
+      "completion_date": "2025-06-06",
+      "test_results": "11/11 Perfect Score (100% 모든 테스트 통과)",
+      "key_deliverables": [
+        "AIProvider, AIModel, ConnectionMode 핵심 Enum 4개 정의",
+        "AISettingsModel 메인 데이터 모델 (14개 필드, 검증 로직)",
+        "EncryptionManager 암호화 시스템 (Fernet 기반, 파일 권한 보안)",
+        "AISettingsStorage JSON 저장소 (암호화 통합, 오류 처리)",
+        "요청/응답 모델 3개 (Create, Update, Response)",
+        "유틸리티 함수 3개 (기본설정, 모델목록, API키검증)",
+        "완전한 패키지 구조 (models/__init__.py)",
+        "보안성: API 키 암호화, 파일 권한 600",
+        "확장성: 새 AI 제공업체 쉽게 추가 가능",
+        "검증 시스템: Pydantic 기반 데이터 검증",
+        "cryptography 의존성 추가",
+        "완전한 테스트 커버리지 (11개 테스트 모두 성공)"
+      ]
     }
   },
   "next_tasks": [
-    "task-209: AI 설정 관리", 
-    "task-210: AI 오류 처리 강화",
-    "task-211: Phase 2 통합 테스트"
+    "task-221: Backend AI 설정 API 구현",
+    "task-222: AI 설정 관리 컴포넌트 구현", 
+    "task-223: AI 모델 선택 및 API 키 관리"
   ]
 }
