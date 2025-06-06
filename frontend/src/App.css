@@ -864,3 +864,85 @@ body {
 .right-sidebar-content:not(:has(.ai-suggestions-panel)) .ai-chat-panel {
   max-height: 50%;
 }
+
+/* AI 설정 패널 모달 스타일 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  opacity: 0;
+  animation: modalFadeIn 0.2s ease-out forwards;
+}
+
+.modal-content {
+  background: var(--bg-primary);
+  border-radius: 12px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: scale(0.95);
+  animation: modalSlideIn 0.2s ease-out forwards;
+}
+
+@keyframes modalFadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideIn {
+  to {
+    transform: scale(1);
+  }
+}
+
+/* 다크 테마 모달 */
+[data-theme="dark"] .modal-content {
+  background: var(--bg-secondary);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+}
+
+/* AI 설정 버튼 스타일 */
+.ai-settings-button {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-settings-button:hover {
+  background: var(--bg-secondary);
+  color: var(--accent-color);
+  transform: translateY(-1px);
+}
+
+.ai-settings-button:active {
+  transform: translateY(0);
+}
+
+/* 헤더 내 설정 버튼 정렬 */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-right .ai-settings-button {
+  margin-left: 4px;
+}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Monitor, Sun, Moon, Wifi, WifiOff, AlertTriangle, CheckCircle, Activity, Target } from 'lucide-react';
+import { Monitor, Sun, Moon, Wifi, WifiOff, AlertTriangle, CheckCircle, Activity, Target, Settings } from 'lucide-react';
 import ConnectionModeIndicator from './ConnectionModeIndicator';
 
 const Header = ({ 
@@ -12,6 +12,7 @@ const Header = ({
   onToggleAPITest,
   showAISuggestions = true,
   onToggleAISuggestions,
+  onToggleAISettings,
   onSave,
   onDownload,
   // 새로 추가된 연결 상태 관련 props
@@ -100,6 +101,16 @@ const Header = ({
           title={`AI 제안 패널 ${showAISuggestions ? '숨기기' : '보이기'}`}
         >
           <Target size={20} />
+        </button>
+        
+        {/* AI 설정 패널 */}
+        <button 
+          className="ai-settings-button"
+          onClick={onToggleAISettings}
+          aria-label="AI 설정"
+          title="AI 설정 관리"
+        >
+          <Settings size={20} />
         </button>
         
         <button 

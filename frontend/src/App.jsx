@@ -5,6 +5,7 @@ import CodeEditor from './components/CodeEditor';
 import DiagramViewer from './components/DiagramViewer';
 import AIChat from './components/ai/AIChat';
 import AISuggestionPanel from './components/ai/AISuggestionPanel';
+import AISettingsPanel from './components/ai/AISettingsPanel';
 import Header from './components/Header';
 import StatusBar from './components/StatusBar';
 import ConnectionModeIndicator from './components/ConnectionModeIndicator';
@@ -23,6 +24,7 @@ Bob -> Alice: Hi there!
 @enduml`);
   const [validationErrors, setValidationErrors] = useState([]);
   const [showAISuggestions, setShowAISuggestions] = useState(true);
+  const [showAISettings, setShowAISettings] = useState(false);
 
   const { appliedTheme, toggleLightDark, isTransitioning } = useTheme();
   
@@ -117,6 +119,7 @@ Bob -> Alice: Hi there!
         onDownload={handleDownload}
         showAISuggestions={showAISuggestions}
         onToggleAISuggestions={() => setShowAISuggestions(!showAISuggestions)}
+        onToggleAISettings={() => setShowAISettings(!showAISettings)}
         // 연결 상태 정보 추가
         connectionSummary={getConnectionSummary()}
         onModeChange={handleModeChange}
@@ -194,6 +197,21 @@ Bob -> Alice: Hi there!
           </div>
         </Layout.Sidebar>
       </Layout>
+      
+      {/* AI 설정 패널 모달 */}
+      {showAISettings && (
+        <div className="modal-overlay" onClick={() => setShowAISettings(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <AISettingsPanel 
+              onClose={() => setShowAISettings(false)}
+              onSettingsChange={(newSettings) => {
+                console.log('AI 설정 변경:', newSettings);
+                // 여기서 앱 전체 상태 업데이트 가능
+              }}
+            />
+          </div>
+        </div>
+      )}
       
       <StatusBar 
         theme={appliedTheme} 
