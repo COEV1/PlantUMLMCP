@@ -22,6 +22,7 @@ from api.local_file_api import router as local_files_router
 from api.ai import router as ai_router
 from api.ai_settings import router as ai_settings_router
 from api.ai_settings_utils import router as ai_settings_utils_router
+from api.templates import router as templates_router
 
 # FastAPI 앱 초기화
 app = FastAPI(
@@ -48,6 +49,7 @@ app.include_router(local_files_router)
 app.include_router(ai_router)
 app.include_router(ai_settings_router)
 app.include_router(ai_settings_utils_router)
+app.include_router(templates_router)
 
 # 정적 파일 서빙 (업로드된 파일들)
 BASE_DIR = Path(__file__).parent

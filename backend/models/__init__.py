@@ -21,6 +21,21 @@ from .ai_utils import (
     validate_api_key_format
 )
 
+from .template import (
+    DiagramType,
+    TemplateCategory,
+    TemplateComplexity,
+    TemplateModel,
+    TemplateSearchRequest,
+    TemplateCreateRequest,
+    TemplateUpdateRequest,
+    TemplateResponse,
+    TemplateListResponse,
+    get_default_template_variables,
+    get_template_suggestions,
+    generate_template_id
+)
+
 __all__ = [
     "AIProvider",
     "AIModel", 
@@ -35,5 +50,17 @@ __all__ = [
     "ai_settings_storage",
     "get_default_settings",
     "get_model_list_by_provider",
-    "validate_api_key_format"
+    "validate_api_key_format",
+    "DiagramType",
+    "TemplateCategory",
+    "TemplateComplexity",
+    "TemplateModel",
+    "TemplateSearchRequest",
+    "TemplateCreateRequest",
+    "TemplateUpdateRequest",
+    "TemplateResponse",
+    "TemplateListResponse",
+    "get_default_template_variables",
+    "get_template_suggestions",
+    "generate_template_id"
 ]
