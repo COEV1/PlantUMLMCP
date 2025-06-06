@@ -17,8 +17,8 @@ try:
     from fastmcp import FastMCP
     from mcp.types import Tool, Resource, EmptyResult, TextContent
 except ImportError as e:
-    print(f"❌ FastMCP 또는 MCP 라이브러리를 찾을 수 없습니다: {e}")
-    print("다음 명령어로 설치하세요: pip install fastmcp mcp")
+    logging.error(f"❌ FastMCP 또는 MCP 라이브러리를 찾을 수 없습니다: {e}")
+    logging.error("다음 명령어로 설치하세요: pip install fastmcp mcp")
     sys.exit(1)
 
 # 내부 모듈 import
@@ -240,7 +240,7 @@ class PlantUMLMCPServer:
             logger.info(f"📡 Claude Desktop 연결 대기 중... (포트: {self.config.port})")
             
             # FastMCP 서버 실행 (STDIO 모드)
-            await self.mcp.run()
+            self.mcp.run(transport="stdio")
             
         except KeyboardInterrupt:
             logger.info("⏹️ 사용자에 의한 서버 종료 요청")

@@ -46,7 +46,7 @@ def setup_logging(level: str = "INFO", log_file: Optional[str] = None):
             file_handler.setFormatter(formatter)
             handlers.append(file_handler)
         except Exception as e:
-            print(f"⚠️ 로그 파일 설정 실패: {e}")
+            sys.stderr.write(f"⚠️ 로그 파일 설정 실패: {e}\n")
     
     # 루트 로거 설정
     logging.basicConfig(
