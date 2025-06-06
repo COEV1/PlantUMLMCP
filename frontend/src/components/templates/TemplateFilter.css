@@ -1,0 +1,456 @@
+/* 템플릿 필터 스타일 */
+
+.template-filter {
+  background: var(--panel-background, #ffffff);
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.dark .template-filter {
+  --panel-background: #1f2937;
+  --border-color: #374151;
+}
+
+/* 헤더 */
+.filter-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--header-background, #f9fafb);
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.dark .filter-header {
+  --header-background: #111827;
+}
+
+/* 검색 컨테이너 */
+.search-container {
+  flex: 1;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 16px 12px 44px;
+  border: 1px solid var(--border-color, #d1d5db);
+  border-radius: 10px;
+  font-size: 14px;
+  background: var(--input-background, #ffffff);
+  color: var(--text-primary, #111827);
+  transition: all 0.2s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary-color, #3b82f6);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.search-input::placeholder {
+  color: var(--text-secondary, #9ca3af);
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: var(--text-secondary, #9ca3af);
+}
+
+.dark .search-input {
+  --input-background: #374151;
+  --border-color: #4b5563;
+  color: #f9fafb;
+}
+
+/* 필터 컨트롤 */
+.filter-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--button-background, #f3f4f6);
+  color: var(--text-primary, #374151);
+  border: 1px solid var(--border-color, #d1d5db);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.filter-toggle:hover {
+  background: var(--button-hover, #e5e7eb);
+}
+
+.filter-toggle.active {
+  background: var(--primary-color, #3b82f6);
+  color: white;
+  border-color: var(--primary-color, #3b82f6);
+}
+
+.filter-count {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.arrow {
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+
+.arrow.up {
+  transform: rotate(180deg);
+}
+
+.reset-btn {
+  padding: 10px 16px;
+  background: var(--secondary-background, #ef4444);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.reset-btn:hover {
+  background: var(--secondary-hover, #dc2626);
+}
+
+.dark .filter-toggle {
+  --button-background: #374151;
+  --button-hover: #4b5563;
+  color: #f9fafb;
+}
+
+/* 필터 패널 */
+.filter-panel {
+  padding: 20px;
+  background: var(--panel-background, #ffffff);
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 필터 그리드 */
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary, #374151);
+}
+
+.dark .filter-label {
+  color: #f9fafb;
+}
+
+.filter-select {
+  padding: 10px 12px;
+  border: 1px solid var(--border-color, #d1d5db);
+  border-radius: 8px;
+  background: var(--input-background, #ffffff);
+  color: var(--text-primary, #111827);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: var(--primary-color, #3b82f6);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.dark .filter-select {
+  --input-background: #374151;
+  --border-color: #4b5563;
+  color: #f9fafb;
+}
+
+/* 정렬 컨트롤 */
+.sort-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.sort-controls .filter-select {
+  flex: 1;
+}
+
+.sort-order {
+  padding: 10px 12px;
+  background: var(--button-background, #f3f4f6);
+  border: 1px solid var(--border-color, #d1d5db);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s ease;
+}
+
+.sort-order:hover {
+  background: var(--button-hover, #e5e7eb);
+}
+
+.sort-order.desc {
+  background: var(--primary-color, #3b82f6);
+  color: white;
+  border-color: var(--primary-color, #3b82f6);
+}
+
+/* 필터 옵션 */
+.filter-options {
+  margin-bottom: 20px;
+  padding: 16px;
+  background: var(--option-background, #f9fafb);
+  border-radius: 8px;
+}
+
+.dark .filter-options {
+  --option-background: #111827;
+}
+
+.filter-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-primary, #374151);
+}
+
+.filter-checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary-color, #3b82f6);
+  cursor: pointer;
+}
+
+.dark .filter-checkbox {
+  color: #f9fafb;
+}
+
+/* 태그 입력 */
+.tag-input-container {
+  display: flex;
+  gap: 8px;
+}
+
+.tag-input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color, #d1d5db);
+  border-radius: 8px;
+  background: var(--input-background, #ffffff);
+  color: var(--text-primary, #111827);
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.tag-input:focus {
+  outline: none;
+  border-color: var(--primary-color, #3b82f6);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.tag-add-btn {
+  padding: 10px 16px;
+  background: var(--primary-color, #3b82f6);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.tag-add-btn:hover:not(:disabled) {
+  background: var(--primary-hover, #2563eb);
+}
+
+.tag-add-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dark .tag-input {
+  --input-background: #374151;
+  --border-color: #4b5563;
+  color: #f9fafb;
+}
+
+/* 선택된 태그 */
+.selected-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.selected-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--tag-background, #e0f2fe);
+  color: var(--tag-color, #0891b2);
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tag-remove {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 0;
+  margin-left: 4px;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.tag-remove:hover {
+  opacity: 1;
+}
+
+.dark .selected-tag {
+  --tag-background: #155e75;
+  --tag-color: #67e8f9;
+}
+
+/* 통계 정보 */
+.filter-stats {
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--stats-background, #f0f9ff);
+  border-radius: 8px;
+  border: 1px solid var(--stats-border, #bae6fd);
+}
+
+.dark .filter-stats {
+  --stats-background: #0c4a6e;
+  --stats-border: #0369a1;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-color, #0891b2);
+}
+
+.stat-label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary, #6b7280);
+  margin-top: 4px;
+}
+
+.dark .stat-value {
+  color: #67e8f9;
+}
+
+.dark .stat-label {
+  color: #94a3b8;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .filter-header {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+  
+  .filter-controls {
+    justify-content: space-between;
+  }
+  
+  .filter-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .tag-input-container {
+    flex-direction: column;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .filter-panel {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-header {
+    padding: 12px 16px;
+  }
+  
+  .search-input {
+    padding: 10px 12px 10px 40px;
+    font-size: 13px;
+  }
+  
+  .filter-toggle,
+  .reset-btn {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  
+  .filter-panel {
+    padding: 12px;
+  }
+}

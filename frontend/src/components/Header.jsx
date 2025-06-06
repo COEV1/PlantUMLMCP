@@ -1,5 +1,5 @@
 import React from 'react';
-import { Monitor, Sun, Moon, Wifi, WifiOff, AlertTriangle, CheckCircle, Activity, Target, Settings } from 'lucide-react';
+import { Monitor, Sun, Moon, Wifi, WifiOff, AlertTriangle, CheckCircle, Activity, Target, Settings, BookOpen } from 'lucide-react';
 import ConnectionModeIndicator from './ConnectionModeIndicator';
 
 const Header = ({ 
@@ -13,6 +13,7 @@ const Header = ({
   showAISuggestions = true,
   onToggleAISuggestions,
   onToggleAISettings,
+  onToggleTemplateBrowser,
   onSave,
   onDownload,
   // 새로 추가된 연결 상태 관련 props
@@ -93,6 +94,16 @@ const Header = ({
           </button>
         </div>
 
+        {/* 템플릿 브라우저 */}
+        <button 
+          className="template-browser-button"
+          onClick={onToggleTemplateBrowser}
+          aria-label="템플릿 브라우저"
+          title="템플릿 라이브러리 열기"
+        >
+          <BookOpen size={20} />
+        </button>
+        
         {/* AI 제안 패널 토글 */}
         <button 
           className={`ai-suggestions-toggle ${showAISuggestions ? 'active' : ''}`}

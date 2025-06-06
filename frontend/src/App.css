@@ -946,3 +946,81 @@ body {
 .header-right .ai-settings-button {
   margin-left: 4px;
 }
+/* 템플릿 브라우저 모달 스타일 */
+.template-browser-modal {
+  width: 95vw;
+  max-width: 1200px;
+  height: 90vh;
+  max-height: 800px;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.template-browser-modal .template-browser {
+  height: 100%;
+  border-radius: 0;
+  padding: 24px;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--button-secondary, #f3f4f6);
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--text-secondary, #6b7280);
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.modal-close-btn:hover {
+  background: var(--button-secondary-hover, #e5e7eb);
+  color: var(--text-primary, #111827);
+}
+
+.dark .modal-close-btn {
+  --button-secondary: #374151;
+  --button-secondary-hover: #4b5563;
+  color: #d1d5db;
+}
+
+.dark .modal-close-btn:hover {
+  color: #f9fafb;
+}
+
+/* 헤더의 템플릿 브라우저 버튼 스타일 */
+.template-browser-button {
+  background: none;
+  border: none;
+  color: var(--text-secondary, #6b7280);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.template-browser-button:hover {
+  background: var(--button-hover, rgba(59, 130, 246, 0.1));
+  color: var(--primary-color, #3b82f6);
+}
+
+.dark .template-browser-button {
+  color: #d1d5db;
+}
+
+.dark .template-browser-button:hover {
+  background: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+}

@@ -6,6 +6,7 @@ import DiagramViewer from './components/DiagramViewer';
 import AIChat from './components/ai/AIChat';
 import AISuggestionPanel from './components/ai/AISuggestionPanel';
 import AISettingsPanel from './components/ai/AISettingsPanel';
+import { TemplateBrowser } from './components/templates';
 import Header from './components/Header';
 import StatusBar from './components/StatusBar';
 import ConnectionModeIndicator from './components/ConnectionModeIndicator';
@@ -25,6 +26,7 @@ Bob -> Alice: Hi there!
   const [validationErrors, setValidationErrors] = useState([]);
   const [showAISuggestions, setShowAISuggestions] = useState(true);
   const [showAISettings, setShowAISettings] = useState(false);
+  const [showTemplateBrowser, setShowTemplateBrowser] = useState(false);
 
   const { appliedTheme, toggleLightDark, isTransitioning } = useTheme();
   
@@ -96,6 +98,21 @@ Bob -> Alice: Hi there!
     }
   }, [forceReconnect]);
 
+  // 템플릿 브라우저 토글
+  const handleToggleTemplateBrowser = useCallback(() => {
+    setShowTemplateBrowser(!showTemplateBrowser);
+  }, [showTemplateBrowser]);
+
+  // 템플릿 선택 핸들러
+  const handleTemplateSelect = useCallback((template) => {
+    if (template && template.plantuml_code) {
+      setPlantUMLCode(template.plantuml_code);
+      updateContent(template.plantuml_code);
+      setShowTemplateBrowser(false); // 템플릿 선택 후 브라우저 닫기
+      console.log('템플릿 적용됨:', template.title);
+    }
+  }, [updateContent]);
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key === 's') {
@@ -120,6 +137,7 @@ Bob -> Alice: Hi there!
         showAISuggestions={showAISuggestions}
         onToggleAISuggestions={() => setShowAISuggestions(!showAISuggestions)}
         onToggleAISettings={() => setShowAISettings(!showAISettings)}
+        onToggleTemplateBrowser={handleToggleTemplateBrowser}
         // 연결 상태 정보 추가
         connectionSummary={getConnectionSummary()}
         onModeChange={handleModeChange}
@@ -209,6 +227,26 @@ Bob -> Alice: Hi there!
                 // 여기서 앱 전체 상태 업데이트 가능
               }}
             />
+          </div>
+        </div>
+      )}
+
+      {/* 템플릿 브라우저 모달 */}
+      {showTemplateBrowser && (
+        <div className="modal-overlay" onClick={() => setShowTemplateBrowser(false)}>
+          <div className="modal-content template-browser-modal" onClick={(e) => e.stopPropagation()}>
+            <TemplateBrowser
+              onTemplateSelect={handleTemplateSelect}
+              isVisible={showTemplateBrowser}
+              showPreview={true}
+            />
+            <button 
+              className="modal-close-btn"
+              onClick={() => setShowTemplateBrowser(false)}
+              title="템플릿 브라우저 닫기"
+            >
+              ✕
+            </button>
           </div>
         </div>
       )}
