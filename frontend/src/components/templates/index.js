@@ -7,3 +7,5 @@ export { default as TemplateBrowser } from './TemplateBrowser';
 export { default as TemplateCard } from './TemplateCard';
 export { default as TemplateFilter } from './TemplateFilter';
 export { default as TemplatePreview } from './TemplatePreview';
+export { default as TemplateCreationDialog } from './TemplateCreationDialog';
+export { default as UserTemplateManager } from './UserTemplateManager';

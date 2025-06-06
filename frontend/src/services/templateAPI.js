@@ -136,6 +136,149 @@ class TemplateAPI {
       limit
     });
   }
+
+  /**
+   * 사용자 정의 템플릿 관련 메서드들
+   */
+
+  /**
+   * 사용자 템플릿 목록 조회
+   */
+  async getUserTemplates(params = {}) {
+    return await this.searchTemplates({
+      ...params,
+      author: 'user', // 사용자 템플릿만 필터링
+      sort_by: params.sort_by || 'created_at',
+      sort_order: params.sort_order || 'desc'
+    });
+  }
+
+  /**
+   * 템플릿 업데이트
+   */
+  async updateTemplate(templateId, updateData) {
+    return await this.request(`/${templateId}`, {
+      method: 'PUT',
+      body: JSON.stringify(updateData),
+    });
+  }
+
+  /**
+   * 템플릿 삭제
+   */
+  async deleteTemplate(templateId) {
+    return await this.request(`/${templateId}`, {
+      method: 'DELETE',
+    });
+  }
+
+  /**
+   * 현재 코드에서 템플릿 생성 (메타데이터 자동 추출)
+   */
+  async createTemplateFromCode(plantUMLCode, metadata = {}) {
+    // PlantUML 코드에서 메타데이터 자동 추출
+    const extractedMetadata = this.extractMetadataFromCode(plantUMLCode);
+    
+    const templateData = {
+      title: metadata.title || extractedMetadata.title || `사용자 템플릿 ${new Date().toLocaleDateString()}`,
+      description: metadata.description || extractedMetadata.description || '사용자가 생성한 템플릿',
+      diagram_type: metadata.diagram_type || extractedMetadata.diagram_type || 'sequence',
+      category: metadata.category || 'general',
+      complexity: metadata.complexity || 'intermediate',
+      plantuml_code: plantUMLCode,
+      tags: metadata.tags || extractedMetadata.tags || [],
+      author: 'user',
+      is_public: metadata.is_public || false,
+      variables: metadata.variables || {},
+      instructions: metadata.instructions || ''
+    };
+
+    return await this.createTemplate(templateData);
+  }
+
+  /**
+   * PlantUML 코드에서 메타데이터 자동 추출
+   */
+  extractMetadataFromCode(plantUMLCode) {
+    const metadata = {
+      title: '',
+      description: '',
+      diagram_type: 'sequence',
+      tags: []
+    };
+
+    // 제목 추출 (title 키워드)
+    const titleMatch = plantUMLCode.match(/title\s+(.+)/i);
+    if (titleMatch) {
+      metadata.title = titleMatch[1].trim();
+    }
+
+    // 다이어그램 타입 자동 감지
+    const codeContent = plantUMLCode.toLowerCase();
+    if (codeContent.includes('participant') || codeContent.includes('actor') || codeContent.includes('->')) {
+      metadata.diagram_type = 'sequence';
+      metadata.tags.push('sequence', 'interaction');
+    } else if (codeContent.includes('class') || codeContent.includes('interface')) {
+      metadata.diagram_type = 'class';
+      metadata.tags.push('class', 'oop');
+    } else if (codeContent.includes('usecase') || codeContent.includes('(')) {
+      metadata.diagram_type = 'usecase';
+      metadata.tags.push('usecase', 'requirements');
+    } else if (codeContent.includes('start') || codeContent.includes('stop') || codeContent.includes('if')) {
+      metadata.diagram_type = 'activity';
+      metadata.tags.push('activity', 'process');
+    } else if (codeContent.includes('component') || codeContent.includes('package')) {
+      metadata.diagram_type = 'component';
+      metadata.tags.push('component', 'architecture');
+    }
+
+    // 복잡도 추정 (코드 라인 수 기반)
+    const lineCount = plantUMLCode.split('\n').filter(line => line.trim().length > 0).length;
+    if (lineCount <= 10) {
+      metadata.complexity = 'beginner';
+      metadata.tags.push('simple');
+    } else if (lineCount <= 25) {
+      metadata.complexity = 'intermediate';
+    } else if (lineCount <= 50) {
+      metadata.complexity = 'advanced';
+      metadata.tags.push('detailed');
+    } else {
+      metadata.complexity = 'expert';
+      metadata.tags.push('complex');
+    }
+
+    // 사용자 태그 추가
+    metadata.tags.push('user_created', 'custom');
+
+    return metadata;
+  }
+
+  /**
+   * 템플릿 복제 (기존 템플릿 기반으로 새 템플릿 생성)
+   */
+  async duplicateTemplate(templateId, newMetadata = {}) {
+    const originalTemplate = await this.getTemplate(templateId);
+    if (!originalTemplate.success) {
+      throw new Error('원본 템플릿을 찾을 수 없습니다.');
+    }
+
+    const template = originalTemplate.template;
+    const duplicatedData = {
+      title: newMetadata.title || `${template.title} (복사본)`,
+      description: newMetadata.description || template.description,
+      diagram_type: template.diagram_type,
+      category: newMetadata.category || template.category,
+      complexity: newMetadata.complexity || template.complexity,
+      plantuml_code: template.plantuml_code,
+      tags: [...(template.tags || []), 'duplicated', 'user_created'],
+      author: 'user',
+      is_public: false,
+      variables: template.variables || {},
+      instructions: newMetadata.instructions || template.instructions || ''
+    };
+
+    return await this.createTemplate(duplicatedData);
+  }
 }
 
 // 싱글톤 인스턴스 생성

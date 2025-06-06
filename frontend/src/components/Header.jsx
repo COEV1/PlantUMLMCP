@@ -1,5 +1,5 @@
 import React from 'react';
-import { Monitor, Sun, Moon, Wifi, WifiOff, AlertTriangle, CheckCircle, Activity, Target, Settings, BookOpen } from 'lucide-react';
+import { Monitor, Sun, Moon, Wifi, WifiOff, AlertTriangle, CheckCircle, Activity, Target, Settings, BookOpen, User } from 'lucide-react';
 import ConnectionModeIndicator from './ConnectionModeIndicator';
 
 const Header = ({ 
@@ -14,6 +14,7 @@ const Header = ({
   onToggleAISuggestions,
   onToggleAISettings,
   onToggleTemplateBrowser,
+  onToggleUserTemplates,
   onSave,
   onDownload,
   // 새로 추가된 연결 상태 관련 props
@@ -102,6 +103,16 @@ const Header = ({
           title="템플릿 라이브러리 열기"
         >
           <BookOpen size={20} />
+        </button>
+        
+        {/* 사용자 템플릿 관리 */}
+        <button 
+          className="user-templates-button"
+          onClick={onToggleUserTemplates}
+          aria-label="내 템플릿"
+          title="내 템플릿 관리"
+        >
+          <User size={20} />
         </button>
         
         {/* AI 제안 패널 토글 */}

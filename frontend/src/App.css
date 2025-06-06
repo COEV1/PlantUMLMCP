@@ -1024,3 +1024,63 @@ body {
   background: rgba(59, 130, 246, 0.2);
   color: #60a5fa;
 }
+
+/* 사용자 템플릿 모달 스타일 */
+.user-templates-modal {
+  width: 95vw;
+  max-width: 1000px;
+  height: 85vh;
+  max-height: 700px;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.user-templates-modal .user-template-manager {
+  height: 100%;
+  border-radius: 0;
+  padding: 20px;
+}
+
+/* 사용자 템플릿 버튼 스타일 */
+.user-templates-button {
+  background: none;
+  border: none;
+  color: var(--text-secondary, #6b7280);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-templates-button:hover {
+  background: var(--button-hover, rgba(59, 130, 246, 0.1));
+  color: var(--primary-color, #3b82f6);
+}
+
+.dark .user-templates-button {
+  color: #d1d5db;
+}
+
+.dark .user-templates-button:hover {
+  background: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+}
+
+/* 반응형 사용자 템플릿 모달 */
+@media (max-width: 768px) {
+  .user-templates-modal {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+  }
+  
+  .user-templates-modal .user-template-manager {
+    padding: 16px;
+  }
+}

@@ -6,7 +6,7 @@ import DiagramViewer from './components/DiagramViewer';
 import AIChat from './components/ai/AIChat';
 import AISuggestionPanel from './components/ai/AISuggestionPanel';
 import AISettingsPanel from './components/ai/AISettingsPanel';
-import { TemplateBrowser } from './components/templates';
+import { TemplateBrowser, UserTemplateManager } from './components/templates';
 import Header from './components/Header';
 import StatusBar from './components/StatusBar';
 import ConnectionModeIndicator from './components/ConnectionModeIndicator';
@@ -27,6 +27,7 @@ Bob -> Alice: Hi there!
   const [showAISuggestions, setShowAISuggestions] = useState(true);
   const [showAISettings, setShowAISettings] = useState(false);
   const [showTemplateBrowser, setShowTemplateBrowser] = useState(false);
+  const [showUserTemplates, setShowUserTemplates] = useState(false);
 
   const { appliedTheme, toggleLightDark, isTransitioning } = useTheme();
   
@@ -103,6 +104,11 @@ Bob -> Alice: Hi there!
     setShowTemplateBrowser(!showTemplateBrowser);
   }, [showTemplateBrowser]);
 
+  // 사용자 템플릿 관리 토글
+  const handleToggleUserTemplates = useCallback(() => {
+    setShowUserTemplates(!showUserTemplates);
+  }, [showUserTemplates]);
+
   // 템플릿 선택 핸들러
   const handleTemplateSelect = useCallback((template) => {
     if (template && template.plantuml_code) {
@@ -138,6 +144,7 @@ Bob -> Alice: Hi there!
         onToggleAISuggestions={() => setShowAISuggestions(!showAISuggestions)}
         onToggleAISettings={() => setShowAISettings(!showAISettings)}
         onToggleTemplateBrowser={handleToggleTemplateBrowser}
+        onToggleUserTemplates={handleToggleUserTemplates}
         // 연결 상태 정보 추가
         connectionSummary={getConnectionSummary()}
         onModeChange={handleModeChange}
@@ -244,6 +251,26 @@ Bob -> Alice: Hi there!
               className="modal-close-btn"
               onClick={() => setShowTemplateBrowser(false)}
               title="템플릿 브라우저 닫기"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* 사용자 템플릿 관리 모달 */}
+      {showUserTemplates && (
+        <div className="modal-overlay" onClick={() => setShowUserTemplates(false)}>
+          <div className="modal-content user-templates-modal" onClick={(e) => e.stopPropagation()}>
+            <UserTemplateManager
+              isVisible={showUserTemplates}
+              currentPlantUMLCode={plantUMLCode}
+              onTemplateSelect={handleTemplateSelect}
+            />
+            <button 
+              className="modal-close-btn"
+              onClick={() => setShowUserTemplates(false)}
+              title="내 템플릿 관리 닫기"
             >
               ✕
             </button>

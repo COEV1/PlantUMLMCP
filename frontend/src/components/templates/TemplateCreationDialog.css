@@ -1,0 +1,433 @@
+/* 템플릿 생성 다이얼로그 스타일 */
+
+.template-creation-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.template-creation-dialog {
+  background: var(--dialog-background, #ffffff);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+  animation: dialogSlideIn 0.3s ease;
+}
+
+@keyframes dialogSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.dark .template-creation-dialog {
+  --dialog-background: #1f2937;
+}
+
+/* 헤더 */
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+  background: var(--header-background, #f9fafb);
+}
+
+.dialog-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary, #111827);
+  margin: 0;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--text-secondary, #6b7280);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background: var(--button-hover, #f3f4f6);
+  color: var(--text-primary, #111827);
+}
+
+.dark .dialog-header {
+  --header-background: #111827;
+}
+
+.dark .dialog-header h2 {
+  color: #f9fafb;
+}
+
+.dark .close-btn:hover {
+  --button-hover: #374151;
+  color: #f9fafb;
+}
+
+/* 콘텐츠 */
+.dialog-content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+/* 자동 추출 정보 */
+.extracted-info {
+  background: var(--info-background, #f0f9ff);
+  border: 1px solid var(--info-border, #bae6fd);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.extracted-info h4 {
+  margin: 0 0 12px 0;
+  color: var(--primary-color, #0891b2);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.extracted-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.detail-item {
+  font-size: 13px;
+  color: var(--text-secondary, #374151);
+}
+
+.detail-item strong {
+  color: var(--text-primary, #111827);
+  font-weight: 600;
+}
+
+.dark .extracted-info {
+  --info-background: #0c4a6e;
+  --info-border: #0369a1;
+}
+
+.dark .detail-item {
+  color: #d1d5db;
+}
+
+.dark .detail-item strong {
+  color: #f9fafb;
+}
+
+/* 오류 메시지 */
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--error-background, #fef2f2);
+  border: 1px solid var(--error-border, #fecaca);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  color: var(--error-text, #dc2626);
+  font-size: 14px;
+}
+
+.error-icon {
+  font-size: 16px;
+}
+
+.dark .error-message {
+  --error-background: #7f1d1d;
+  --error-border: #991b1b;
+  --error-text: #fca5a5;
+}
+
+/* 폼 그리드 */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary, #374151);
+}
+
+.dark .form-label {
+  color: #f9fafb;
+}
+
+/* 폼 입력 요소 */
+.form-input,
+.form-textarea,
+.form-select {
+  padding: 10px 12px;
+  border: 1px solid var(--border-color, #d1d5db);
+  border-radius: 8px;
+  background: var(--input-background, #ffffff);
+  color: var(--text-primary, #111827);
+  font-size: 14px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  outline: none;
+  border-color: var(--primary-color, #3b82f6);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.dark .form-input,
+.dark .form-textarea,
+.dark .form-select {
+  --input-background: #374151;
+  --border-color: #4b5563;
+  color: #f9fafb;
+}
+
+/* 체크박스 */
+.form-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-primary, #374151);
+}
+
+.form-checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary-color, #3b82f6);
+  cursor: pointer;
+}
+
+.dark .form-checkbox {
+  color: #f9fafb;
+}
+
+/* 태그 입력 */
+.tag-input-container {
+  display: flex;
+  gap: 8px;
+}
+
+.tag-input {
+  flex: 1;
+}
+
+.tag-add-btn {
+  padding: 10px 16px;
+  background: var(--primary-color, #3b82f6);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.tag-add-btn:hover:not(:disabled) {
+  background: var(--primary-hover, #2563eb);
+}
+
+.tag-add-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 선택된 태그 */
+.selected-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.selected-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: var(--tag-background, #e0f2fe);
+  color: var(--tag-color, #0891b2);
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tag-remove {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 0;
+  margin-left: 2px;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.tag-remove:hover {
+  opacity: 1;
+}
+
+.dark .selected-tag {
+  --tag-background: #155e75;
+  --tag-color: #67e8f9;
+}
+
+/* 액션 버튼 */
+.dialog-actions {
+  display: flex;
+  gap: 12px;
+  padding: 20px 24px;
+  border-top: 1px solid var(--border-color, #e5e7eb);
+  background: var(--footer-background, #f9fafb);
+}
+
+.cancel-btn,
+.save-btn {
+  flex: 1;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancel-btn {
+  background: var(--cancel-background, #f1f5f9);
+  color: var(--cancel-color, #475569);
+  border: 1px solid var(--border-color, #cbd5e1);
+}
+
+.cancel-btn:hover:not(:disabled) {
+  background: var(--cancel-hover, #e2e8f0);
+}
+
+.save-btn {
+  background: var(--primary-color, #3b82f6);
+  color: white;
+}
+
+.save-btn:hover:not(:disabled) {
+  background: var(--primary-hover, #2563eb);
+}
+
+.save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.dark .dialog-actions {
+  --footer-background: #111827;
+}
+
+.dark .cancel-btn {
+  --cancel-background: #374151;
+  --cancel-hover: #4b5563;
+  color: #f9fafb;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .template-creation-backdrop {
+    padding: 10px;
+  }
+  
+  .template-creation-dialog {
+    max-height: 95vh;
+  }
+  
+  .dialog-header {
+    padding: 16px;
+  }
+  
+  .dialog-header h2 {
+    font-size: 18px;
+  }
+  
+  .dialog-content {
+    padding: 16px;
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .dialog-actions {
+    padding: 16px;
+    flex-direction: column;
+  }
+  
+  .extracted-details {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dialog-header {
+    padding: 12px;
+  }
+  
+  .dialog-content {
+    padding: 12px;
+  }
+  
+  .tag-input-container {
+    flex-direction: column;
+  }
+  
+  .dialog-actions {
+    padding: 12px;
+  }
+}
