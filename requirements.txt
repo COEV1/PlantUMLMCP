@@ -39,6 +39,9 @@ PyYAML==6.0.2
 fastmcp==2.6.1
 mcp==1.9.2
 
+# 보안 및 암호화
+cryptography==42.0.5
+
 # 유틸리티
 typing-extensions==4.13.2
 packaging==25.0
