@@ -5,7 +5,7 @@
 from fastapi import APIRouter, HTTPException, Depends, Query
 from typing import List, Optional
 import logging
-from ..models.template import (
+from models.template import (
     TemplateModel,
     TemplateSearchRequest,
     TemplateCreateRequest,
@@ -17,7 +17,7 @@ from ..models.template import (
     TemplateComplexity,
     generate_template_id
 )
-from ..models.template_storage import template_storage
+from models.template_storage import template_storage
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/templates", tags=["templates"])

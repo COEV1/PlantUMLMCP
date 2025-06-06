@@ -10,7 +10,7 @@ from typing import List, Dict, Any, Optional, Tuple
 from datetime import datetime
 import shutil
 import logging
-from ..models.template import (
+from models.template import (
     TemplateModel,
     DiagramType,
     TemplateCategory,
