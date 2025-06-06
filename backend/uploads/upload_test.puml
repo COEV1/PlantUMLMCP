@@ -1,0 +1,17 @@
+@startuml
+title "파일 업로드 테스트"
+
+class UserService {
+  +login(username, password)
+  +logout()
+  +getProfile()
+}
+
+class DatabaseService {
+  +connect()
+  +query(sql)
+  +close()
+}
+
+UserService -> DatabaseService : uses
+@enduml
