@@ -19,7 +19,9 @@ from api.health import router as health_router
 from api.plantuml import router as plantuml_router
 from api.files import router as files_router
 from api.local_file_api import router as local_files_router
-from api.ai import router as ai_router  # AI API 라우터 추가
+from api.ai import router as ai_router
+from api.ai_settings import router as ai_settings_router
+from api.ai_settings_utils import router as ai_settings_utils_router
 
 # FastAPI 앱 초기화
 app = FastAPI(
@@ -43,7 +45,9 @@ app.include_router(health_router)
 app.include_router(plantuml_router)
 app.include_router(files_router)
 app.include_router(local_files_router)
-app.include_router(ai_router)  # AI API 라우터 등록
+app.include_router(ai_router)
+app.include_router(ai_settings_router)
+app.include_router(ai_settings_utils_router)
 
 # 정적 파일 서빙 (업로드된 파일들)
 BASE_DIR = Path(__file__).parent
