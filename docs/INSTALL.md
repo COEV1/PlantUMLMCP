@@ -191,6 +191,19 @@ source venv/bin/activate
 # Python 의존성 설치
 pip install --upgrade pip
 pip install -r requirements.txt
+
+# 설치 시간이 오래 걸릴 수 있습니다 (2-5분)
+# 특히 cryptography, Pillow 등 큰 패키지들이 포함되어 있습니다
+```
+
+**설치 확인:**
+```bash
+# 가상환경이 활성화되었는지 확인
+which python
+# 결과: /path/to/your/project/venv/bin/python
+
+# 주요 패키지 임포트 테스트
+python -c "import fastapi, uvicorn, plantuml; print('✅ Backend 설치 완료')"
 ```
 
 ### 4. Frontend 설치
@@ -200,10 +213,24 @@ cd frontend
 # Node.js 의존성 설치
 npm install
 
-# Frontend 빌드
+# Frontend 빌드 (프로덕션용)
 npm run build
 
+# 개발용으로 바로 실행하려면
+# npm run dev
+
 cd ..
+```
+
+**설치 확인:**
+```bash
+# 빌드 파일 확인
+ls -la frontend/dist/
+# 결과: index.html, assets/ 폴더 등이 있어야 함
+
+# 개발 서버 빠른 테스트 (선택사항)
+cd frontend && npm run dev
+# Ctrl+C로 종료 후 cd ..
 ```
 
 ### 5. 설치 검증
@@ -217,8 +244,18 @@ cd ../frontend
 npm run lint
 echo "Frontend setup OK"
 
+# 빌드 파일 확인
+ls -la dist/
+
 cd ..
 ```
+
+**모든 검증이 완료되면:**
+- ✅ Backend: Python 패키지들이 정상 임포트됨
+- ✅ Frontend: node_modules 설치 및 dist/ 빌드 완료
+- ✅ 설정: .env 파일 생성 (선택사항)
+
+**문제 해결이 필요한 경우 [설치 문제 해결](#🔍-설치-문제-해결) 섹션을 참고하세요.**
 
 ## 🐳 Docker 설치
 
