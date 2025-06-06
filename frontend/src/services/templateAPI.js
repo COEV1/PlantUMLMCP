@@ -3,7 +3,7 @@
  * 백엔드 템플릿 API와 통신하는 클라이언트 모듈
  */
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8002';
 
 class TemplateAPI {
   constructor() {

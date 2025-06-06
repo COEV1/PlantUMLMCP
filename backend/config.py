@@ -24,7 +24,10 @@ class Settings(BaseSettings):
         "http://localhost:3000",
         "http://127.0.0.1:3000",
         "http://localhost:5173",  # Vite 기본 포트
-        "http://127.0.0.1:5173"
+        "http://127.0.0.1:5173",
+        "http://localhost:5186",  # 현재 프론트엔드 포트
+        "http://127.0.0.1:5186",
+        "*"  # 개발 환경에서는 모든 오리진 허용
     ]
     
     # 파일 업로드 설정

@@ -27,7 +27,7 @@ function App() {
   const fetchFileList = async () => {
     try {
       setLoading(true);
-      const response = await fetch('http://localhost:8000/api/files/list');
+      const response = await fetch('http://localhost:8002/api/files/list');
       const data = await response.json();
       setFiles(data.files || []);
       setError(null);
@@ -48,7 +48,7 @@ function App() {
 
     try {
       setRenderLoading(true);
-      const response = await fetch('http://localhost:8000/api/plantuml/render', {
+      const response = await fetch('http://localhost:8002/api/plantuml/render', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -81,7 +81,7 @@ function App() {
   // 파일 내용 가져오기
   const loadFileContent = async (filename) => {
     try {
-      const response = await fetch(`http://localhost:8000/api/files/content/${filename}`);
+      const response = await fetch(`http://localhost:8002/api/files/content/${filename}`);
       const data = await response.json();
       setFileContent(data.content || '');
       setSelectedFile(filename);
