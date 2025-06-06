@@ -83,17 +83,136 @@ def check_node():
     return True
 
 def check_java():
-    """Java 설치 확인 (선택사항)"""
+    """Java 설치 확인 및 자동 설치 제안"""
     print_colored("☕ Java 확인 중 (PlantUML 고급 기능용)...", Colors.BLUE)
     
     result = run_command(["java", "-version"], check=False)
     if result is None or result.returncode != 0:
-        print_colored("⚠️  Java가 설치되지 않았습니다 (선택사항)", Colors.WARNING)
-        print_colored("고급 PlantUML 기능을 위해 OpenJDK 11+ 설치를 권장합니다", Colors.WARNING)
+        print_colored("⚠️  Java가 설치되지 않았습니다", Colors.WARNING)
+        install_java_if_needed()
         return False
     
-    print_colored("✅ Java 확인됨", Colors.GREEN)
+    # Java 버전 확인
+    if result.stderr:
+        version_output = result.stderr
+    else:
+        version_output = result.stdout
+    
+    print_colored(f"✅ Java 확인됨: {version_output.splitlines()[0]}", Colors.GREEN)
     return True
+
+def install_java_if_needed():
+    """운영체제별 Java 설치 가이드"""
+    system = platform.system().lower()
+    
+    print_colored("\n🔧 PlantUML 최적 성능을 위해 Java 설치를 권장합니다", Colors.WARNING)
+    
+    if system == "darwin":  # macOS
+        print_colored("📦 macOS Java 설치 방법:", Colors.BLUE)
+        print_colored("   방법 1 (Homebrew): brew install openjdk@17", Colors.GREEN)
+        print_colored("   방법 2 (직접 다운로드): https://adoptium.net/temurin/releases/", Colors.GREEN)
+        print_colored("   설치 후 재실행해주세요", Colors.GREEN)
+        
+        # Homebrew가 있으면 자동 설치 제안
+        brew_check = run_command(["which", "brew"], check=False)
+        if brew_check and brew_check.returncode == 0:
+            response = input("\n🤔 Homebrew로 자동 설치하시겠습니까? (y/N): ").lower()
+            if response in ['y', 'yes']:
+                print_colored("📦 Java 설치 중...", Colors.BLUE)
+                result = run_command(["brew", "install", "openjdk@17"], check=False)
+                if result and result.returncode == 0:
+                    print_colored("✅ Java 설치 완료!", Colors.GREEN)
+                    # PATH 설정 안내
+                    print_colored("🔧 환경변수 설정:", Colors.BLUE)
+                    print_colored('   echo "export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"" >> ~/.zshrc', Colors.GREEN)
+                    print_colored("   source ~/.zshrc", Colors.GREEN)
+                else:
+                    print_colored("❌ 자동 설치 실패. 수동 설치를 시도해주세요", Colors.FAIL)
+    
+    elif system == "windows":  # Windows
+        print_colored("📦 Windows Java 설치 방법:", Colors.BLUE)
+        print_colored("   방법 1 (winget): winget install EclipseAdoptium.Temurin.17.JDK", Colors.GREEN)
+        print_colored("   방법 2 (직접 다운로드): https://adoptium.net/temurin/releases/", Colors.GREEN)
+        print_colored("   방법 3 (Chocolatey): choco install temurin17", Colors.GREEN)
+        print_colored("   설치 후 재실행해주세요", Colors.GREEN)
+        
+        # winget이 있으면 자동 설치 제안
+        winget_check = run_command(["winget", "--version"], check=False)
+        if winget_check and winget_check.returncode == 0:
+            response = input("\n🤔 winget으로 자동 설치하시겠습니까? (y/N): ").lower()
+            if response in ['y', 'yes']:
+                print_colored("📦 Java 설치 중...", Colors.BLUE)
+                result = run_command(["winget", "install", "EclipseAdoptium.Temurin.17.JDK"], check=False)
+                if result and result.returncode == 0:
+                    print_colored("✅ Java 설치 완료!", Colors.GREEN)
+                    print_colored("🔄 시스템 재시작 또는 새 터미널에서 재실행해주세요", Colors.WARNING)
+                else:
+                    print_colored("❌ 자동 설치 실패. 수동 설치를 시도해주세요", Colors.FAIL)
+    
+    else:  # Linux
+        print_colored("📦 Linux Java 설치 방법:", Colors.BLUE)
+        print_colored("   Ubuntu/Debian: sudo apt install openjdk-17-jdk", Colors.GREEN)
+        print_colored("   CentOS/RHEL: sudo yum install java-17-openjdk-devel", Colors.GREEN)
+        print_colored("   Arch Linux: sudo pacman -S jdk17-openjdk", Colors.GREEN)
+        print_colored("   설치 후 재실행해주세요", Colors.GREEN)
+
+def install_plantuml():
+    """PlantUML JAR 파일 다운로드 및 설정"""
+    print_colored("🎨 PlantUML JAR 파일 설정 중...", Colors.BLUE)
+    
+    plantuml_dir = Path("plantuml")
+    plantuml_dir.mkdir(exist_ok=True)
+    
+    plantuml_jar = plantuml_dir / "plantuml.jar"
+    
+    if plantuml_jar.exists():
+        print_colored("✅ PlantUML JAR 파일이 이미 존재합니다", Colors.GREEN)
+        return True
+    
+    try:
+        print_colored("📥 PlantUML JAR 파일 다운로드 중...", Colors.BLUE)
+        url = "https://github.com/plantuml/plantuml/releases/latest/download/plantuml.jar"
+        
+        # SSL 컨텍스트 설정 (macOS 인증서 문제 해결)
+        import ssl
+        ssl_context = ssl.create_default_context()
+        ssl_context.check_hostname = False
+        ssl_context.verify_mode = ssl.CERT_NONE
+        
+        with urllib.request.urlopen(url, context=ssl_context) as response:
+            with open(plantuml_jar, "wb") as f:
+                shutil.copyfileobj(response, f)
+        
+        print_colored("✅ PlantUML JAR 파일 다운로드 완료", Colors.GREEN)
+        
+        # 실행 권한 설정 (Unix 계열)
+        if platform.system().lower() != "windows":
+            plantuml_jar.chmod(0o755)
+        
+        return True
+        
+    except Exception as e:
+        print_colored(f"❌ PlantUML JAR 다운로드 실패: {e}", Colors.FAIL)
+        
+        # 대안: wget 또는 curl 사용 시도
+        print_colored("🔄 대안 방법으로 다운로드 시도...", Colors.BLUE)
+        
+        # wget 시도
+        result = run_command(["wget", "-O", str(plantuml_jar), url], check=False)
+        if result and result.returncode == 0:
+            print_colored("✅ wget으로 다운로드 완료", Colors.GREEN)
+            return True
+        
+        # curl 시도
+        result = run_command(["curl", "-L", "-o", str(plantuml_jar), url], check=False)
+        if result and result.returncode == 0:
+            print_colored("✅ curl로 다운로드 완료", Colors.GREEN)
+            return True
+        
+        print_colored("수동으로 다음 URL에서 다운로드해주세요:", Colors.WARNING)
+        print_colored("https://plantuml.com/download", Colors.WARNING)
+        print_colored("다운로드한 파일을 plantuml/plantuml.jar로 저장해주세요", Colors.WARNING)
+        return False
 
 def create_venv():
     """Python 가상환경 생성"""
@@ -191,22 +310,39 @@ def create_config():
     """설정 파일 생성"""
     print_colored("⚙️  설정 파일 생성 중...", Colors.BLUE)
     
+    # 설치 정보 JSON
     config = {
         "version": "1.0.0",
-        "install_date": "2025-06-05",
+        "install_date": "2025-06-06",
         "python_version": f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}",
         "platform": platform.system(),
         "features": {
             "offline_mode": True,
-            "java_support": check_java()
+            "java_support": check_java_installed(),
+            "mcp_support": True,  # Phase 2 완료
+            "ai_integration": True
         }
     }
     
     with open("config.json", "w", encoding="utf-8") as f:
         json.dump(config, f, indent=2, ensure_ascii=False)
     
+    # .env 파일이 없으면 .env.example 복사
+    if not Path(".env").exists() and Path(".env.example").exists():
+        shutil.copy(".env.example", ".env")
+        print_colored("✅ .env 파일 생성됨 (.env.example에서 복사)", Colors.GREEN)
+    
     print_colored("✅ 설정 파일 생성 완료", Colors.GREEN)
     return True
+
+def check_java_installed():
+    """Java 설치 여부만 확인 (출력 없이)"""
+    try:
+        result = subprocess.run(["java", "-version"], 
+                              capture_output=True, text=True, check=False)
+        return result.returncode == 0
+    except:
+        return False
 
 def verify_installation():
     """설치 검증"""
@@ -284,6 +420,7 @@ def main():
         ("Python 의존성 설치", install_python_deps),
         ("Node.js 의존성 설치", install_node_deps),
         ("Frontend 빌드", build_frontend),
+        ("PlantUML JAR 설치", install_plantuml),
         ("설정 파일 생성", create_config),
         ("설치 검증", verify_installation)
     ]

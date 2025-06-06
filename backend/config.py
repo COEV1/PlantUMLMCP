@@ -34,6 +34,18 @@ class Settings(BaseSettings):
     # PlantUML 설정
     PLANTUML_JAR_PATH: str = ""  # PlantUML JAR 파일 경로 (자동 감지)
     PLANTUML_TIMEOUT: int = 30  # 렌더링 타임아웃 (초)
+    PLANTUML_JAVA_OPTIONS: str = "-Xmx1024m"  # Java 힙 메모리 설정
+    
+    # MCP (Model Context Protocol) 설정 - Phase 2
+    MCP_ENABLED: bool = True
+    MCP_SERVER_PORT: int = 8001
+    MCP_SERVER_HOST: str = "127.0.0.1"
+    
+    # AI 연동 설정
+    ANTHROPIC_API_KEY: str = ""  # Claude API 키
+    OPENAI_API_KEY: str = ""     # OpenAI API 키
+    AI_TIMEOUT: int = 30         # AI 응답 타임아웃 (초)
+    AI_MAX_TOKENS: int = 4000    # AI 응답 최대 토큰
     
     class Config:
         env_file = ".env"

@@ -160,9 +160,7 @@ export const PLANTUML_TOKENIZER = {
       // 구분자
       [/[{}()\[\]]/, 'delimiter.bracket.plantuml'],
       [/[,;:]/, 'delimiter.plantuml']
-    ]
-  }
-};
+    ],
 
     string_double: [
       [/[^\\"]+/, 'string.plantuml'],

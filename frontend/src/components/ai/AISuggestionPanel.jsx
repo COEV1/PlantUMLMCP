@@ -23,7 +23,7 @@ const AISuggestionPanel = ({
   const performOfflineAnalysis = useCallback((code) => {
     if (!code.trim()) return { suggestions: [], quality_score: 0 };
 
-    const lines = [line.strip() for line in code.split('\n') if line.strip()];
+    const lines = code.split('\n').filter(line => line.trim()).map(line => line.trim());
     const relationships = (code.match(/->|--|\.\.>/g) || []).length;
     const entities = (code.match(/class|actor|participant/g) || []).length;
     

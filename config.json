@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "install_date": "2025-06-06",
+  "python_version": "3.12.0",
+  "platform": "Darwin",
+  "features": {
+    "offline_mode": true,
+    "java_support": true,
+    "mcp_support": true,
+    "ai_integration": true
+  }
+}

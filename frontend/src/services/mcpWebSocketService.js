@@ -50,3 +50,52 @@ class MCPWebSocketService {
     }
     this.updateConnectionStatus(CONNECTION_STATUS.DISCONNECTED);
   }
+
+  handleOpen() {
+    console.log('MCP WebSocket 연결됨');
+    this.updateConnectionStatus(CONNECTION_STATUS.CONNECTED);
+    this.reconnectAttempts = 0;
+  }
+
+  handleMessage(event) {
+    try {
+      const message = JSON.parse(event.data);
+      this.onMessage?.(message);
+    } catch (error) {
+      console.error('메시지 파싱 오류:', error);
+    }
+  }
+
+  handleClose() {
+    console.log('MCP WebSocket 연결 종료');
+    this.updateConnectionStatus(CONNECTION_STATUS.DISCONNECTED);
+    // 자동 재연결 로직
+    if (this.reconnectAttempts < this.maxReconnectAttempts) {
+      setTimeout(() => {
+        this.reconnectAttempts++;
+        this.connect();
+      }, this.reconnectDelay * this.reconnectAttempts);
+    }
+  }
+
+  handleError(error) {
+    console.error('MCP WebSocket 오류:', error);
+    this.updateConnectionStatus(CONNECTION_STATUS.ERROR);
+    this.onError?.(error);
+  }
+
+  updateConnectionStatus(status) {
+    this.connectionStatus = status;
+    this.onConnectionChange?.(status);
+  }
+
+  sendMessage(message) {
+    if (this.connectionStatus === CONNECTION_STATUS.CONNECTED && this.ws) {
+      this.ws.send(JSON.stringify(message));
+    } else {
+      throw new Error('WebSocket이 연결되지 않음');
+    }
+  }
+}
+
+export default new MCPWebSocketService();

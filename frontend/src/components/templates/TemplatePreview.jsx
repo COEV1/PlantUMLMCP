@@ -1,3 +1,48 @@
+import React, { useState } from 'react';
+
+const TemplatePreview = ({ template, onClose, onSelect }) => {
+  const [activeTab, setActiveTab] = useState('preview');
+
+  const handleSelectTemplate = () => {
+    if (onSelect) {
+      onSelect(template);
+    }
+    onClose();
+  };
+
+  if (!template) return null;
+
+  return (
+    <div className="template-preview-modal">
+      <div className="preview-modal-content">
+        {/* 헤더 */}
+        <div className="preview-header">
+          <h3 className="preview-title">{template.title}</h3>
+          <button className="close-btn" onClick={onClose}>
+            ✕
+          </button>
+        </div>
+
+        {/* 탭 메뉴 */}
+        <div className="preview-tabs">
+          <button 
+            className={`tab-btn ${activeTab === 'preview' ? 'active' : ''}`}
+            onClick={() => setActiveTab('preview')}
+          >
+            미리보기
+          </button>
+          <button 
+            className={`tab-btn ${activeTab === 'code' ? 'active' : ''}`}
+            onClick={() => setActiveTab('code')}
+          >
+            코드
+          </button>
+          <button 
+            className={`tab-btn ${activeTab === 'info' ? 'active' : ''}`}
+            onClick={() => setActiveTab('info')}
+          >
+            정보
+          </button>
         </div>
 
         {/* 탭 콘텐츠 */}
@@ -9,18 +54,8 @@
                 <div className="preview-placeholder">
                   <span className="preview-icon">🎨</span>
                   <p>다이어그램 미리보기</p>
-                  <small>실제 구현에서는 PlantUML 렌더링 결과가 표시됩니다</small>
+                  <small>실제 다이어그램이 여기에 표시됩니다</small>
                 </div>
-              </div>
-              <div className="preview-description">
-                <h4>설명</h4>
-                <p>{template.description}</p>
-                {template.instructions && (
-                  <div className="instructions">
-                    <h5>사용 지침</h5>
-                    <p>{template.instructions}</p>
-                  </div>
-                )}
               </div>
             </div>
           )}
@@ -28,15 +63,9 @@
           {/* 코드 탭 */}
           {activeTab === 'code' && (
             <div className="code-tab-content">
-              <div className="code-header">
-                <h4>PlantUML 코드</h4>
-                <button className="copy-btn" onClick={copyToClipboard}>
-                  📋 복사
-                </button>
-              </div>
-              <div className="code-container">
+              <div className="code-preview">
                 <pre className="code-block">
-                  <code>{template.plantuml_code}</code>
+                  <code>{template.code || template.content}</code>
                 </pre>
               </div>
             </div>
@@ -45,69 +74,35 @@
           {/* 정보 탭 */}
           {activeTab === 'info' && (
             <div className="info-tab-content">
-              <div className="info-grid">
-                <div className="info-section">
-                  <h4>기본 정보</h4>
-                  <div className="info-item">
-                    <span className="info-label">제목:</span>
-                    <span className="info-value">{template.title}</span>
-                  </div>
-                  <div className="info-item">
-                    <span className="info-label">다이어그램 타입:</span>
-                    <span className="info-value">{template.diagram_type}</span>
-                  </div>
-                  <div className="info-item">
-                    <span className="info-label">카테고리:</span>
-                    <span className="info-value">{template.category}</span>
-                  </div>
-                  <div className="info-item">
-                    <span className="info-label">복잡도:</span>
-                    <span className="info-value">{template.complexity}</span>
-                  </div>
-                  <div className="info-item">
-                    <span className="info-label">작성자:</span>
-                    <span className="info-value">{template.author}</span>
+              <div className="template-info">
+                <div className="info-item">
+                  <label>제목:</label>
+                  <span>{template.title}</span>
+                </div>
+                <div className="info-item">
+                  <label>카테고리:</label>
+                  <span>{template.category}</span>
+                </div>
+                <div className="info-item">
+                  <label>설명:</label>
+                  <span>{template.description}</span>
+                </div>
+                <div className="info-item">
+                  <label>작성자:</label>
+                  <span>{template.author || '익명'}</span>
+                </div>
+                <div className="info-item">
+                  <label>생성일:</label>
+                  <span>{template.createdAt ? new Date(template.createdAt).toLocaleDateString() : '알 수 없음'}</span>
+                </div>
+                <div className="info-item">
+                  <label>태그:</label>
+                  <div className="tags">
+                    {template.tags && template.tags.map((tag, index) => (
+                      <span key={index} className="tag">{tag}</span>
+                    ))}
                   </div>
                 </div>
-
-                <div className="info-section">
-                  <h4>통계</h4>
-                  <div className="info-item">
-                    <span className="info-label">평점:</span>
-                    <span className="info-value">
-                      ⭐ {template.rating?.toFixed(1) || '0.0'}/5.0
-                    </span>
-                  </div>
-                  <div className="info-item">
-                    <span className="info-label">사용 횟수:</span>
-                    <span className="info-value">{template.usage_count || 0}회</span>
-                  </div>
-                  <div className="info-item">
-                    <span className="info-label">생성일:</span>
-                    <span className="info-value">
-                      {new Date(template.created_at).toLocaleDateString()}
-                    </span>
-                  </div>
-                  {template.is_featured && (
-                    <div className="info-item">
-                      <span className="info-label">추천:</span>
-                      <span className="info-value featured">⭐ 추천 템플릿</span>
-                    </div>
-                  )}
-                </div>
-
-                {template.tags && template.tags.length > 0 && (
-                  <div className="info-section tags-section">
-                    <h4>태그</h4>
-                    <div className="tag-list">
-                      {template.tags.map((tag, index) => (
-                        <span key={index} className="info-tag">
-                          #{tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
               </div>
             </div>
           )}

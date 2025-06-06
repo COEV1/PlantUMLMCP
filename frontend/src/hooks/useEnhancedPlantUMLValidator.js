@@ -1,4 +1,24 @@
     // 로컬 상태 업데이트
+import { useState, useCallback, useEffect } from 'react';
+
+// 오류 심각도 상수
+const ERROR_SEVERITY = {
+  ERROR: 'error',
+  WARNING: 'warning',
+  INFO: 'info'
+};
+
+const useEnhancedPlantUMLValidator = (code) => {
+  const [validationResults, setValidationResults] = useState([]);
+  const [syntaxScore, setSyntaxScore] = useState(100);
+  const [diagramType, setDiagramType] = useState('unknown');
+  const [suggestions, setSuggestions] = useState([]);
+  const [autoFixAvailable, setAutoFixAvailable] = useState(false);
+
+  // 향상된 검증 로직
+  const validateCode = useCallback((code) => {
+    const errors = [];
+    
     setValidationResults(errors);
     const errorCount = errors.filter(e => e.severity === ERROR_SEVERITY.ERROR).length;
     const warningCount = errors.filter(e => e.severity === ERROR_SEVERITY.WARNING).length;

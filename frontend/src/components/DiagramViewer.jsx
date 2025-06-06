@@ -1,7 +1,7 @@
 import React, { useState, useCallback, useRef, useMemo } from 'react';
 import { 
   ZoomIn, ZoomOut, Download, RefreshCw, Maximize2, Minimize2,
-  RotateCcw, Fit, Eye, EyeOff, FileImage, AlertTriangle, CheckCircle, Clock
+  RotateCcw, Expand, Eye, EyeOff, FileImage, AlertTriangle, CheckCircle, Clock
 } from 'lucide-react';
 import { useRealTimePlantUMLRenderer } from '../hooks/useRealTimeRenderer';
 import ExportDialog from './ExportDialog';
@@ -127,7 +127,7 @@ const DiagramViewer = ({
             <RotateCcw size={16} />
           </button>
           <button onClick={handleFitToWindow} title="창에 맞추기" className="action-btn">
-            <Fit size={16} />
+            <Expand size={16} />
           </button>
           <button onClick={() => manualRender()} title="새로고침" className="action-btn" disabled={loading}>
             <RefreshCw size={16} className={loading ? 'spinning' : ''} />

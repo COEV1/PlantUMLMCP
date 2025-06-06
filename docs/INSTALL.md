@@ -7,9 +7,14 @@
 - **Node.js**: 16.0 이상
 - **npm**: 8.0 이상
 
-### 선택 요구사항
-- **Java**: OpenJDK 11 이상 (PlantUML 고급 기능용)
+### 권장 요구사항
+- **Java**: OpenJDK 17 이상 (PlantUML 최적 성능용)
+  - 설치 방법은 [Java 설치 가이드](#java-설치-가이드) 참조
 - **Git**: 소스 설치 시 필요
+
+### 선택 요구사항
+- **Claude Desktop**: AI 연동 기능 사용 시 (Phase 2)
+- **Docker**: 컨테이너 환경 사용 시
 
 ### 지원 운영체제
 - **Windows**: Windows 10 이상
@@ -21,6 +26,115 @@
 - **Firefox**: 88 이상
 - **Safari**: 14 이상
 - **Edge**: 90 이상
+
+## ☕ Java 설치 가이드
+
+PlantUML의 최적 성능과 고급 기능 사용을 위해 Java 17+ 설치를 강력히 권장합니다.
+
+### macOS Java 설치
+
+#### 방법 1: Homebrew (권장)
+```bash
+# Homebrew 설치 (없는 경우)
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# Java 17 설치
+brew install openjdk@17
+
+# 환경변수 설정
+echo 'export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+
+# 설치 확인
+java -version
+```
+
+#### 방법 2: 직접 다운로드
+1. [Eclipse Temurin](https://adoptium.net/temurin/releases/) 방문
+2. `macOS` 선택 후 `JDK 17` 다운로드
+3. `.pkg` 파일 실행하여 설치
+4. 터미널에서 `java -version` 확인
+
+### Windows Java 설치
+
+#### 방법 1: winget (Windows 10/11)
+```cmd
+# 관리자 권한으로 PowerShell 실행
+winget install EclipseAdoptium.Temurin.17.JDK
+
+# 설치 확인 (새 터미널에서)
+java -version
+```
+
+#### 방법 2: Chocolatey
+```cmd
+# Chocolatey 설치 (없는 경우)
+Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+
+# Java 설치
+choco install temurin17
+
+# 설치 확인
+java -version
+```
+
+#### 방법 3: 직접 다운로드
+1. [Eclipse Temurin](https://adoptium.net/temurin/releases/) 방문
+2. `Windows` 선택 후 `JDK 17` 다운로드
+3. `.msi` 파일 실행하여 설치
+4. 환경변수 자동 설정됨
+5. 터미널에서 `java -version` 확인
+
+### Linux Java 설치
+
+#### Ubuntu/Debian
+```bash
+# 패키지 목록 업데이트
+sudo apt update
+
+# Java 17 설치
+sudo apt install openjdk-17-jdk
+
+# 설치 확인
+java -version
+```
+
+#### CentOS/RHEL/Fedora
+```bash
+# Java 17 설치
+sudo dnf install java-17-openjdk-devel
+# 또는 구버전: sudo yum install java-17-openjdk-devel
+
+# 설치 확인
+java -version
+```
+
+#### Arch Linux
+```bash
+# Java 17 설치
+sudo pacman -S jdk17-openjdk
+
+# 설치 확인
+java -version
+```
+
+### Java 설치 후 PlantUML 최적화 확인
+
+```bash
+# PlantUML 프로젝트 디렉토리에서
+cd PlantUMLMCP
+
+# Java 기반 PlantUML 테스트
+echo "@startuml
+Alice -> Bob: Hello
+@enduml" > test.puml
+
+# Java로 PlantUML 실행 (plantuml/plantuml.jar 자동 다운로드됨)
+java -jar plantuml/plantuml.jar test.puml
+
+# SVG 파일 생성 확인
+ls -la test.svg
+```
 
 ## 🚀 빠른 설치 (권장)
 
