@@ -1,0 +1,18 @@
+@startuml
+title Test Upload Diagram
+
+participant User
+participant System
+participant Database
+
+User -> System: Login Request
+System -> Database: Validate User
+Database -> System: User Valid
+System -> User: Login Success
+
+User -> System: Get Data
+System -> Database: Query Data
+Database -> System: Return Data
+System -> User: Display Data
+
+@enduml

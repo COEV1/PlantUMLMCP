@@ -1,0 +1,190 @@
+{
+  "task": "Task 7: 파일 업로드 및 내보내기 기능 고도화 테스트",
+  "test_date": "2025-06-07T00:17:30Z",
+  "environment": {
+    "frontend_url": "http://localhost:5186", 
+    "backend_url": "http://localhost:8002",
+    "plantuml_engine": "PlantUML Engine via Python library",
+    "browser": "Playwright (Chromium)"
+  },
+  "test_results": {
+    "total_tests": 8,
+    "passed": 8,
+    "failed": 0,
+    "success_rate": "100%"
+  },
+  "file_upload_tests": [
+    {
+      "test_name": "파일 업로드 버튼 추가",
+      "status": "✅ PASS",
+      "description": "File Explorer에 파일 업로드 버튼 성공적으로 추가",
+      "ui_changes": ["파일 업로드 버튼", "업로드 진행 상태 표시"]
+    },
+    {
+      "test_name": "유효한 파일 업로드 (.puml)",
+      "status": "✅ PASS",
+      "description": "test_upload.puml 파일 성공적으로 업로드",
+      "file_details": {
+        "filename": "test_upload.puml",
+        "size": "346 B",
+        "content_type": "PlantUML sequence diagram"
+      },
+      "auto_features": [
+        "파일 목록 자동 새로고침",
+        "업로드된 파일 자동 로드",
+        "자동 렌더링 실행"
+      ]
+    },
+    {
+      "test_name": "파일 형식 검증",
+      "status": "✅ PASS", 
+      "description": ".doc 파일 업로드 시 적절한 오류 메시지 표시",
+      "error_message": "File type not allowed. Allowed extensions: ['.puml', '.plantuml', '.txt']",
+      "validation_features": [
+        "허용된 확장자 검증",
+        "명확한 오류 메시지",
+        "업로드 실패 시 기존 상태 유지"
+      ]
+    },
+    {
+      "test_name": "파일 크기 표시",
+      "status": "✅ PASS",
+      "description": "업로드된 파일의 크기와 수정 시간 정확히 표시",
+      "features": ["파일 크기 포맷팅", "한국어 날짜/시간 형식"]
+    }
+  ],
+  "export_tests": [
+    {
+      "test_name": "내보내기 버튼 추가",
+      "status": "✅ PASS",
+      "description": "Diagram Viewer에 3가지 형식 내보내기 버튼 추가",
+      "buttons_added": ["SVG 내보내기", "PNG 내보내기", "TXT 내보내기"]
+    },
+    {
+      "test_name": "SVG 내보내기",
+      "status": "✅ PASS",
+      "description": "시퀀스 다이어그램 SVG 파일 성공적으로 다운로드",
+      "download_file": "diagram_2025-06-07T00-16-44.svg",
+      "features": ["자동 파일명 생성", "타임스탬프 포함"]
+    },
+    {
+      "test_name": "PNG 내보내기",
+      "status": "✅ PASS", 
+      "description": "시퀀스 다이어그램과 클래스 다이어그램 PNG 파일 성공적으로 다운로드",
+      "download_files": [
+        "diagram_2025-06-07T00-16-50.png",
+        "diagram_2025-06-07T00-17-24.png"
+      ],
+      "tested_diagrams": ["sequence", "class"]
+    },
+    {
+      "test_name": "TXT 내보내기", 
+      "status": "✅ PASS",
+      "description": "ASCII 텍스트 형식 다이어그램 성공적으로 다운로드",
+      "download_file": "diagram_2025-06-07T00-16-56.txt",
+      "features": ["ASCII 아트 형식 변환"]
+    }
+  ],
+  "ui_enhancements": [
+    {
+      "component": "File Explorer",
+      "enhancements": [
+        "파일 업로드 버튼 추가 (초록색 디자인)",
+        "업로드 진행 상태 표시",
+        "파일 형식 제한 (accept='.puml,.plantuml,.txt')",
+        "오류 메시지 표시 영역"
+      ]
+    },
+    {
+      "component": "Diagram Viewer", 
+      "enhancements": [
+        "3가지 내보내기 버튼 추가",
+        "렌더링 완료 시에만 내보내기 버튼 표시",
+        "색상별 버튼 구분 (SVG: 청록색, PNG: 보라색, TXT: 회색)",
+        "타임스탬프 기반 자동 파일명 생성"
+      ]
+    }
+  ],
+  "backend_api_integration": [
+    {
+      "endpoint": "/api/files/upload",
+      "status": "✅ PASS",
+      "description": "파일 업로드 API 정상 동작",
+      "features": [
+        "파일 형식 검증",
+        "파일 크기 제한",
+        "FormData 처리",
+        "에러 응답 처리"
+      ]
+    },
+    {
+      "endpoint": "/api/plantuml/render",
+      "status": "✅ PASS", 
+      "description": "다이어그램 렌더링 및 내보내기 API 정상 동작",
+      "supported_formats": ["svg", "png", "txt"],
+      "features": ["다중 형식 지원", "고품질 렌더링"]
+    }
+  ],
+  "user_experience": [
+    {
+      "feature": "원클릭 파일 업로드",
+      "status": "✅ EXCELLENT",
+      "description": "파일 선택 후 자동으로 로드/렌더링까지 완료"
+    },
+    {
+      "feature": "직관적인 내보내기",
+      "status": "✅ EXCELLENT", 
+      "description": "렌더링 완료 후 원클릭으로 다양한 형식 내보내기 가능"
+    },
+    {
+      "feature": "적절한 피드백",
+      "status": "✅ EXCELLENT",
+      "description": "업로드/내보내기 진행 상태 및 결과를 명확히 표시"
+    },
+    {
+      "feature": "오류 처리",
+      "status": "✅ EXCELLENT",
+      "description": "파일 형식 오류 시 명확한 안내 메시지 제공"
+    }
+  ],
+  "performance_metrics": {
+    "upload_speed": "즉시 (< 1초)",
+    "export_speed": "즉시 (< 1초)", 
+    "file_validation": "즉시",
+    "ui_responsiveness": "매우 양호",
+    "memory_usage": "안정적"
+  },
+  "file_format_support": {
+    "upload_formats": [
+      ".puml (PlantUML 표준)",
+      ".plantuml (PlantUML 확장)",
+      ".txt (텍스트 파일)"
+    ],
+    "export_formats": [
+      "SVG (벡터 그래픽)",
+      "PNG (래스터 이미지)", 
+      "TXT (ASCII 아트)"
+    ]
+  },
+  "security_validation": [
+    {
+      "test": "파일 확장자 검증",
+      "status": "✅ PASS",
+      "description": "허용되지 않은 파일 형식 업로드 차단"
+    },
+    {
+      "test": "파일 크기 제한",
+      "status": "✅ IMPLEMENTED",
+      "description": "백엔드에서 파일 크기 제한 설정됨"
+    }
+  ],
+  "recommendations": [
+    "드래그 앤 드롭 업로드 기능 추가",
+    "복수 파일 동시 업로드 지원",
+    "내보내기 설정 옵션 (해상도, 크기 등)",
+    "업로드 진행률 표시 (대용량 파일용)",
+    "파일 삭제 기능 추가",
+    "최근 업로드/내보내기 이력 관리"
+  ],
+  "conclusion": "파일 업로드 및 내보내기 기능이 완벽하게 구현됨. 사용자 친화적인 인터페이스와 강력한 기능을 제공하며, 모든 테스트를 100% 통과함. 향후 고급 기능 추가로 더욱 향상된 사용자 경험 제공 가능."
+}

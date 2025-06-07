@@ -11,6 +11,7 @@ function App() {
   const [diagramSvg, setDiagramSvg] = useState(null);
   const [renderLoading, setRenderLoading] = useState(false);
   const [lastRenderedCode, setLastRenderedCode] = useState('');
+  const [uploadLoading, setUploadLoading] = useState(false);
 
   // 파일 목록 가져오기
   useEffect(() => {
@@ -104,6 +105,90 @@ function App() {
     return date.toLocaleDateString('ko-KR') + ' ' + date.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
   };
 
+  // 파일 업로드 함수
+  const handleFileUpload = async (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    try {
+      setUploadLoading(true);
+      const formData = new FormData();
+      formData.append('file', file);
+
+      const response = await fetch('http://localhost:8002/api/files/upload', {
+        method: 'POST',
+        body: formData
+      });
+
+      const data = await response.json();
+      
+      if (response.ok) {
+        setError(null);
+        // 업로드 성공 후 파일 목록 새로고침
+        await fetchFileList();
+        // 업로드된 파일을 자동으로 로드
+        if (data.filename) {
+          await loadFileContent(data.filename);
+        }
+      } else {
+        setError('파일 업로드 실패: ' + (data.detail || '알 수 없는 오류'));
+      }
+    } catch (err) {
+      setError('파일 업로드 중 오류 발생: ' + err.message);
+      console.error('Error uploading file:', err);
+    } finally {
+      setUploadLoading(false);
+      // 파일 입력 초기화
+      event.target.value = '';
+    }
+  };
+
+  // 다이어그램 내보내기 함수
+  const exportDiagram = async (format = 'svg') => {
+    if (!fileContent.trim()) {
+      setError('내보낼 다이어그램이 없습니다.');
+      return;
+    }
+
+    try {
+      const response = await fetch('http://localhost:8002/api/plantuml/render', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          code: fileContent,
+          format: format
+        })
+      });
+      
+      const data = await response.json();
+      
+      if (data.success && data.data) {
+        // 파일 다운로드
+        const filename = `diagram_${new Date().toISOString().slice(0, 19).replace(/[:.]/g, '-')}.${format}`;
+        
+        // SVG 다운로드
+        const blob = new Blob([data.data], { type: `image/${format === 'svg' ? 'svg+xml' : format}` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        setError(null);
+      } else {
+        setError('내보내기 실패: ' + (data.error || '알 수 없는 오류'));
+      }
+    } catch (err) {
+      setError('내보내기 중 오류 발생: ' + err.message);
+      console.error('Error exporting diagram:', err);
+    }
+  };
+
   return (
     <div className="App">
       <header style={{padding: '20px', backgroundColor: '#f0f0f0'}}>
@@ -130,11 +215,33 @@ function App() {
                   border: 'none',
                   borderRadius: '3px',
                   cursor: 'pointer',
-                  fontSize: '0.8em'
+                  fontSize: '0.8em',
+                  marginRight: '5px'
                 }}
               >
                 새로고침
               </button>
+              
+              <label style={{
+                padding: '5px 10px',
+                backgroundColor: uploadLoading ? '#ccc' : '#28a745',
+                color: 'white',
+                border: 'none',
+                borderRadius: '3px',
+                cursor: uploadLoading ? 'not-allowed' : 'pointer',
+                fontSize: '0.8em',
+                display: 'inline-block'
+              }}>
+                {uploadLoading ? '업로드 중...' : '파일 업로드'}
+                <input
+                  type="file"
+                  accept=".puml,.plantuml,.txt"
+                  onChange={handleFileUpload}
+                  disabled={uploadLoading}
+                  style={{display: 'none'}}
+                />
+              </label>
+              
               <span style={{marginLeft: '10px', fontSize: '0.8em', color: '#666'}}>
                 총 {files.length}개 파일
               </span>
@@ -222,10 +329,64 @@ function App() {
                 {renderLoading ? '렌더링 중...' : '다이어그램 렌더링'}
               </button>
               
+              {/* 내보내기 버튼들 */}
               {diagramSvg && (
-                <span style={{fontSize: '0.8em', color: '#28a745'}}>
-                  ✅ 렌더링 완료
-                </span>
+                <>
+                  <button 
+                    onClick={() => exportDiagram('svg')}
+                    style={{
+                      padding: '6px 12px',
+                      backgroundColor: '#17a2b8',
+                      color: 'white',
+                      border: 'none',
+                      borderRadius: '4px',
+                      cursor: 'pointer',
+                      fontSize: '0.8em',
+                      marginRight: '5px'
+                    }}
+                  >
+                    SVG 내보내기
+                  </button>
+                  
+                  <button 
+                    onClick={() => exportDiagram('png')}
+                    style={{
+                      padding: '6px 12px',
+                      backgroundColor: '#6f42c1',
+                      color: 'white',
+                      border: 'none',
+                      borderRadius: '4px',
+                      cursor: 'pointer',
+                      fontSize: '0.8em',
+                      marginRight: '5px'
+                    }}
+                  >
+                    PNG 내보내기
+                  </button>
+                  
+                  <button 
+                    onClick={() => exportDiagram('txt')}
+                    style={{
+                      padding: '6px 12px',
+                      backgroundColor: '#6c757d',
+                      color: 'white',
+                      border: 'none',
+                      borderRadius: '4px',
+                      cursor: 'pointer',
+                      fontSize: '0.8em'
+                    }}
+                  >
+                    TXT 내보내기
+                  </button>
+                </>
+              )}
+              
+              {diagramSvg && (
+                <div style={{marginTop: '5px'}}>
+                  <span style={{fontSize: '0.8em', color: '#28a745'}}>
+                    ✅ 렌더링 완료
+                  </span>
+                </div>
               )}
             </div>
 
