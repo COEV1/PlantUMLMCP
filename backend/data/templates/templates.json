@@ -619,12 +619,42 @@
       "is_public": true,
       "is_featured": false,
       "is_active": true
+    },
+    {
+      "id": "sequence_사용자_정의_api_문서_템플릿_14948d5c",
+      "title": "사용자 정의 API 문서 템플릿",
+      "description": "개발자가 만든 커스텀 API 문서 템플릿",
+      "diagram_type": "sequence",
+      "category": "software",
+      "complexity": "intermediate",
+      "plantuml_code": "@startuml\ntitle 사용자 정의 API 문서 템플릿\nactor User\nparticipant \"API Gateway\" as Gateway\nparticipant \"Auth Service\" as Auth\nparticipant \"Business Service\" as Service\ndatabase \"Database\" as DB\n\nUser -> Gateway: API 요청\nGateway -> Auth: 인증 확인\nAuth --> Gateway: 인증 성공\nGateway -> Service: 비즈니스 로직 호출\nService -> DB: 데이터 조회\nDB --> Service: 결과 반환\nService --> Gateway: 응답 데이터\nGateway --> User: 최종 응답\n@enduml",
+      "preview_image": null,
+      "tags": [
+        "user_created",
+        "api",
+        "documentation",
+        "custom",
+        "updated"
+      ],
+      "author": "system",
+      "version": "1.0.0",
+      "usage_count": 0,
+      "rating": 0.0,
+      "rating_count": 0,
+      "created_at": "2025-06-13T14:04:43.944460",
+      "updated_at": "2025-06-13T14:05:21.048935",
+      "variables": {},
+      "instructions": "개발자가 직접 만든 API 문서 템플릿입니다. 업데이트됨!",
+      "related_templates": [],
+      "is_public": false,
+      "is_featured": false,
+      "is_active": true
     }
   ],
   "metadata": {
     "version": "1.0.0",
     "created_at": "2025-06-13T13:40:33.612179",
-    "last_updated": "2025-06-13T13:46:52.087203",
-    "total_templates": 20
+    "last_updated": "2025-06-13T14:05:53.782645",
+    "total_templates": 21
   }
 }
