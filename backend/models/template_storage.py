@@ -72,8 +72,14 @@ class TemplateStorage:
             data["metadata"]["last_updated"] = datetime.now().isoformat()
             data["metadata"]["total_templates"] = len(data.get("templates", []))
             
+            # datetime 객체를 JSON 직렬화 가능한 형태로 변환
+            def datetime_converter(obj):
+                if isinstance(obj, datetime):
+                    return obj.isoformat()
+                raise TypeError(f"Object of type {type(obj)} is not JSON serializable")
+            
             with open(self.templates_file, 'w', encoding='utf-8') as f:
-                json.dump(data, f, ensure_ascii=False, indent=2)
+                json.dump(data, f, ensure_ascii=False, indent=2, default=datetime_converter)
         except Exception as e:
             logger.error(f"템플릿 데이터 저장 실패: {e}")
             raise
@@ -87,8 +93,16 @@ class TemplateStorage:
         if template.id in existing_ids:
             raise ValueError(f"템플릿 ID가 이미 존재합니다: {template.id}")
         
-        # 템플릿 추가
+        # 템플릿을 JSON 직렬화 가능한 dict로 변환
         template_dict = template.dict()
+        
+        # datetime 객체를 ISO 형식 문자열로 변환
+        if 'created_at' in template_dict and isinstance(template_dict['created_at'], datetime):
+            template_dict['created_at'] = template_dict['created_at'].isoformat()
+        if 'updated_at' in template_dict and isinstance(template_dict['updated_at'], datetime):
+            template_dict['updated_at'] = template_dict['updated_at'].isoformat()
+        
+        # 템플릿 추가
         data["templates"].append(template_dict)
         
         self._save_data(data)
