@@ -477,3 +477,599 @@ docker rmi plantumlmcp-backend plantumlmcp-frontend
 ---
 
 **성공적인 설치를 위해 단계별로 천천히 진행하시기 바랍니다!** 🚀
+완전 지원 |
+
+---
+
+## 🚀 빠른 설치 (권장)
+
+### 원클릭 자동 설치
+
+```bash
+# 1. 저장소 클론
+git clone https://github.com/foxywolf-hub/PlantUMLMCP.git
+cd PlantUMLMCP
+
+# 2. 자동 설치 스크립트 실행
+chmod +x scripts/quick_install.sh
+./scripts/quick_install.sh
+```
+
+### Windows PowerShell 사용자
+```powershell
+# PowerShell 실행 정책 설정
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+# 저장소 클론 및 설치
+git clone https://github.com/foxywolf-hub/PlantUMLMCP.git
+cd PlantUMLMCP
+python scripts/install.py
+```
+
+### 설치 확인
+```bash
+# 서버 시작
+python scripts/start.py
+
+# 브라우저에서 확인
+# http://localhost:5187
+```
+
+---
+
+## 📋 단계별 설치
+
+### 1단계: 필수 소프트웨어 설치
+
+#### Python 설치
+```bash
+# macOS (Homebrew)
+brew install python@3.11
+
+# Ubuntu/Debian
+sudo apt update
+sudo apt install python3.11 python3.11-venv python3.11-pip
+
+# CentOS/RHEL
+sudo dnf install python3.11 python3.11-pip
+
+# Windows
+# https://www.python.org/downloads/ 에서 다운로드
+```
+
+#### Node.js 설치
+```bash
+# macOS (Homebrew)
+brew install node@18
+
+# Ubuntu/Debian
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt-get install -y nodejs
+
+# CentOS/RHEL
+sudo dnf install nodejs npm
+
+# Windows
+# https://nodejs.org/en/download/ 에서 LTS 버전 다운로드
+```
+
+#### Git 설치 (선택)
+```bash
+# macOS (Homebrew)
+brew install git
+
+# Ubuntu/Debian
+sudo apt install git
+
+# CentOS/RHEL
+sudo dnf install git
+
+# Windows
+# https://git-scm.com/download/win 에서 다운로드
+```
+
+### 2단계: 프로젝트 다운로드
+
+#### Git 사용 (권장)
+```bash
+git clone https://github.com/foxywolf-hub/PlantUMLMCP.git
+cd PlantUMLMCP
+```
+
+#### ZIP 파일 다운로드
+```bash
+# GitHub에서 ZIP 다운로드 후
+unzip PlantUMLMCP-main.zip
+cd PlantUMLMCP-main
+```
+
+### 3단계: Python 환경 설정
+
+```bash
+# 가상환경 생성
+python3 -m venv venv
+
+# 가상환경 활성화
+# Linux/macOS:
+source venv/bin/activate
+
+# Windows:
+venv\Scripts\activate
+
+# 의존성 설치
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 4단계: Frontend 설정
+
+```bash
+# Frontend 디렉토리로 이동
+cd frontend
+
+# 의존성 설치
+npm install
+
+# 개발 빌드
+npm run build
+
+# 프로젝트 루트로 돌아가기
+cd ..
+```
+
+### 5단계: 설정 파일 구성
+
+```bash
+# 환경 설정 파일 복사
+cp .env.example .env
+
+# 설정 파일 편집 (필요시)
+# vim .env 또는 원하는 에디터로 편집
+```
+
+### 6단계: 서버 실행
+
+```bash
+# 통합 서버 시작
+python scripts/start.py
+
+# 또는 개별 서버 시작
+# Backend (터미널 1)
+python -m uvicorn backend.main:app --host 0.0.0.0 --port 8002 --reload
+
+# Frontend (터미널 2)
+cd frontend && npm run dev
+```
+
+---
+
+## 🐳 Docker 설치
+
+### Docker Compose 사용 (권장)
+
+```bash
+# 저장소 클론
+git clone https://github.com/foxywolf-hub/PlantUMLMCP.git
+cd PlantUMLMCP
+
+# Docker Compose로 실행
+docker-compose up -d
+```
+
+### Docker 수동 빌드
+
+```bash
+# 이미지 빌드
+docker build -t plantumlmcp .
+
+# 컨테이너 실행
+docker run -d \
+  -p 5187:5187 \
+  -p 8002:8002 \
+  -v $(pwd)/uploads:/app/uploads \
+  --name plantumlmcp \
+  plantumlmcp
+```
+
+### Docker 개발 환경
+
+```bash
+# 개발 환경 실행
+docker-compose -f docker-compose.dev.yml up -d
+
+# 로그 확인
+docker-compose logs -f
+```
+
+---
+
+## ☕ Java 설치 가이드
+
+### Java가 필요한 이유
+PlantUML의 최적 성능과 오프라인 사용을 위해 Java 17+ 설치를 권장합니다.
+
+**Java 없이 사용하는 경우:**
+- ⚠️ 온라인 PlantUML 서버 사용 (인터넷 연결 필요)
+- ⚠️ 제한된 기능 및 느린 성능
+
+**Java 설치 시 장점:**
+- ✅ 완전한 오프라인 사용
+- ✅ 최적 성능 및 빠른 렌더링
+- ✅ 모든 PlantUML 기능 사용 가능
+
+### Java 설치 방법
+
+#### macOS
+```bash
+# Homebrew 사용
+brew install openjdk@17
+
+# 환경변수 설정
+echo 'export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+
+# 또는 Oracle JDK
+# https://www.oracle.com/java/technologies/downloads/
+```
+
+#### Ubuntu/Debian
+```bash
+# OpenJDK 17 설치
+sudo apt update
+sudo apt install openjdk-17-jdk
+
+# 환경변수 확인
+java -version
+javac -version
+```
+
+#### CentOS/RHEL
+```bash
+# OpenJDK 17 설치
+sudo dnf install java-17-openjdk java-17-openjdk-devel
+
+# 환경변수 설정
+sudo alternatives --config java
+```
+
+#### Windows
+```bash
+# Chocolatey 사용
+choco install openjdk17
+
+# 또는 수동 설치
+# https://adoptium.net/temurin/releases/
+```
+
+### Java 설치 확인
+```bash
+# 버전 확인
+java -version
+
+# 예상 출력:
+# openjdk version "17.0.7" 2023-04-18
+# OpenJDK Runtime Environment (build 17.0.7+7)
+# OpenJDK 64-Bit Server VM (build 17.0.7+7, mixed mode)
+```
+
+---
+
+## 🔧 문제 해결
+
+### 일반적인 설치 오류
+
+#### 1. Python 모듈 설치 실패
+```bash
+# 오류: pip install 실패
+# 해결: pip 업그레이드 후 재시도
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+
+# 또는 사용자 디렉토리에 설치
+pip install --user -r requirements.txt
+```
+
+#### 2. Node.js 권한 오류
+```bash
+# 오류: EACCES permission denied
+# 해결: npm 글로벌 디렉토리 변경
+mkdir ~/.npm-global
+npm config set prefix '~/.npm-global'
+echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
+source ~/.bashrc
+```
+
+#### 3. 포트 충돌 오류
+```bash
+# 오류: Port 5187 already in use
+# 해결: 포트 변경 또는 기존 프로세스 종료
+# 포트 사용 중인 프로세스 확인
+lsof -ti:5187 | xargs kill -9
+
+# 또는 다른 포트 사용
+export PORT=5188
+npm run dev
+```
+
+#### 4. 가상환경 활성화 문제
+```bash
+# Windows PowerShell 권한 오류
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+# Linux/macOS 권한 오류
+chmod +x venv/bin/activate
+source venv/bin/activate
+```
+
+### 운영체제별 특수 사항
+
+#### Windows 특수 사항
+```bash
+# Visual Studio Build Tools 설치 (일부 패키지 필요)
+# https://visualstudio.microsoft.com/visual-cpp-build-tools/
+
+# 또는 Microsoft C++ Build Tools 설치
+npm install --global windows-build-tools
+```
+
+#### macOS 특수 사항
+```bash
+# Xcode Command Line Tools 설치
+xcode-select --install
+
+# Homebrew 설치 (없는 경우)
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+#### Linux 특수 사항
+```bash
+# 개발 도구 설치
+# Ubuntu/Debian
+sudo apt install build-essential
+
+# CentOS/RHEL
+sudo dnf groupinstall 'Development Tools'
+```
+
+### 브라우저별 설정
+
+#### Chrome 최적화
+```bash
+# Chrome 시작 옵션 (고성능)
+google-chrome --disable-web-security --disable-features=VizDisplayCompositor
+```
+
+#### Firefox 설정
+```
+# about:config에서 다음 설정 변경
+dom.webgl.disabled = false
+gfx.webrender.enabled = true
+```
+
+---
+
+## ⚙️ 고급 설정
+
+### 환경 변수 설정
+
+#### .env 파일 설정
+```bash
+# 기본 설정
+NODE_ENV=development
+PORT=5187
+BACKEND_PORT=8002
+
+# PlantUML 설정
+PLANTUML_SERVER_URL=http://localhost:8080
+PLANTUML_LIMIT_SIZE=65536
+
+# 파일 업로드 설정
+MAX_FILE_SIZE=104857600  # 100MB
+UPLOAD_DIR=./uploads
+
+# 로깅 설정
+LOG_LEVEL=INFO
+LOG_FILE=./logs/app.log
+```
+
+### 고급 Python 설정
+
+#### requirements-dev.txt (개발용)
+```txt
+# 개발 도구
+black==23.3.0
+flake8==6.0.0
+pytest==7.3.1
+pytest-cov==4.1.0
+
+# 타입 검사
+mypy==1.4.1
+types-requests==2.31.0
+
+# 문서화
+sphinx==7.0.1
+sphinx-rtd-theme==1.2.2
+```
+
+#### 개발 환경 설정
+```bash
+# 개발 의존성 설치
+pip install -r requirements-dev.txt
+
+# 코드 포맷팅
+black .
+
+# 린팅
+flake8 .
+
+# 테스트 실행
+pytest tests/
+```
+
+### 고급 Node.js 설정
+
+#### package.json 스크립트 확장
+```json
+{
+  "scripts": {
+    "dev": "vite --port 5187",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "lint": "eslint . --ext js,jsx",
+    "lint:fix": "eslint . --ext js,jsx --fix",
+    "type-check": "tsc --noEmit"
+  }
+}
+```
+
+### 프로덕션 배포 설정
+
+#### Nginx 설정 예시
+```nginx
+server {
+    listen 80;
+    server_name your-domain.com;
+
+    location / {
+        proxy_pass http://localhost:5187;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+
+    location /api {
+        proxy_pass http://localhost:8002;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+}
+```
+
+#### systemd 서비스 설정
+```ini
+[Unit]
+Description=PlantUMLMCP Service
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/PlantUMLMCP
+ExecStart=/opt/PlantUMLMCP/venv/bin/python scripts/start.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+---
+
+## 🎯 설치 후 확인
+
+### 기능 테스트 체크리스트
+
+#### 1. 기본 기능 확인
+- [ ] 웹 페이지 로딩 (http://localhost:5187)
+- [ ] 3-패널 레이아웃 표시
+- [ ] 기본 PlantUML 코드 입력 및 렌더링
+- [ ] 파일 업로드 기능
+- [ ] SVG/PNG/TXT 내보내기
+
+#### 2. 고급 기능 확인
+- [ ] Monaco Editor 문법 하이라이팅
+- [ ] 실시간 오류 검증
+- [ ] 테마 전환 (다크/라이트)
+- [ ] 템플릿 브라우저 동작
+- [ ] 사용자 템플릿 생성
+
+#### 3. 성능 테스트
+- [ ] 다이어그램 렌더링 속도 (< 3초)
+- [ ] 대용량 파일 처리 (10MB+)
+- [ ] 메모리 사용량 확인
+- [ ] 브라우저 호환성 테스트
+
+### 설치 품질 검증
+
+#### 자동 테스트 실행
+```bash
+# 통합 테스트
+python scripts/integration_test.py
+
+# Frontend 테스트
+cd frontend && npm test
+
+# Backend 테스트
+cd backend && python -m pytest
+
+# 성능 테스트
+python scripts/performance_test.py
+```
+
+#### 수동 테스트 시나리오
+```plantuml
+@startuml
+title 설치 확인 테스트
+
+Alice -> Bob: Hello World!
+Bob -> Alice: Hi there!
+
+note right of Bob
+  이 다이어그램이 정상적으로 
+  렌더링되면 설치 성공!
+end note
+@enduml
+```
+
+### 설치 상태 보고서
+
+#### 시스템 정보 수집
+```bash
+# 시스템 정보 스크립트
+python scripts/system_info.py
+
+# 예상 출력:
+# Python: 3.11.4
+# Node.js: 18.16.0
+# Java: 17.0.7
+# OS: macOS 13.4
+# RAM: 16GB
+# Disk: 500GB available
+```
+
+---
+
+## 🆘 지원 및 도움말
+
+### 설치 관련 문의
+
+1. **GitHub Issues**: [설치 문제 신고](https://github.com/foxywolf-hub/PlantUMLMCP/issues/new?template=installation.md)
+2. **Discussions**: [설치 관련 질문](https://github.com/foxywolf-hub/PlantUMLMCP/discussions)
+3. **이메일**: foxywolf.hub@gmail.com
+
+### 추가 리소스
+
+- **FAQ**: [자주 묻는 질문](./FAQ.md)
+- **사용자 가이드**: [완전 사용자 가이드](./COMPLETE_USER_GUIDE.md)
+- **API 문서**: [API 레퍼런스](./API.md)
+- **개발자 가이드**: [CONTRIBUTING.md](../CONTRIBUTING.md)
+
+### 커뮤니티
+
+- **위키**: [설치 팁 및 요령](https://github.com/foxywolf-hub/PlantUMLMCP/wiki)
+- **예제 모음**: [샘플 다이어그램](https://github.com/foxywolf-hub/PlantUMLMCP/tree/main/examples)
+- **업데이트**: [릴리스 노트](../CHANGELOG.md)
+
+---
+
+**🎉 설치 완료!**
+
+이제 PlantUMLMCP를 사용하여 멋진 다이어그램을 만들어보세요!
+
+문제가 발생하시면 언제든지 [GitHub Issues](https://github.com/foxywolf-hub/PlantUMLMCP/issues)를 통해 도움을 요청하세요.
+
+---
+
+*마지막 업데이트: 2025년 6월 13일*  
+*버전: 1.0.0*  
+*가이드 버전: 완전판*
