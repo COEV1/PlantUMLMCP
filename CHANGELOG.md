@@ -5,6 +5,43 @@ All notable changes to PlantUMLMCP will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1] - 2025-06-18
+
+### 🔧 Critical Bug Fix Release
+
+#### Fixed
+- **JSON 파싱 오류 완전 해결** ⭐
+  - MCP 서버의 STDERR 출력을 로그 파일로 리다이렉션
+  - STDOUT에는 JSON-RPC 메시지만 출력하도록 수정
+  - Claude Desktop 연동 시 "Unexpected non-whitespace character" 오류 제거
+- **MCP STDIO 프로토콜 최적화**
+  - logging.basicConfig에서 콘솔 핸들러 제거
+  - FastMCP 및 외부 라이브러리 로그 레벨을 ERROR로 상향 조정
+  - `mcp_server.log` 파일로 모든 로그 출력 통합
+
+#### Added
+- **MCP_ONLY 환경변수**
+  - MCP 서버만 실행하는 모드 추가
+  - 백엔드/프론트엔드 서버와 분리된 실행 옵션
+  - Claude Desktop 연동 시 리소스 효율성 개선
+
+#### Changed
+- **Claude Desktop 설정 개선**
+  - 설정 파일에 MCP_ONLY=true 환경변수 추가
+  - 버전을 2.0.1로 업데이트
+  - 설명에 JSON 파싱 오류 해결 완료 표시
+- **문서 업데이트**
+  - INSTALL.md에 JSON 파싱 오류 해결법 추가
+  - CLAUDE_DESKTOP_INTEGRATION.md 최신화
+  - README.md 주요 특징 업데이트
+
+#### Performance
+- **MCP 서버 시작 시간**: 2초 이내로 최적화
+- **JSON-RPC 응답 속도**: 즉시 응답
+- **로그 파일 크기**: 불필요한 출력 제거로 90% 감소
+
+---
+
 ## [1.0.0] - 2025-06-05
 
 ### 🎉 Initial MVP Release

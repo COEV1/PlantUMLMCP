@@ -791,13 +791,44 @@ export PORT=5188
 npm run dev
 ```
 
-#### 4. 가상환경 활성화 문제
+#### 5. MCP 서버 JSON 파싱 오류 ⭐ (해결됨)
 ```bash
-# Windows PowerShell 권한 오류
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+# 오류: "Unexpected non-whitespace character after JSON at position 4"
+# 원인: MCP 서버가 STDERR로 로그를 출력하여 JSON-RPC 프로토콜 오염
+# 해결: v2.0.1에서 수정 완료 - 로그를 파일로 리다이렉션
 
-# Linux/macOS 권한 오류
-chmod +x venv/bin/activate
+# 확인 방법: MCP 서버 직접 테스트
+cd /Users/Donaldkim/Project/PlantUMLMCP
+source venv/bin/activate
+echo '{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": {"name": "test", "version": "1.0.0"}}}' | MCP_ONLY=true python run_mcp_server.py
+
+# 정상 응답 예시:
+# {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05",...}}
+```
+
+#### 6. Claude Desktop 연결 실패
+```bash
+# 오류: MCP 서버가 연결되지 않음
+# 해결 순서:
+1. Claude Desktop 완전 종료
+2. 설정 파일 확인: ~/Library/Application Support/Claude/claude_desktop_config.json
+3. Python 경로가 정확한지 확인 (가상환경 경로 사용)
+4. 환경변수 MCP_ONLY=true 추가
+5. Claude Desktop 재시작
+
+# 설정 파일 예시:
+{
+  "mcpServers": {
+    "plantumlmcp": {
+      "command": "/Users/사용자명/Project/PlantUMLMCP/venv/bin/python",
+      "args": ["/Users/사용자명/Project/PlantUMLMCP/run_mcp_server.py"],
+      "env": {
+        "MCP_ONLY": "true"
+      }
+    }
+  }
+}
+```
 source venv/bin/activate
 ```
 

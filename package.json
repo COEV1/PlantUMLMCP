@@ -1,7 +1,7 @@
 {
   "name": "plantumlmcp",
-  "version": "1.0.0",
-  "description": "PlantUML Model Communication Platform - AI와 협업하여 PlantUML 다이어그램을 생성하는 웹 플랫폼",
+  "version": "2.0.1",
+  "description": "PlantUML Model Communication Platform - AI와 협업하여 PlantUML 다이어그램을 생성하는 웹 플랫폼 (JSON 파싱 오류 해결됨)",
   "main": "backend/main.py",
   "homepage": "https://github.com/foxywolf-hub/PlantUMLMCP",
   "scripts": {

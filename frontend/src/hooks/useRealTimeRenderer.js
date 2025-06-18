@@ -87,8 +87,8 @@ export const useRealTimePlantUMLRenderer = (code, options = {}) => {
       
       if (result.success) {
         const newDiagramData = {
-          svg: renderFormat === 'svg' ? result.diagram : diagramData.svg,
-          png: renderFormat === 'png' ? result.diagram : diagramData.png,
+          svg: renderFormat === 'svg' ? result.data : diagramData.svg,
+          png: renderFormat === 'png' ? result.data : diagramData.png,
           metadata: { format: renderFormat, renderTime, timestamp: endTime }
         };
         

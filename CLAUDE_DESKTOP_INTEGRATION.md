@@ -1,22 +1,33 @@
-# Claude Desktop 연동 가이드
+# Claude Desktop 연동 가이드 (v2.0.1 업데이트)
 
 PlantUMLMCP 서버를 Claude Desktop에 연결하기 위한 상세 가이드입니다.
-Phase 2 AI 연동 기능 완료 후 실제 연동 테스트가 완료되었습니다.
+**JSON 파싱 오류가 v2.0.1에서 완전히 해결되었습니다.**
 
-## ✅ 연동 테스트 완료 (2025-06-06)
+## ✅ 연동 상태 (2025-06-18 업데이트)
 
-**테스트 결과:** 성공적으로 Claude Desktop과 연동 완료
-- 서버 연결: ✅ 정상
+**최신 테스트 결과:** JSON 파싱 오류 완전 해결 ✅
+- 서버 연결: ✅ 정상  
+- JSON-RPC 프로토콜: ✅ 정상
 - 도구 호출: ✅ 정상  
 - AI 기능: ✅ 자연어 → PlantUML 변환 테스트 완료
+
+## 🔧 해결된 주요 문제
+
+### JSON 파싱 오류 해결 (v2.0.1)
+**문제**: "Unexpected non-whitespace character after JSON at position 4"
+**원인**: MCP 서버가 STDERR로 로그를 출력하여 STDIO 프로토콜 오염
+**해결**: 
+- 모든 로그를 파일로 리다이렉션 (`mcp_server.log`)
+- STDOUT에는 JSON-RPC 메시지만 출력
+- MCP_ONLY 환경변수로 백엔드/프론트엔드 서버 분리
 
 ## 1. Claude Desktop 설정 파일 위치
 - **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
 - **Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
 
-## 2. 필수 설정 파일 내용 (claude_desktop_config.json)
+## 2. 업데이트된 설정 파일 내용 (claude_desktop_config.json)
 
-**⚠️ 중요**: 반드시 가상환경의 Python 경로를 사용해야 합니다.
+**⚠️ 중요**: v2.0.1에서 MCP_ONLY 환경변수가 추가되었습니다.
 
 ```json
 {
@@ -26,18 +37,24 @@ Phase 2 AI 연동 기능 완료 후 실제 연동 테스트가 완료되었습�
       "args": [
         "/Users/donaldkim/Project/PlantUMLMCP/run_mcp_server.py"
       ],
-      "description": "PlantUML Model Communication Platform - Phase 2 AI 연동 다이어그램 생성 도구",
+      "description": "PlantUML Model Communication Platform - JSON 파싱 오류 해결됨 (v2.0.1)",
       "env": {
         "MCP_SERVER_NAME": "PlantUMLMCP",
-        "MCP_SERVER_VERSION": "2.0.0",
-        "MCP_LOG_LEVEL": "ERROR",
+        "MCP_SERVER_VERSION": "2.0.1",
+        "MCP_LOG_LEVEL": "INFO",
         "MCP_AI_ENABLED": "true",
-        "MCP_PROTOCOL_VERSION": "2024-11-05"
+        "MCP_PROTOCOL_VERSION": "2024-11-05",
+        "MCP_ONLY": "true"
       }
     }
   }
 }
 ```
+
+### 주요 변경사항 (v2.0.1)
+- ✅ **MCP_ONLY**: "true" 추가 (백엔드/프론트엔드 서버 분리)
+- ✅ **설명 업데이트**: JSON 파싱 오류 해결 완료 표시
+- ✅ **버전 업데이트**: 2.0.1로 변경
 
 ## 3. 서버 수동 실행 확인
 ```bash

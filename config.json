@@ -1,12 +1,18 @@
 {
-  "version": "1.0.0",
-  "install_date": "2025-06-06",
+  "version": "2.0.1",
+  "install_date": "2025-06-18",
   "python_version": "3.12.0",
   "platform": "Darwin",
   "features": {
     "offline_mode": true,
     "java_support": true,
     "mcp_support": true,
-    "ai_integration": true
+    "ai_integration": true,
+    "json_parsing_fixed": true
+  },
+  "latest_fixes": {
+    "json_parsing_error": "2025-06-18",
+    "mcp_stdio_protocol": "2025-06-18",
+    "logging_optimization": "2025-06-18"
   }
 }

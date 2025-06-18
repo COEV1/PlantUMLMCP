@@ -200,6 +200,70 @@ def test_backend_integration():
         print_colored(f"   ❌ 백엔드 통합 테스트 실패: {e}", Colors.FAIL)
         return False
 
+def test_json_parsing_fix():
+    """JSON 파싱 오류 해결 확인 테스트 (v2.0.1)"""
+    print_colored("   📡 JSON-RPC 프로토콜 테스트 중...", Colors.BLUE)
+    
+    try:
+        # MCP 서버를 STDIO 모드로 시작
+        mcp_script = project_root / "run_mcp_server.py"
+        venv_python = project_root / "venv" / "bin" / "python"
+        
+        if not venv_python.exists():
+            venv_python = "python3"
+        
+        env = os.environ.copy()
+        env["MCP_ONLY"] = "true"  # v2.0.1 새 기능
+        
+        proc = subprocess.Popen([
+            str(venv_python), str(mcp_script)
+        ], stdin=subprocess.PIPE, stdout=subprocess.PIPE, 
+           stderr=subprocess.PIPE, env=env, text=True)
+        
+        # 초기화 메시지 전송
+        init_message = '{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": {"name": "test", "version": "1.0.0"}}}\n'
+        
+        proc.stdin.write(init_message)
+        proc.stdin.flush()
+        
+        # 응답 대기 (타임아웃 5초)
+        try:
+            response = proc.stdout.readline()
+            stderr_output = proc.stderr.read()
+            
+            # JSON 파싱 테스트
+            import json
+            response_data = json.loads(response.strip())
+            
+            # STDERR에 로그가 출력되지 않았는지 확인 (v2.0.1 수정사항)
+            if stderr_output.strip():
+                print_colored(f"   ⚠️ STDERR에 출력 발견 (수정 필요): {stderr_output[:100]}...", Colors.WARNING)
+                return False
+            
+            # 정상적인 JSON-RPC 응답 확인
+            if response_data.get("jsonrpc") == "2.0" and "result" in response_data:
+                print_colored("   ✅ JSON-RPC 프로토콜 정상 작동", Colors.GREEN)
+                print_colored("   ✅ STDERR 출력 없음 (v2.0.1 수정사항)", Colors.GREEN)
+                return True
+            else:
+                print_colored(f"   ❌ 잘못된 JSON-RPC 응답: {response_data}", Colors.FAIL)
+                return False
+                
+        except json.JSONDecodeError as e:
+            print_colored(f"   ❌ JSON 파싱 실패: {e}", Colors.FAIL)
+            print_colored(f"   📄 Raw 응답: {response}", Colors.WARNING)
+            return False
+        except Exception as e:
+            print_colored(f"   ❌ 응답 처리 오류: {e}", Colors.FAIL)
+            return False
+        finally:
+            proc.terminate()
+            proc.wait()
+            
+    except Exception as e:
+        print_colored(f"   ❌ JSON 파싱 테스트 실패: {e}", Colors.FAIL)
+        return False
+
 def main():
     """메인 테스트 함수"""
     print_colored("🧪 PlantUMLMCP MCP 서버 테스트 시작", Colors.HEADER + Colors.BOLD)
@@ -219,8 +283,12 @@ def main():
     print_colored("\n3️⃣ 서버 시작 테스트", Colors.BLUE + Colors.BOLD)
     test_results.append(("서버 시작", test_mcp_server_startup()))
     
-    # 4. 백엔드 통합 테스트
-    print_colored("\n4️⃣ 백엔드 통합 테스트", Colors.BLUE + Colors.BOLD)
+    # 4. JSON 파싱 오류 해결 테스트 (v2.0.1)
+    print_colored("\n4️⃣ JSON 파싱 오류 해결 테스트", Colors.BLUE + Colors.BOLD)
+    test_results.append(("JSON 파싱 수정", test_json_parsing_fix()))
+    
+    # 5. 백엔드 통합 테스트
+    print_colored("\n5️⃣ 백엔드 통합 테스트", Colors.BLUE + Colors.BOLD)
     test_results.append(("백엔드 통합", test_backend_integration()))
     
     # 결과 요약

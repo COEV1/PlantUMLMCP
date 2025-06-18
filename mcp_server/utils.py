@@ -16,11 +16,11 @@ import traceback
 
 def setup_logging(level: str = "INFO", log_file: Optional[str] = None):
     """
-    로깅 시스템 설정
+    로깅 시스템 설정 (MCP STDIO 모드용 - 파일로만 출력)
     
     Args:
         level: 로그 레벨 (DEBUG, INFO, WARNING, ERROR, CRITICAL)
-        log_file: 로그 파일 경로 (None인 경우 콘솔만 사용)
+        log_file: 로그 파일 경로 (None인 경우 임시 파일 사용)
     """
     # 로그 레벨 설정
     log_level = getattr(logging, level.upper(), logging.INFO)
@@ -34,31 +34,40 @@ def setup_logging(level: str = "INFO", log_file: Optional[str] = None):
     # 핸들러 설정
     handlers = []
     
-    # 콘솔 핸들러
-    console_handler = logging.StreamHandler(sys.stdout)
-    console_handler.setFormatter(formatter)
-    handlers.append(console_handler)
+    # 파일 핸들러 (필수)
+    if not log_file:
+        log_file = "mcp_server.log"  # 기본 로그 파일
     
-    # 파일 핸들러 (필요시)
-    if log_file:
-        try:
-            file_handler = logging.FileHandler(log_file, encoding='utf-8')
-            file_handler.setFormatter(formatter)
-            handlers.append(file_handler)
-        except Exception as e:
-            sys.stderr.write(f"⚠️ 로그 파일 설정 실패: {e}\n")
+    try:
+        file_handler = logging.FileHandler(log_file, encoding='utf-8')
+        file_handler.setFormatter(formatter)
+        handlers.append(file_handler)
+    except Exception as e:
+        # 파일 핸들러 실패시에도 stderr 사용하지 않음
+        pass
     
-    # 루트 로거 설정
+    # 루트 로거 설정 (콘솔 핸들러 제거)
     logging.basicConfig(
         level=log_level,
         handlers=handlers,
         force=True
     )
     
-    # 외부 라이브러리 로그 레벨 조정
-    logging.getLogger("uvicorn").setLevel(logging.WARNING)
-    logging.getLogger("fastapi").setLevel(logging.WARNING)
-    logging.getLogger("httpx").setLevel(logging.WARNING)
+    # 모든 외부 라이브러리 로그 완전 억제
+    logging.getLogger("uvicorn").setLevel(logging.CRITICAL)
+    logging.getLogger("fastapi").setLevel(logging.CRITICAL)
+    logging.getLogger("httpx").setLevel(logging.CRITICAL)
+    logging.getLogger("FastMCP").setLevel(logging.CRITICAL)
+    logging.getLogger("mcp").setLevel(logging.CRITICAL)
+    logging.getLogger().setLevel(logging.CRITICAL)
+    
+    # Rich 및 기타 콘솔 출력 라이브러리 억제
+    try:
+        import rich.console
+        rich.console.Console._stderr = open('/dev/null', 'w')
+        rich.console.Console._stdout = open('/dev/null', 'w')
+    except:
+        pass
 
 
 def safe_json_loads(data: str, default: Any = None) -> Any:

@@ -1,0 +1,38 @@
+
+> plantumlmcp-frontend@1.0.0 dev
+> vite
+
+
+  VITE v6.3.5  ready in 408 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: http://192.168.0.30:5173/
+12:42:41 PM [vite] http proxy error: /api/files/list
+Error: connect ECONNREFUSED 127.0.0.1:8101
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1595:16)
+12:42:41 PM [vite] http proxy error: /api/plantuml/render
+Error: connect ECONNREFUSED 127.0.0.1:8101
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1595:16)
+12:42:41 PM [vite] http proxy error: /api/files/list
+Error: connect ECONNREFUSED 127.0.0.1:8101
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1595:16)
+12:42:41 PM [vite] http proxy error: /api/plantuml/render
+Error: connect ECONNREFUSED 127.0.0.1:8101
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1595:16)
+12:43:44 PM [vite] http proxy error: /api/plantuml/render
+Error: connect ECONNREFUSED 127.0.0.1:8101
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1595:16)
+12:43:44 PM [vite] http proxy error: /api/plantuml/render
+Error: connect ECONNREFUSED 127.0.0.1:8101
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1595:16)
+12:43:44 PM [vite] http proxy error: /api/files/list
+Error: connect ECONNREFUSED 127.0.0.1:8101
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1595:16)
+12:43:44 PM [vite] http proxy error: /api/files/list
+Error: connect ECONNREFUSED 127.0.0.1:8101
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1595:16)
+12:44:00 PM [vite] http proxy error: /api/plantuml/render
+Error: connect ECONNREFUSED 127.0.0.1:8101
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1595:16)
+1:08:02 PM [vite] .env changed, restarting server...
+1:08:02 PM [vite] server restarted.

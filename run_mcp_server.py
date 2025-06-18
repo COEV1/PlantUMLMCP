@@ -22,17 +22,25 @@ sys.path.insert(0, str(project_root))
 
 # 환경 변수 설정
 os.environ.setdefault("MCP_SERVER_NAME", "PlantUMLMCP")
-os.environ.setdefault("MCP_SERVER_VERSION", "2.0.0")
+os.environ.setdefault("MCP_SERVER_VERSION", "2.0.1")
 os.environ.setdefault("MCP_LOG_LEVEL", "INFO")  # 로그 레벨을 INFO로 변경
 os.environ.setdefault("MCP_AI_ENABLED", "true")
 os.environ.setdefault("MCP_PROTOCOL_VERSION", "2024-11-05")
 os.environ.setdefault("MCP_TIMEOUT", "20")  # 타임아웃 설정 추가
 
-# 로깅을 stderr로만 제한 (너무 많은 비활성화 제거)
+# MCP STDIO 모드를 위한 로깅 설정 - 파일로만 출력
+log_file = project_root / "mcp_server.log"
+
+# 표준 출력/에러를 완전히 제거 (STDIO 프로토콜 보호)
+import sys
+if os.environ.get("MCP_ONLY", "false").lower() == "true":
+    # STDERR를 /dev/null로 리다이렉션 (macOS/Linux)
+    sys.stderr = open('/dev/null', 'w')
+
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s [%(name)s] [%(levelname)s] %(message)s',
-    handlers=[logging.StreamHandler(sys.stderr)]
+    handlers=[logging.FileHandler(log_file, mode='a', encoding='utf-8')]
 )
 
 # 전역 프로세스 저장
@@ -42,6 +50,7 @@ frontend_process = None
 def start_backend_server():
     """백엔드 서버 시작"""
     global backend_process
+    logger = logging.getLogger(__name__)
     try:
         # 포트 8101 확인 및 정리 (개선된 버전)
         import socket
@@ -49,7 +58,7 @@ def start_backend_server():
             sock.settimeout(1)
             result = sock.connect_ex(('127.0.0.1', 8101))
             if result == 0:  # 포트가 사용 중
-                print("⚠️  포트 8101이 이미 사용 중입니다. 기존 프로세스를 정리합니다...", file=sys.stderr)
+                logger.warning("⚠️  포트 8101이 이미 사용 중입니다. 기존 프로세스를 정리합니다...")
                 try:
                     # lsof로 정확한 PID 찾기
                     lsof_result = subprocess.run(['lsof', '-ti', ':8101'], 
@@ -98,21 +107,22 @@ def start_backend_server():
         time.sleep(3)
         
         if backend_process.poll() is None:
-            print(f"✅ Backend server started (PID: {backend_process.pid}) on http://127.0.0.1:8101", file=sys.stderr)
+            logger.info(f"✅ Backend server started (PID: {backend_process.pid}) on http://127.0.0.1:8101")
         else:
-            print("❌ Backend server failed to start", file=sys.stderr)
+            logger.error("❌ Backend server failed to start")
             
     except Exception as e:
-        print(f"❌ Backend server error: {e}", file=sys.stderr)
+        logger.error(f"❌ Backend server error: {e}")
 
 def start_frontend_server():
     """프론트엔드 개발 서버 시작"""
     global frontend_process
+    logger = logging.getLogger(__name__)
     try:
         frontend_dir = project_root / "frontend"
         
         if not frontend_dir.exists():
-            print("❌ Frontend directory not found", file=sys.stderr)
+            logger.error("❌ Frontend directory not found")
             return
         
         frontend_process = subprocess.Popen(
@@ -126,12 +136,12 @@ def start_frontend_server():
         time.sleep(5)
         
         if frontend_process.poll() is None:
-            print(f"✅ Frontend server started (PID: {frontend_process.pid}) on http://localhost:5173", file=sys.stderr)
+            logger.info(f"✅ Frontend server started (PID: {frontend_process.pid}) on http://localhost:5173")
         else:
-            print("❌ Frontend server failed to start", file=sys.stderr)
+            logger.error("❌ Frontend server failed to start")
             
     except Exception as e:
-        print(f"❌ Frontend server error: {e}", file=sys.stderr)
+        logger.error(f"❌ Frontend server error: {e}")
 
 def cleanup_processes():
     """프로세스 정리"""
@@ -167,22 +177,27 @@ def main():
         logger = logging.getLogger()
         logger.setLevel(logging.INFO)
         
-        # 백엔드 서버 시작 (별도 스레드)
-        backend_thread = threading.Thread(target=start_backend_server, daemon=True)
-        backend_thread.start()
+        # MCP 전용 모드 체크 (환경변수로 제어)
+        mcp_only = os.environ.get("MCP_ONLY", "false").lower() == "true"
         
-        # 프론트엔드 서버 시작 (별도 스레드)
-        frontend_thread = threading.Thread(target=start_frontend_server, daemon=True)
-        frontend_thread.start()
-        
-        # 서버들이 시작될 때까지 대기
-        time.sleep(8)
-        
-        print("🚀 PlantUMLMCP integrated server started:", file=sys.stderr)
-        print("   • MCP Server: stdio protocol", file=sys.stderr)
-        print("   • Backend API: http://127.0.0.1:8101", file=sys.stderr)
-        print("   • Frontend UI: http://localhost:5173", file=sys.stderr)
-        print("", file=sys.stderr)
+        if not mcp_only:
+            # 백엔드 서버 시작 (별도 스레드)
+            backend_thread = threading.Thread(target=start_backend_server, daemon=True)
+            backend_thread.start()
+            
+            # 프론트엔드 서버 시작 (별도 스레드)
+            frontend_thread = threading.Thread(target=start_frontend_server, daemon=True)
+            frontend_thread.start()
+            
+            # 서버들이 시작될 때까지 대기
+            time.sleep(8)
+            
+            logger.info("🚀 PlantUMLMCP integrated server started:")
+            logger.info("   • MCP Server: stdio protocol")
+            logger.info("   • Backend API: http://127.0.0.1:8101")  
+            logger.info("   • Frontend UI: http://localhost:5173")
+        else:
+            logger.info("🚀 PlantUMLMCP MCP server only mode")
         
         from mcp_server.server import create_server
         
@@ -193,7 +208,7 @@ def main():
                 await asyncio.wait_for(server.initialize(), timeout=30)
                 return server
             except asyncio.TimeoutError:
-                print("❌ 서버 초기화 타임아웃", file=sys.stderr)
+                logger.error("❌ 서버 초기화 타임아웃")
                 raise
         
         server = asyncio.run(init_server())
@@ -203,11 +218,11 @@ def main():
         server.mcp.run(transport="stdio")
         
     except KeyboardInterrupt:
-        print("⏹️ 서버 종료", file=sys.stderr)
+        logger.info("⏹️ 서버 종료")
     except Exception as e:
-        print(f"❌ 서버 오류: {e}", file=sys.stderr)
+        logger.error(f"❌ 서버 오류: {e}")
         import traceback
-        traceback.print_exc(file=sys.stderr)
+        logger.error(traceback.format_exc())
     finally:
         cleanup_processes()
 
