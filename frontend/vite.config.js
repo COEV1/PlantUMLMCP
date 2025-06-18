@@ -17,7 +17,7 @@ export default defineConfig({
     proxy: {
       // API 프록시 설정 - 백엔드와 연동
       '/api': {
-        target: 'http://127.0.0.1:8000',
+        target: 'http://127.0.0.1:8100',
         changeOrigin: true,
         secure: false
       }

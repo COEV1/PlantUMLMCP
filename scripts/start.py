@@ -89,8 +89,8 @@ def start_backend():
         
         if process.poll() is None:
             print_colored("✅ Backend 서버 시작됨 (PID: {})".format(process.pid), Colors.GREEN)
-            print_colored("   🌐 Backend URL: http://localhost:8000", Colors.GREEN)
-            print_colored("   📚 API 문서:   http://localhost:8000/docs", Colors.GREEN)
+            print_colored("   🌐 Backend URL: http://localhost:8100", Colors.GREEN)
+            print_colored("   📚 API 문서:   http://localhost:8100/docs", Colors.GREEN)
             return process
         else:
             stdout, stderr = process.communicate()
@@ -169,8 +169,8 @@ def start_production():
         
         if process.poll() is None:
             print_colored("✅ 프로덕션 서버 시작됨 (PID: {})".format(process.pid), Colors.GREEN)
-            print_colored("   🌐 애플리케이션: http://localhost:8000", Colors.GREEN)
-            print_colored("   📚 API 문서:     http://localhost:8000/docs", Colors.GREEN)
+            print_colored("   🌐 애플리케이션: http://localhost:8100", Colors.GREEN)
+            print_colored("   📚 API 문서:     http://localhost:8100/docs", Colors.GREEN)
             return process
         else:
             stdout, stderr = process.communicate()
