@@ -11,7 +11,7 @@ services:
       dockerfile: Dockerfile
     container_name: plantumlmcp-app
     ports:
-      - "8100:8100"
+      - "8101:8101"
     environment:
       - NODE_ENV=production
       - PYTHONPATH=/app
@@ -23,7 +23,7 @@ services:
       - plantuml_logs:/app/logs
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8100/api/health"]
+      test: ["CMD", "curl", "-f", "http://localhost:8101/api/health"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -40,7 +40,7 @@ services:
       target: development
     container_name: plantumlmcp-dev
     ports:
-      - "8100:8100"   # Backend
+      - "8101:8101"   # Backend
       - "5173:5173"   # Frontend
     environment:
       - NODE_ENV=development

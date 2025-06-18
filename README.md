@@ -56,7 +56,7 @@ npm run dev
 
 ### 5. 브라우저 접속
 - **Frontend**: http://localhost:5173
-- **Backend API**: http://localhost:8100/docs
+- **Backend API**: http://localhost:8101/docs
 
 ## 📋 시스템 요구사항
 

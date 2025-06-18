@@ -42,6 +42,20 @@ def start_backend_server():
     """백엔드 서버 시작"""
     global backend_process
     try:
+        # 포트 8101 확인 및 정리
+        import socket
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+            sock.settimeout(1)
+            result = sock.connect_ex(('127.0.0.1', 8101))
+            if result == 0:  # 포트가 사용 중
+                print("⚠️  포트 8101이 이미 사용 중입니다. 기존 프로세스를 정리합니다...", file=sys.stderr)
+                try:
+                    subprocess.run(['pkill', '-f', 'python.*main.py'], 
+                                 capture_output=True, timeout=5)
+                    time.sleep(2)
+                except:
+                    pass
+        
         backend_script = project_root / "backend" / "main.py"
         venv_python = project_root / "venv" / "bin" / "python"
         
@@ -62,7 +76,7 @@ def start_backend_server():
         time.sleep(3)
         
         if backend_process.poll() is None:
-            print(f"✅ Backend server started (PID: {backend_process.pid}) on http://127.0.0.1:8100", file=sys.stderr)
+            print(f"✅ Backend server started (PID: {backend_process.pid}) on http://127.0.0.1:8101", file=sys.stderr)
         else:
             print("❌ Backend server failed to start", file=sys.stderr)
             
@@ -160,7 +174,7 @@ def main():
         
         print("🚀 PlantUMLMCP integrated server started:", file=sys.stderr)
         print("   • MCP Server: stdio protocol", file=sys.stderr)
-        print("   • Backend API: http://127.0.0.1:8100", file=sys.stderr)
+        print("   • Backend API: http://127.0.0.1:8101", file=sys.stderr)
         print("   • Frontend UI: http://localhost:5173", file=sys.stderr)
         
         from mcp_server.server import create_server

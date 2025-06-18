@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     
     # 서버 호스트/포트
     HOST: str = "127.0.0.1"
-    PORT: int = 8100
+    PORT: int = 8101
     
     # CORS 설정
     ALLOWED_ORIGINS: List[str] = [
@@ -27,8 +27,8 @@ class Settings(BaseSettings):
         "http://127.0.0.1:5173",
         "http://localhost:5186",  # 현재 프론트엔드 포트
         "http://127.0.0.1:5186",
-        "http://localhost:8100",  # 백엔드 포트
-        "http://127.0.0.1:8100",
+        "http://localhost:8101",  # 백엔드 포트
+        "http://127.0.0.1:8101",
         "*"  # 개발 환경에서는 모든 오리진 허용
     ]
     

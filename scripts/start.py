@@ -10,6 +10,7 @@ import subprocess
 import platform
 import signal
 import time
+import socket
 from pathlib import Path
 import json
 
@@ -63,9 +64,55 @@ def check_installation():
     print_colored("✅ 설치 상태 정상", Colors.GREEN)
     return True
 
+def check_port_available(port):
+    """포트 사용 가능 여부 확인"""
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        sock.settimeout(1)
+        result = sock.connect_ex(('127.0.0.1', port))
+        return result != 0
+
+def kill_port_process(port):
+    """특정 포트를 사용하는 프로세스 종료"""
+    try:
+        # lsof 명령으로 포트 사용 프로세스 찾기
+        result = subprocess.run(['lsof', '-ti', f':{port}'], 
+                              capture_output=True, text=True)
+        if result.returncode == 0:
+            pids = result.stdout.strip().split('\n')
+            for pid in pids:
+                if pid.strip():
+                    print_colored(f"🔄 포트 {port} 사용 중인 프로세스 {pid} 종료 중...", Colors.WARNING)
+                    subprocess.run(['kill', '-9', pid.strip()], 
+                                 capture_output=True)
+            time.sleep(2)  # 프로세스 종료 대기
+            return True
+    except Exception as e:
+        print_colored(f"⚠️  프로세스 종료 중 오류: {e}", Colors.WARNING)
+    return False
+
+def ensure_port_available(port, service_name):
+    """포트를 사용할 수 있도록 보장"""
+    if check_port_available(port):
+        return True
+    
+    print_colored(f"⚠️  포트 {port}이 이미 사용 중입니다 ({service_name})", Colors.WARNING)
+    
+    # 기존 프로세스 종료 시도
+    if kill_port_process(port):
+        if check_port_available(port):
+            print_colored(f"✅ 포트 {port} 정리 완료", Colors.GREEN)
+            return True
+    
+    print_colored(f"❌ 포트 {port} 정리 실패", Colors.FAIL)
+    return False
+
 def start_backend():
     """백엔드 서버 시작"""
     print_colored("🚀 Backend 서버 시작 중...", Colors.BLUE)
+    
+    # 포트 8101 사용 가능 확인
+    if not ensure_port_available(8101, "Backend"):
+        return None
     
     python_path = get_venv_python()
     backend_script = Path("backend/main.py")
@@ -89,8 +136,8 @@ def start_backend():
         
         if process.poll() is None:
             print_colored("✅ Backend 서버 시작됨 (PID: {})".format(process.pid), Colors.GREEN)
-            print_colored("   🌐 Backend URL: http://localhost:8100", Colors.GREEN)
-            print_colored("   📚 API 문서:   http://localhost:8100/docs", Colors.GREEN)
+            print_colored("   🌐 Backend URL: http://localhost:8101", Colors.GREEN)
+            print_colored("   📚 API 문서:   http://localhost:8101/docs", Colors.GREEN)
             return process
         else:
             stdout, stderr = process.communicate()
@@ -105,6 +152,10 @@ def start_backend():
 def start_frontend_dev():
     """프론트엔드 개발 서버 시작"""
     print_colored("🎨 Frontend 개발 서버 시작 중...", Colors.BLUE)
+    
+    # 포트 5173 사용 가능 확인
+    if not ensure_port_available(5173, "Frontend"):
+        print_colored("⚠️  포트 5173을 정리할 수 없지만 계속 진행합니다", Colors.WARNING)
     
     frontend_path = Path("frontend")
     if not frontend_path.exists():
@@ -169,8 +220,8 @@ def start_production():
         
         if process.poll() is None:
             print_colored("✅ 프로덕션 서버 시작됨 (PID: {})".format(process.pid), Colors.GREEN)
-            print_colored("   🌐 애플리케이션: http://localhost:8100", Colors.GREEN)
-            print_colored("   📚 API 문서:     http://localhost:8100/docs", Colors.GREEN)
+            print_colored("   🌐 애플리케이션: http://localhost:8101", Colors.GREEN)
+            print_colored("   📚 API 문서:     http://localhost:8101/docs", Colors.GREEN)
             return process
         else:
             stdout, stderr = process.communicate()
