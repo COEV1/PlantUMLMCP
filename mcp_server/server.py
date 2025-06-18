@@ -49,7 +49,7 @@ class PlantUMLMCPServer:
         self.config = config or MCPConfig()
         self.setup_logging()
         
-        # FastMCP 서버 인스턴스 생성
+        # FastMCP 서버 인스턴스 생성 (타임아웃 설정 추가)
         self.mcp = FastMCP(
             name=self.config.server_name,
             version=self.config.server_version

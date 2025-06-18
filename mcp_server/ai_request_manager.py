@@ -583,13 +583,23 @@ _ai_request_manager: Optional[AIRequestManager] = None
 
 
 async def get_ai_request_manager() -> AIRequestManager:
-    """AI 요청 관리자 인스턴스 반환"""
+    """AI 요청 관리자 인스턴스 반환 (타임아웃 포함)"""
     global _ai_request_manager
     
     if _ai_request_manager is None:
-        _ai_request_manager = AIRequestManager()
-        await _ai_request_manager.start()
-        logger.info("🚀 글로벌 AI 요청 관리자 생성 및 시작")
+        try:
+            _ai_request_manager = AIRequestManager()
+            # 타임아웃을 적용하여 start 메서드 실행
+            await asyncio.wait_for(_ai_request_manager.start(), timeout=10.0)
+            logger.info("🚀 글로벌 AI 요청 관리자 생성 및 시작")
+        except asyncio.TimeoutError:
+            logger.error("❌ AI 요청 관리자 시작 타임아웃")
+            _ai_request_manager = None
+            raise
+        except Exception as e:
+            logger.error(f"❌ AI 요청 관리자 생성 실패: {e}")
+            _ai_request_manager = None
+            raise
     
     return _ai_request_manager
 

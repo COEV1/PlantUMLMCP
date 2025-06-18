@@ -23,16 +23,17 @@ sys.path.insert(0, str(project_root))
 # 환경 변수 설정
 os.environ.setdefault("MCP_SERVER_NAME", "PlantUMLMCP")
 os.environ.setdefault("MCP_SERVER_VERSION", "2.0.0")
-os.environ.setdefault("MCP_LOG_LEVEL", "ERROR")  # 로그 레벨을 ERROR로 설정
+os.environ.setdefault("MCP_LOG_LEVEL", "INFO")  # 로그 레벨을 INFO로 변경
 os.environ.setdefault("MCP_AI_ENABLED", "true")
 os.environ.setdefault("MCP_PROTOCOL_VERSION", "2024-11-05")
+os.environ.setdefault("MCP_TIMEOUT", "20")  # 타임아웃 설정 추가
 
-# 모든 로깅을 완전히 비활성화
-logging.disable(logging.CRITICAL)
-
-# Rich 로깅도 비활성화 (FastMCP에서 사용)
-os.environ["RICH_CONSOLE_FORCE_TERMINAL"] = "false"
-os.environ["PYTHONUNBUFFERED"] = "0"
+# 로깅을 stderr로만 제한 (너무 많은 비활성화 제거)
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s [%(name)s] [%(levelname)s] %(message)s',
+    handlers=[logging.StreamHandler(sys.stderr)]
+)
 
 # 전역 프로세스 저장
 backend_process = None
@@ -162,25 +163,9 @@ def main():
         signal.signal(signal.SIGINT, signal_handler)
         signal.signal(signal.SIGTERM, signal_handler)
         
-        # 모든 로거를 파일로 리다이렉션
-        log_file = project_root / "mcp_server.log"
-        
-        # 기본 로깅 설정을 파일로만
-        logging.basicConfig(
-            level=logging.CRITICAL,  # 최소한의 로그만
-            format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-            handlers=[
-                logging.FileHandler(log_file, mode='w'),
-            ]
-        )
-        
-        # Rich, FastMCP 로거들도 파일로 리다이렉션
-        for logger_name in ["FastMCP", "rich", "mcp_server"]:
-            logger = logging.getLogger(logger_name)
-            logger.handlers = []
-            logger.addHandler(logging.FileHandler(log_file, mode='a'))
-            logger.setLevel(logging.CRITICAL)
-            logger.propagate = False
+        # 로그 설정 간소화
+        logger = logging.getLogger()
+        logger.setLevel(logging.INFO)
         
         # 백엔드 서버 시작 (별도 스레드)
         backend_thread = threading.Thread(target=start_backend_server, daemon=True)
@@ -197,14 +182,19 @@ def main():
         print("   • MCP Server: stdio protocol", file=sys.stderr)
         print("   • Backend API: http://127.0.0.1:8101", file=sys.stderr)
         print("   • Frontend UI: http://localhost:5173", file=sys.stderr)
+        print("", file=sys.stderr)
         
         from mcp_server.server import create_server
         
-        # 서버 초기화
+        # 서버 초기화 with timeout
         async def init_server():
-            server = await create_server()
-            await server.initialize()
-            return server
+            try:
+                server = await asyncio.wait_for(create_server(), timeout=30)
+                await asyncio.wait_for(server.initialize(), timeout=30)
+                return server
+            except asyncio.TimeoutError:
+                print("❌ 서버 초기화 타임아웃", file=sys.stderr)
+                raise
         
         server = asyncio.run(init_server())
         server.is_running = True
@@ -213,9 +203,11 @@ def main():
         server.mcp.run(transport="stdio")
         
     except KeyboardInterrupt:
-        pass  # 조용히 종료
-    except Exception:
-        pass  # 오류도 조용히 처리
+        print("⏹️ 서버 종료", file=sys.stderr)
+    except Exception as e:
+        print(f"❌ 서버 오류: {e}", file=sys.stderr)
+        import traceback
+        traceback.print_exc(file=sys.stderr)
     finally:
         cleanup_processes()
 

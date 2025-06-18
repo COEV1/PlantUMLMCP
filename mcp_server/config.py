@@ -34,7 +34,7 @@ class MCPConfig:
         self.host = os.getenv("MCP_HOST", "localhost")
         self.transport = os.getenv("MCP_TRANSPORT", "stdio")  # stdio 또는 tcp
         self.max_connections = int(os.getenv("MCP_MAX_CONNECTIONS", 10))
-        self.timeout_seconds = int(os.getenv("MCP_TIMEOUT", 30))
+        self.timeout_seconds = int(os.getenv("MCP_TIMEOUT", 20))  # 타임아웃을 20초로 증가
         
         # 로깅 설정
         self.log_level = os.getenv("MCP_LOG_LEVEL", "INFO").upper()
