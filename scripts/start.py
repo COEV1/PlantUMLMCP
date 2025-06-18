@@ -72,7 +72,7 @@ def check_port_available(port):
         return result != 0
 
 def kill_port_process(port):
-    """특정 포트를 사용하는 프로세스 종료"""
+    """특정 포트를 사용하는 프로세스 종료 (개선된 버전)"""
     try:
         # lsof 명령으로 포트 사용 프로세스 찾기
         result = subprocess.run(['lsof', '-ti', f':{port}'], 
@@ -82,9 +82,21 @@ def kill_port_process(port):
             for pid in pids:
                 if pid.strip():
                     print_colored(f"🔄 포트 {port} 사용 중인 프로세스 {pid} 종료 중...", Colors.WARNING)
-                    subprocess.run(['kill', '-9', pid.strip()], 
+                    # 먼저 SIGTERM으로 우아한 종료 시도
+                    subprocess.run(['kill', '-TERM', pid.strip()], 
                                  capture_output=True)
-            time.sleep(2)  # 프로세스 종료 대기
+                    time.sleep(2)  # 종료 대기
+                    
+                    # 프로세스가 여전히 실행 중인지 확인
+                    check_result = subprocess.run(['kill', '-0', pid.strip()], 
+                                                capture_output=True)
+                    if check_result.returncode == 0:
+                        # 여전히 실행 중이면 강제 종료
+                        subprocess.run(['kill', '-KILL', pid.strip()], 
+                                     capture_output=True)
+                        time.sleep(1)
+            
+            time.sleep(2)  # 전체 정리 완료 대기
             return True
     except Exception as e:
         print_colored(f"⚠️  프로세스 종료 중 오류: {e}", Colors.WARNING)

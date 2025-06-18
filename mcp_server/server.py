@@ -237,7 +237,7 @@ class PlantUMLMCPServer:
             self.is_running = True
             
             logger.info("🚀 PlantUMLMCP 서버 시작됨")
-            logger.info(f"📡 Claude Desktop 연결 대기 중... (포트: {self.config.port})")
+            logger.info(f"📡 Claude Desktop 연결 대기 중... (모드: {self.config.transport})")
             
             # FastMCP 서버 실행 (STDIO 모드)
             self.mcp.run(transport="stdio")

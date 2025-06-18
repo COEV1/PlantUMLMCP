@@ -30,9 +30,9 @@ class MCPConfig:
         self.server_version = os.getenv("MCP_SERVER_VERSION", "2.0.0")
         self.server_description = "PlantUML Model Communication Platform - AI 연동 MCP 서버"
         
-        # 네트워크 설정
+        # 네트워크 설정 - STDIO 모드에서는 포트 불필요
         self.host = os.getenv("MCP_HOST", "localhost")
-        self.port = int(os.getenv("MCP_PORT", 3001))
+        self.transport = os.getenv("MCP_TRANSPORT", "stdio")  # stdio 또는 tcp
         self.max_connections = int(os.getenv("MCP_MAX_CONNECTIONS", 10))
         self.timeout_seconds = int(os.getenv("MCP_TIMEOUT", 30))
         
@@ -116,7 +116,7 @@ class MCPConfig:
             },
             "network": {
                 "host": self.host,
-                "port": self.port,
+                "transport": self.transport,
                 "max_connections": self.max_connections,
                 "timeout_seconds": self.timeout_seconds
             },
@@ -146,10 +146,11 @@ class MCPConfig:
     def validate(self) -> bool:
         """설정 유효성 검증"""
         try:
-            # 포트 범위 검증
-            if not (1 <= self.port <= 65535):
-                logger.error(f"❌ 잘못된 포트 번호: {self.port}")
-                return False
+            # 포트 범위 검증 (TCP 모드에서만 필요)
+            if self.transport == "tcp" and hasattr(self, 'port'):
+                if not (1 <= self.port <= 65535):
+                    logger.error(f"❌ 잘못된 포트 번호: {self.port}")
+                    return False
             
             # 디렉토리 접근 권한 검증
             if not self.base_directory.exists():
@@ -171,4 +172,7 @@ class MCPConfig:
     
     def __repr__(self) -> str:
         """설정 정보 문자열 표현"""
-        return f"MCPConfig(server={self.server_name}:{self.port}, ai_enabled={self.ai_enabled})"
+        transport_info = f"transport={self.transport}"
+        if hasattr(self, 'port') and self.transport == "tcp":
+            transport_info = f"{self.host}:{self.port}"
+        return f"MCPConfig(server={self.server_name}:{transport_info}, ai_enabled={self.ai_enabled})"

@@ -44,10 +44,40 @@ cd ..
 ```
 
 ### 4. 서버 실행
+
+#### 통합 실행 (권장)
+```bash
+# 개발 모드 (Backend + Frontend)
+python scripts/start.py dev
+
+# 프로덕션 모드 (Backend만)
+python scripts/start.py prod
+
+# MCP 서버 실행 (Claude Desktop 연동용)
+python run_mcp_server.py
+```
+
+#### 개별 실행
 ```bash
 # Backend 서버 시작 (터미널 1)
 cd backend
 python main.py
+
+# Frontend 개발 서버 시작 (터미널 2)
+cd frontend
+npm run dev
+```
+
+#### 프로세스 정리
+```bash
+# 실행 중인 서버들 정리
+python scripts/cleanup.py
+```
+
+### 5. 서버 접속
+- **Frontend**: http://localhost:5173
+- **Backend API**: http://localhost:8101
+- **API 문서**: http://localhost:8101/docs
 
 # Frontend 개발 서버 시작 (터미널 2)  
 cd frontend
@@ -97,11 +127,12 @@ PlantUMLMCP/
 - **Monaco Editor 통합**: 문법 하이라이팅, 자동완성
 - **테마 시스템**: 다크/라이트 모드
 
-### 🔄 Phase 2 (AI 연동) - 예정
-- **Claude Desktop 연동**: MCP 프로토콜 기반
-- **자연어 다이어그램 생성**: "사용자와 시스템 간 로그인 과정을 시퀀스 다이어그램으로"
-- **AI 기반 개선 제안**: 다이어그램 최적화 및 수정 제안
-- **다중 AI 모델 지원**: Claude, GPT 등 확장
+### 🔄 Phase 2 (AI 연동) - **완료**
+- **✅ Claude Desktop 연동**: MCP 프로토콜 기반 stdio 모드
+- **✅ 자연어 다이어그램 생성**: AI 기반 PlantUML 코드 생성
+- **✅ AI 기반 개선 제안**: 다이어그램 분석 및 최적화 제안
+- **✅ 통합 MCP 서버**: 백엔드와 프론트엔드 동시 실행
+- **✅ 실시간 AI 협업**: Claude와의 실시간 다이어그램 작업
 
 ### 📈 Phase 3 (고급 기능) - 계획
 - **협업 기능**: 실시간 공유, 댓글, 버전 관리
@@ -112,6 +143,12 @@ PlantUMLMCP/
 
 ### 테스트 실행
 ```bash
+# MCP 서버 테스트
+python scripts/test_mcp.py
+
+# 프로세스 정리
+python scripts/cleanup.py
+
 # 통합 테스트
 python scripts/integration_test.py
 
@@ -123,18 +160,24 @@ npm run build
 
 ### 개발 서버
 ```bash
+# 통합 개발 서버 (권장)
+python scripts/start.py dev
+
 # Backend (자동 리로드)
 cd backend && python main.py
 
-# Frontend (핫 리로드)
+# Frontend (핫 리로드)  
 cd frontend && npm run dev
+
+# MCP 서버 (Claude Desktop 연동)
+python run_mcp_server.py
 ```
 
 ## 📚 API 문서
 
 서버 실행 후 다음 URL에서 API 문서를 확인할 수 있습니다:
-- **Swagger UI**: http://localhost:8000/docs
-- **ReDoc**: http://localhost:8000/redoc
+- **Swagger UI**: http://localhost:8101/docs
+- **ReDoc**: http://localhost:8101/redoc
 
 ### 주요 API 엔드포인트
 - `GET /api/health` - 헬스체크

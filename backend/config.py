@@ -43,7 +43,7 @@ class Settings(BaseSettings):
     
     # MCP (Model Context Protocol) 설정 - Phase 2
     MCP_ENABLED: bool = True
-    MCP_SERVER_PORT: int = 8001
+    MCP_TRANSPORT: str = "stdio"  # stdio 모드 사용
     MCP_SERVER_HOST: str = "127.0.0.1"
     
     # AI 연동 설정

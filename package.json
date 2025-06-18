@@ -9,6 +9,7 @@
     "start": "python scripts/start.py",
     "dev": "python scripts/start.py dev",
     "prod": "python scripts/start.py prod",
+    "cleanup": "python scripts/cleanup.py",
     "build": "cd frontend && npm run build",
     "test": "cd backend && python -m pytest && cd ../frontend && npm test",
     "test:backend": "cd backend && python -m pytest",

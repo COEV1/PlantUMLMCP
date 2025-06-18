@@ -42,7 +42,7 @@ def start_backend_server():
     """백엔드 서버 시작"""
     global backend_process
     try:
-        # 포트 8101 확인 및 정리
+        # 포트 8101 확인 및 정리 (개선된 버전)
         import socket
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
             sock.settimeout(1)
@@ -50,9 +50,30 @@ def start_backend_server():
             if result == 0:  # 포트가 사용 중
                 print("⚠️  포트 8101이 이미 사용 중입니다. 기존 프로세스를 정리합니다...", file=sys.stderr)
                 try:
-                    subprocess.run(['pkill', '-f', 'python.*main.py'], 
-                                 capture_output=True, timeout=5)
-                    time.sleep(2)
+                    # lsof로 정확한 PID 찾기
+                    lsof_result = subprocess.run(['lsof', '-ti', ':8101'], 
+                                               capture_output=True, text=True)
+                    if lsof_result.returncode == 0:
+                        pids = lsof_result.stdout.strip().split('\n')
+                        for pid in pids:
+                            if pid.strip():
+                                # 우아한 종료 시도
+                                subprocess.run(['kill', '-TERM', pid.strip()], 
+                                             capture_output=True)
+                        time.sleep(3)  # 종료 대기
+                        
+                        # 여전히 실행 중인 프로세스 강제 종료
+                        for pid in pids:
+                            if pid.strip():
+                                subprocess.run(['kill', '-KILL', pid.strip()], 
+                                             capture_output=True)
+                    else:
+                        # 패턴 매칭으로 프로세스 찾기
+                        subprocess.run(['pkill', '-TERM', '-f', 'python.*main.py'], 
+                                     capture_output=True, timeout=5)
+                        time.sleep(2)
+                        subprocess.run(['pkill', '-KILL', '-f', 'python.*main.py'], 
+                                     capture_output=True, timeout=5)
                 except:
                     pass
         
